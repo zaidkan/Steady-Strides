@@ -479,7 +479,7 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
 - **Phase/Wave:** P1 · W2 · **Lane:** INFRA · **Tier:** INTEGRATOR · **Seat:** SOL-1
 - **Depends on:** every P1 W1 task · **Linked:** L-FND
 - **Objective:** Merge all W1 PRs, switch on required checks, and prove the forms on Netlify.
-- **Owns:** `.github/workflows/ci.yml`, `netlify.toml`, `.swarm/board.md`, `.swarm/reports/P1-INT-01.md`
+- **Owns:** `astro.config.ts`, `.github/workflows/ci.yml`, `netlify.toml`, `.swarm/board.md`, `.swarm/reports/P1-INT-01.md`
 - **Respect:** RB-ALL. Merge order from design §6.7. Never fix a lane's file yourself unless the merge broke it, and log any such fix.
 - **Changes:** merge. Set `SS_REQUIRE_ALL_CHECKS=1` in CI. On the deploy preview: submit each of the 4 forms with JS on and off, check that `?form=` survives the redirect (R-08), and check the Netlify Forms dashboard. Route failures as `-F1` tasks.
 - **Out of scope:** feature work.
