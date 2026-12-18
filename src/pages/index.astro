@@ -1,8 +1,107 @@
 ---
-import { home } from '../content/pages/home';
+import { photos } from '../assets/photos';
+import Button from '../components/Button.astro';
+import CalloutBanner from '../components/CalloutBanner.astro';
+import ContentSlot from '../components/ContentSlot.astro';
+import EmailSignup from '../components/EmailSignup.astro';
+import HealthAction from '../components/HealthAction.astro';
+import HighlightList from '../components/HighlightList.astro';
+import Img from '../components/Img.astro';
+import Section from '../components/Section.astro';
+import { home, homeSlots } from '../content/pages/home';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { websiteSchema } from '../lib/seo';
+
+const { hero, whoWeAre, highlights, callout, riskCheck, joinUs } = home;
+const heroPhoto = hero.image ? photos[hero.image] : null;
+const joinPhoto = photos.homeJoin;
 ---
 
-<BaseLayout routeId="home" seo={home.seo}>
-  <h1>{home.h1}</h1>
+<BaseLayout routeId="home" seo={home.seo} jsonLd={[websiteSchema()]}>
+  <Section>
+    <div class="stack">
+      <h1>{hero.headline}</h1>
+      <p>{hero.sub}</p>
+      <div class="cluster">
+        <Button variant="primary" href={hero.primary.href}>
+          {hero.primary.label}
+        </Button>
+        <Button variant="secondary" href={hero.secondary.href}>
+          {hero.secondary.label}
+        </Button>
+      </div>
+      {heroPhoto ? (
+        <Img
+          src={heroPhoto.src}
+          alt={heroPhoto.alt}
+          credit={heroPhoto.credit}
+          sizes="(min-width: 72rem) 72rem, 100vw"
+          aspect="3/2"
+          loading="eager"
+          fetchpriority="high"
+        />
+      ) : (
+        <ContentSlot
+          flag="OWNER-08"
+          kind="photo"
+          label={homeSlots.heroPhoto}
+          aspect="3/2"
+        />
+      )}
+    </div>
+  </Section>
+
+  <Section id="who-we-are" heading={whoWeAre.heading} width="prose">
+    <p>{whoWeAre.body}</p>
+    <HighlightList items={highlights} />
+  </Section>
+
+  <CalloutBanner text={callout} />
+
+  <Section
+    id="check-your-risk"
+    tone="mist"
+    heading={riskCheck.heading}
+    width="prose"
+  >
+    <p>{riskCheck.body}</p>
+    <HealthAction id="home-risk-test" {...riskCheck.action} />
+  </Section>
+
+  <Section id="join-us" heading={joinUs.heading} width="prose">
+    <p>{joinUs.body}</p>
+    <Button variant="primary" href={joinUs.cta.href}>
+      {joinUs.cta.label}
+    </Button>
+    <ul class="cluster">
+      {joinUs.links.map((link) => (
+        <li>
+          <a href={link.href}>{link.label}</a>
+        </li>
+      ))}
+    </ul>
+    {joinPhoto ? (
+      <Img
+        src={joinPhoto.src}
+        alt={joinPhoto.alt}
+        credit={joinPhoto.credit}
+        sizes="(min-width: 48em) 34rem, 100vw"
+        aspect="4/3"
+      />
+    ) : (
+      <ContentSlot
+        flag="OWNER-08"
+        kind="photo"
+        label={homeSlots.joinPhoto}
+        aspect="4/3"
+      />
+    )}
+    <EmailSignup
+      idPrefix="home-signup"
+      heading={joinUs.signup.heading}
+      headingLevel={3}
+      body={joinUs.signup.body}
+      layout="inline"
+    />
+  </Section>
 </BaseLayout>
