@@ -1,0 +1,11 @@
+---
+import { site } from '../content/site';
+import HealthDisclaimer from './HealthDisclaimer.astro';
+
+export interface Props {}
+---
+
+<footer>
+  <p>{site.footer.mission}</p>
+  <HealthDisclaimer variant="full" />
+</footer>

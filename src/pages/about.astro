@@ -1,0 +1,8 @@
+---
+import { about } from '../content/pages/about';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout routeId="about" seo={about.seo}>
+  <h1>{about.h1}</h1>
+</BaseLayout>

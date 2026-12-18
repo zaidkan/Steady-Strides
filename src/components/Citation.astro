@@ -1,0 +1,22 @@
+---
+import type { CitationIndex, ClaimId, SourceId } from '../content/types';
+
+export interface Props {
+  sourceIds: SourceId[];
+  index: CitationIndex;
+  claimId: ClaimId;
+}
+
+const { sourceIds, index, claimId } = Astro.props;
+---
+
+<sup>
+  {sourceIds.map((sourceId) => {
+    const number = index.numbers.get(sourceId);
+    return number === undefined ? null : (
+      <a id={`cite-${claimId}-${number}`} href={`#source-${sourceId}`}>
+        [{number}]
+      </a>
+    );
+  })}
+</sup>

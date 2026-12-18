@@ -1,0 +1,20 @@
+---
+import type { FlagId } from '../content/types';
+import { IS_PRODUCTION } from '../lib/env';
+
+export interface Props {
+  flag: FlagId;
+  kind: 'photo' | 'text' | 'card';
+  label: string;
+  aspect?: '3/2' | '4/3' | '1/1';
+  class?: string;
+}
+
+const { flag, kind, label, class: className } = Astro.props;
+---
+
+{!IS_PRODUCTION && (
+  <div role="note" class:list={['content-slot', className]} data-kind={kind}>
+    {flag} · {label}
+  </div>
+)}

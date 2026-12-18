@@ -1,0 +1,13 @@
+---
+import FocusAreaItem from '../../components/FocusAreaItem.astro';
+import { ui } from '../../content/helpers';
+import { site } from '../../content/site';
+---
+
+<ul>
+  <FocusAreaItem
+    icon="community"
+    title={ui('Community-based delivery')}
+    body={site.footer.mission}
+  />
+</ul>

@@ -1,0 +1,45 @@
+---
+export interface Props {
+  href?: string;
+  type?: 'button' | 'submit';
+  variant: 'primary' | 'secondary' | 'donate';
+  tone?: 'light' | 'dark';
+  size?: 'm' | 'l';
+  external?: boolean;
+  disabled?: boolean;
+  busy?: boolean;
+  id?: string;
+  class?: string;
+}
+
+const {
+  href,
+  type = 'button',
+  disabled,
+  busy,
+  id,
+  class: className,
+} = Astro.props;
+---
+
+{href ? (
+  <a
+    href={disabled ? undefined : href}
+    aria-disabled={disabled}
+    aria-busy={busy}
+    id={id}
+    class={className}
+  >
+    <slot />
+  </a>
+) : (
+  <button
+    type={type}
+    disabled={disabled}
+    aria-busy={busy}
+    id={id}
+    class={className}
+  >
+    <slot />
+  </button>
+)}

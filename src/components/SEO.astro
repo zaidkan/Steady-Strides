@@ -1,0 +1,20 @@
+---
+import { site } from '../content/site';
+import type { SeoEntry } from '../content/types';
+import { SITE_URL } from '../lib/env';
+
+export interface Props {
+  seo: SeoEntry;
+  canonicalPath: string;
+  noindex: boolean;
+}
+
+const { seo, canonicalPath, noindex } = Astro.props;
+const title = seo.titleExact ? seo.title : seo.title + site.seo.titleSuffix;
+const canonical = new URL(canonicalPath, SITE_URL);
+---
+
+<title>{title}</title>
+<meta name="description" content={seo.description} />
+<link rel="canonical" href={canonical.href} />
+{noindex && <meta name="robots" content="noindex" />}

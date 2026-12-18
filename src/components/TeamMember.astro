@@ -1,0 +1,21 @@
+---
+import type { ImageMetadata } from 'astro';
+import Img from './Img.astro';
+
+export interface Props {
+  name: string;
+  title: string;
+  bio: string;
+  photo?: ImageMetadata;
+  photoAlt?: string;
+}
+
+const { name, title, bio, photo, photoAlt } = Astro.props;
+---
+
+<li>
+  {photo && <Img src={photo} alt={photoAlt ?? name} sizes="100vw" />}
+  <h3>{name}</h3>
+  <p>{title}</p>
+  <p>{bio}</p>
+</li>

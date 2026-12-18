@@ -1,0 +1,11 @@
+---
+import HighlightList from '../../components/HighlightList.astro';
+import { ui } from '../../content/helpers';
+import { site } from '../../content/site';
+---
+
+<HighlightList
+  items={[
+    { icon: 'education', title: ui('Education'), body: site.footer.mission },
+  ]}
+/>

@@ -1,0 +1,16 @@
+---
+import type { CitationIndex } from '../content/types';
+
+export interface Props {
+  index: CitationIndex;
+  headingId: string;
+}
+
+const { index, headingId } = Astro.props;
+---
+
+<ol aria-labelledby={headingId}>
+  {index.sourceIds.map((sourceId) => (
+    <li id={`source-${sourceId}`}>{sourceId}</li>
+  ))}
+</ol>

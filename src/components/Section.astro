@@ -1,0 +1,33 @@
+---
+export interface Props {
+  id?: string;
+  tone?: 'paper' | 'mist' | 'navy';
+  width?: 'prose' | 'wide';
+  heading?: string;
+  headingLevel?: 2 | 3;
+  headingVisuallyHidden?: boolean;
+  class?: string;
+}
+
+const {
+  id,
+  heading,
+  headingLevel = 2,
+  headingVisuallyHidden,
+  class: className,
+} = Astro.props;
+const Heading = headingLevel === 3 ? 'h3' : 'h2';
+const headingId = id && heading ? `${id}-heading` : undefined;
+---
+
+<section id={id} aria-labelledby={headingId} class={className}>
+  {heading && (
+    <Heading
+      id={headingId}
+      class:list={{ 'visually-hidden': headingVisuallyHidden }}
+    >
+      {heading}
+    </Heading>
+  )}
+  <slot />
+</section>

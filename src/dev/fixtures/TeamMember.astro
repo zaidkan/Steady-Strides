@@ -1,0 +1,12 @@
+---
+import TeamMember from '../../components/TeamMember.astro';
+import { ui } from '../../content/helpers';
+---
+
+<ul>
+  <TeamMember
+    name={ui('Team member')}
+    title={ui('Role')}
+    bio={ui('Short bio')}
+  />
+</ul>

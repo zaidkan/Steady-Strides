@@ -1,0 +1,17 @@
+---
+import type { CitationIndex, ClaimEntry } from '../content/types';
+import { IS_PRODUCTION } from '../lib/env';
+
+export interface Props {
+  claim: ClaimEntry;
+  index: CitationIndex;
+}
+
+const { claim } = Astro.props;
+---
+
+{!IS_PRODUCTION && (
+  <mark class="unsourced" data-claim={claim.id}>
+    {claim.text}
+  </mark>
+)}
