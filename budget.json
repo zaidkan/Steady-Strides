@@ -1,0 +1,11 @@
+[
+  {
+    "path": "/*",
+    "resourceSizes": [
+      { "resourceType": "total", "budget": 1000 },
+      { "resourceType": "font", "budget": 120 },
+      { "resourceType": "script", "budget": 15 },
+      { "resourceType": "stylesheet", "budget": 30 }
+    ]
+  }
+]
