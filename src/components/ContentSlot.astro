@@ -1,6 +1,8 @@
 ---
+import { ui } from '../content/helpers';
 import type { FlagId } from '../content/types';
 import { IS_PRODUCTION } from '../lib/env';
+import { requireAtLaunch } from '../lib/launch';
 
 export interface Props {
   flag: FlagId;
@@ -10,11 +12,47 @@ export interface Props {
   class?: string;
 }
 
-const { flag, kind, label, class: className } = Astro.props;
+const { flag, kind, label, aspect, class: className } = Astro.props;
+requireAtLaunch(null, flag);
+
+const kindLabels = {
+  photo: ui('Photo needed'),
+  text: ui('Text needed'),
+  card: ui('Card needed'),
+};
 ---
 
 {!IS_PRODUCTION && (
-  <div role="note" class:list={['content-slot', className]} data-kind={kind}>
-    {flag} · {label}
+  <div
+    role="note"
+    class:list={['content-slot', className]}
+    data-kind={kind}
+    data-aspect={aspect}
+  >
+    {kindLabels[kind]} · {flag} · {label}
   </div>
 )}
+
+<style>
+  .content-slot {
+    display: flex;
+    align-items: center;
+    padding: var(--space-s);
+    border: 2px dashed var(--border);
+    overflow-wrap: anywhere;
+  }
+
+  :global([data-tone='navy']) .content-slot {
+    border-color: var(--text-inverse);
+  }
+
+  [data-aspect='3/2'] {
+    aspect-ratio: 3 / 2;
+  }
+  [data-aspect='4/3'] {
+    aspect-ratio: 4 / 3;
+  }
+  [data-aspect='1/1'] {
+    aspect-ratio: 1 / 1;
+  }
+</style>
