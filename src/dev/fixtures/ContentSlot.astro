@@ -1,5 +1,6 @@
 ---
 import ContentSlot from '../../components/ContentSlot.astro';
+import Section from '../../components/Section.astro';
 import { ui } from '../../content/helpers';
 ---
 
@@ -23,3 +24,6 @@ import { ui } from '../../content/helpers';
 />
 <ContentSlot flag="OWNER-02" kind="text" label={ui('Contact email')} />
 <ContentSlot flag="OWNER-07" kind="card" label={ui('Team member')} />
+<Section tone="navy" width="prose">
+  <ContentSlot flag="OWNER-04" kind="text" label={ui('Social media')} />
+</Section>

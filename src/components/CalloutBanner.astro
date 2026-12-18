@@ -1,4 +1,6 @@
 ---
+import Button from './Button.astro';
+
 export interface Props {
   text: string;
   tone?: 'navy';
@@ -9,35 +11,51 @@ const { text, tone = 'navy', cta } = Astro.props;
 ---
 
 <div class="callout" data-tone={tone}>
-  <p>{text}</p>
-  {cta && <a href={cta.href}>{cta.label}</a>}
+  <div class="container callout-inner">
+    <p>{text}</p>
+    {cta && (
+      <Button href={cta.href} variant="primary" tone="dark">
+        {cta.label}
+      </Button>
+    )}
+  </div>
 </div>
 
 <style>
+  /* Visual spec §3: full-bleed navy band, content inside .container (F-2),
+     --step-3 display text (max 30ch), 48 × 4 gold rule above it. */
   .callout {
     --bg: var(--bg-inverse);
     --text: var(--text-inverse);
     --focus-dark: var(--accent);
 
-    padding: var(--space-l) var(--container-pad);
+    padding-block: var(--section-pad);
     background-color: var(--bg);
     color: var(--text);
     overflow-wrap: anywhere;
   }
 
+  .callout-inner {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-l);
+  }
+
   p {
-    max-inline-size: var(--measure);
+    max-inline-size: 30ch;
     font-family: var(--font-display);
     font-size: var(--step-3);
     font-weight: var(--weight-bold);
     line-height: var(--leading-heading);
+    text-wrap: balance;
   }
 
-  a {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: var(--tap-min);
-    min-inline-size: var(--tap-min);
-    margin-block-start: var(--space-s);
+  p::before {
+    content: '';
+    display: block;
+    inline-size: var(--space-xl);
+    block-size: var(--rule-w);
+    margin-block-end: var(--space-m);
+    background: var(--accent);
   }
 </style>

@@ -34,16 +34,24 @@ const kindLabels = {
 )}
 
 <style>
+  /* Visual spec §3: preview only, never styled to look finished. */
   .content-slot {
     display: flex;
     align-items: center;
+    justify-content: center;
     padding: var(--space-s);
     border: 2px dashed var(--border);
+    border-radius: var(--radius-m);
+    color: var(--text-soft);
+    font-size: var(--step--1);
+    text-align: center;
     overflow-wrap: anywhere;
   }
 
+  /* Never ink-soft on navy. */
   :global([data-tone='navy']) .content-slot {
     border-color: var(--text-inverse);
+    color: inherit;
   }
 
   [data-aspect='3/2'] {

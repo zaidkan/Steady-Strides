@@ -11,15 +11,26 @@ const { items, class: className } = Astro.props;
 ---
 
 <!-- [html-validate-disable-next no-redundant-role: Required by the accessible list contract.] -->
-<ul role="list" class:list={['stack', className]}>
+<ul role="list" class:list={['focus-list', className]}>
   {items.map((item) => (
     <FocusAreaItem {...item} />
   ))}
 </ul>
 
 <style>
-  ul {
+  /* 1 col; 2 cols at md with xl columns and l rows. No numbers. */
+  .focus-list {
+    display: grid;
+    gap: var(--space-l);
+    margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  @media (min-width: 48em) {
+    .focus-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-xl);
+    }
   }
 </style>
