@@ -1,4 +1,7 @@
 ---
+import { site } from '../content/site';
+import Icon from './Icon.astro';
+
 export interface Props {
   href?: string;
   type?: 'button' | 'submit';
@@ -15,31 +18,122 @@ export interface Props {
 const {
   href,
   type = 'button',
-  disabled,
+  variant,
+  tone = 'light',
+  size = 'm',
+  external = false,
+  disabled = false,
   busy,
   id,
   class: className,
 } = Astro.props;
+
+const protocol = href && external ? new URL(href).protocol : undefined;
+if (protocol && !['https:', 'mailto:', 'tel:'].includes(protocol)) {
+  throw new Error('External button links must use HTTPS, mailto, or tel.');
+}
+const opensNewTab = protocol === 'https:' && !disabled;
+const attributes = {
+  id,
+  'aria-disabled': disabled || undefined,
+  'aria-busy': busy,
+  'data-variant': variant,
+  'data-button-tone': tone,
+  'data-size': size,
+};
 ---
 
 {href ? (
   <a
+    {...attributes}
     href={disabled ? undefined : href}
-    aria-disabled={disabled}
-    aria-busy={busy}
-    id={id}
-    class={className}
+    role={disabled ? 'link' : undefined}
+    target={opensNewTab ? '_blank' : undefined}
+    rel={opensNewTab ? 'noopener' : undefined}
+    class:list={['button', className]}
   >
     <slot />
+    {opensNewTab && (
+      <>
+        <Icon name="external" size="s" />
+        <span class="visually-hidden">{site.a11y.newTab}</span>
+      </>
+    )}
   </a>
 ) : (
   <button
+    {...attributes}
     type={type}
     disabled={disabled}
-    aria-busy={busy}
-    id={id}
-    class={className}
+    class:list={['button', className]}
   >
     <slot />
   </button>
 )}
+
+<style>
+  .button {
+    --button-bg: var(--bg-inverse);
+    --button-ink: var(--text-inverse);
+    --button-border: transparent;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2xs);
+    min-inline-size: var(--tap-min);
+    min-block-size: var(--tap-min);
+    padding: var(--space-2xs) var(--space-s);
+    border: 2px solid var(--button-border);
+    border-radius: var(--radius-s);
+    background-color: var(--button-bg);
+    color: var(--button-ink);
+    font: inherit;
+    font-weight: var(--weight-bold);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .button[data-button-tone='dark'] {
+    --button-bg: var(--text-inverse);
+    --button-ink: var(--bg-inverse);
+  }
+
+  .button[data-variant='secondary'] {
+    --button-bg: transparent;
+    --button-ink: var(--bg-inverse);
+    --button-border: currentColor;
+  }
+
+  .button[data-variant='secondary'][data-button-tone='dark'] {
+    --button-ink: var(--text-inverse);
+  }
+
+  .button[data-variant='donate'] {
+    --button-bg: var(--accent);
+    --button-ink: var(--bg-inverse);
+  }
+
+  .button[data-size='l'] {
+    padding: var(--space-xs) var(--space-l);
+  }
+
+  .button:not([aria-disabled='true']):hover {
+    /* Dimming in linear sRGB preserves the required Donate text contrast. */
+    background-color: color-mix(in srgb-linear, var(--button-bg) 90%, black);
+  }
+
+  .button:not([aria-disabled='true']):active {
+    background-color: color-mix(in srgb-linear, var(--button-bg) 85%, black);
+  }
+
+  .button[aria-disabled='true'] {
+    border-color: currentColor;
+    border-style: dashed;
+    cursor: not-allowed;
+  }
+
+  .button[aria-busy='true']:not([aria-disabled='true']) {
+    cursor: progress;
+  }
+</style>
