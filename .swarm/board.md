@@ -2,30 +2,30 @@
 
 | Task | Status |
 | --- | --- |
-| P1-FND-01 | ☐ |
-| P1-FND-02 | ☐ |
-| P1-FND-03 | ☐ |
-| P1-FND-04 | ☐ |
-| P1-FND-05 | ☐ |
-| P1-SHL-01 | ☐ |
-| P1-SHL-02 | ☐ |
-| P1-PRM-01 | ☐ |
-| P1-PRM-02 | ☐ |
-| P1-BLK-01 | ☐ |
-| P1-BLK-02 | ☐ |
-| P1-FRM-01 | ☐ |
-| P1-FRM-02 | ☐ |
-| P1-CIT-01 | ☐ |
-| P1-SEO-01 | ☐ |
-| P1-FLG-01 | ☐ |
-| P1-QA-01 | ☐ |
-| P1-PG-HOME | ☐ |
-| P1-PG-ABOUT | ☐ |
-| P1-PG-APPR | ☐ |
-| P1-PG-WHY | ☐ |
-| P1-PG-INV | ☐ |
-| P1-PG-CON | ☐ |
-| P1-PG-LEGAL | ☐ |
+| P1-FND-01 | ☑ merged |
+| P1-FND-02 | ☑ merged |
+| P1-FND-03 | ☑ merged |
+| P1-FND-04 | ☑ merged |
+| P1-FND-05 | ☑ merged |
+| P1-SHL-01 | ☐ ready |
+| P1-SHL-02 | ☐ ready |
+| P1-PRM-01 | ☐ ready |
+| P1-PRM-02 | ☐ ready |
+| P1-BLK-01 | ☐ ready |
+| P1-BLK-02 | ☐ ready |
+| P1-FRM-01 | ☐ ready |
+| P1-FRM-02 | ☐ ready |
+| P1-CIT-01 | ☐ ready |
+| P1-SEO-01 | ☐ ready |
+| P1-FLG-01 | ☐ ready |
+| P1-QA-01 | ☐ ready |
+| P1-PG-HOME | ☐ ready |
+| P1-PG-ABOUT | ☐ ready |
+| P1-PG-APPR | ☐ ready |
+| P1-PG-WHY | ☐ ready |
+| P1-PG-INV | ☐ ready |
+| P1-PG-CON | ☐ ready |
+| P1-PG-LEGAL | ☐ ready |
 | P1-INT-01 | ☐ |
 | P1-QA-02 | ☐ |
 | P2-DS-01 | ☐ |
