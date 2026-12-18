@@ -1,12 +1,17 @@
 ---
+import { ngoSchema } from '../lib/seo';
+
 export interface Props {
   data: Record<string, unknown>[];
 }
 
+// The NGO schema is on every page (X-SEO-3); pages add their own entries.
 const { data } = Astro.props;
-const json = JSON.stringify(data).replaceAll('<', '\\u003c');
+const entries = [
+  ngoSchema(),
+  ...data.filter((entry) => entry['@type'] !== 'NGO'),
+];
+const json = JSON.stringify(entries).replaceAll('<', '\\u003c');
 ---
 
-{data.length > 0 && (
-  <script is:inline type="application/ld+json" set:html={json} />
-)}
+<script is:inline type="application/ld+json" set:html={json} />
