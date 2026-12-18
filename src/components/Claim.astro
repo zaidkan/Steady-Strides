@@ -1,17 +1,53 @@
 ---
+import { citationCopy } from '../content/sources';
 import type { CitationIndex, ClaimEntry } from '../content/types';
-import { IS_PRODUCTION } from '../lib/env';
+import { indexedSourceIds, requireCited } from '../lib/citations';
+import { IS_PRODUCTION, STRICT } from '../lib/env';
+import Citation from './Citation.astro';
 
 export interface Props {
   claim: ClaimEntry;
   index: CitationIndex;
 }
 
-const { claim } = Astro.props;
+const { claim, index } = Astro.props;
+const check = requireCited(claim);
+const sourceIds = indexedSourceIds(check.sourceIds, index, claim.id);
+const incompleteIndex = sourceIds.length !== check.sourceIds.length;
+if (STRICT && incompleteIndex) {
+  throw new Error(`Unverified claim ${claim.id}: citation index is incomplete`);
+}
+
+const badge =
+  check.issue === 'missing-link' || incompleteIndex
+    ? citationCopy.missingLink
+    : check.issue
+      ? citationCopy.unsourced
+      : null;
 ---
 
-{!IS_PRODUCTION && (
-  <mark class="unsourced" data-claim={claim.id}>
-    {claim.text}
-  </mark>
+{(!IS_PRODUCTION || sourceIds.length > 0) && (
+  <>
+    {!IS_PRODUCTION && badge ? (
+      <mark class="unsourced" data-claim={claim.id}>
+        {claim.text} <span class="badge">{badge}</span>
+      </mark>
+    ) : (
+      claim.text
+    )}
+    {sourceIds.length > 0 && (
+      <Citation sourceIds={sourceIds} index={index} claimId={claim.id} />
+    )}
+  </>
 )}
+
+<style>
+  .unsourced {
+    background-color: var(--bg-alt);
+    color: var(--bg-inverse);
+  }
+
+  .badge {
+    font-weight: var(--weight-bold);
+  }
+</style>

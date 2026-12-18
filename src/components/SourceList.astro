@@ -1,5 +1,8 @@
 ---
+import { citationCopy, sources } from '../content/sources';
 import type { CitationIndex } from '../content/types';
+import { sourceLink } from '../lib/citations';
+import ExternalLink from './ExternalLink.astro';
 
 export interface Props {
   index: CitationIndex;
@@ -7,10 +10,54 @@ export interface Props {
 }
 
 const { index, headingId } = Astro.props;
+const entries = index.sourceIds.flatMap((id) => {
+  const url = sourceLink(id);
+  const number = index.numbers.get(id);
+  return url && number !== undefined
+    ? [
+        {
+          id,
+          url,
+          number,
+          source: sources[id],
+          refs: index.claimIdsBySource.get(id) ?? [],
+        },
+      ]
+    : [];
+});
 ---
 
-<ol aria-labelledby={headingId}>
-  {index.sourceIds.map((sourceId) => (
-    <li id={`source-${sourceId}`}>{sourceId}</li>
-  ))}
-</ol>
+{entries.length > 0 && (
+  <ol aria-labelledby={headingId}>
+    {entries.map(({ id, url, number, source, refs }) => (
+      <li id={`source-${id}`} tabindex="-1">
+        <p>
+          {source.title && `${source.publisher} · `}
+          <ExternalLink href={url}>
+            {source.title ?? source.publisher}
+          </ExternalLink>
+          {source.year && ` · ${source.year}`}
+        </p>
+        {refs.length > 0 && (
+          <div class="backlinks">
+            {refs.map((claimId) => (
+              <a href={`#cite-${claimId}-${number}`}>{citationCopy.back}</a>
+            ))}
+          </div>
+        )}
+      </li>
+    ))}
+  </ol>
+)}
+
+<style>
+  li + li {
+    margin-block-start: var(--space-s);
+  }
+
+  .backlinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+</style>
