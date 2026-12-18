@@ -29,10 +29,7 @@ const adapter = emailAdapter(integrations.email);
 const [emailField] = forms.newsletter.fields;
 ---
 
-<div
-  class:list={['email-signup', { inline: layout === 'inline' && hasCopy }]}
-  data-layout={layout}
->
+<div class="email-signup" data-layout={layout}>
   {hasCopy && (
     <div class="signup-copy">
       {heading && <Heading id={headingId}>{heading}</Heading>}
@@ -70,6 +67,9 @@ const [emailField] = forms.newsletter.fields;
 </div>
 
 <style>
+  /* Visual spec §3 EmailSignup: stacked = field then button. inline at md =
+     label above, input and button on one row (input flex 1, min 16rem).
+     Body text max 40ch. */
   .email-signup {
     display: grid;
     gap: var(--space-m);
@@ -81,6 +81,10 @@ const [emailField] = forms.newsletter.fields;
     gap: var(--space-2xs);
   }
 
+  .signup-copy p {
+    max-inline-size: 40ch;
+  }
+
   .external-signup {
     max-inline-size: var(--measure);
   }
@@ -90,9 +94,44 @@ const [emailField] = forms.newsletter.fields;
   }
 
   @media (min-width: 48em) {
-    .email-signup.inline {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    .email-signup[data-layout='inline']
+      :global(:is(.netlify-form, .external-signup)) {
+      display: grid;
+      grid-template-columns: minmax(16rem, 1fr) auto;
+      column-gap: var(--space-s);
       align-items: start;
+    }
+
+    /* Everything spans the row except the field and the button. */
+    .email-signup[data-layout='inline']
+      :global(:is(.netlify-form, .external-signup) > *) {
+      grid-column: 1 / -1;
+    }
+
+    .email-signup[data-layout='inline'] :global(.form-field) {
+      grid-column: 1;
+    }
+
+    .email-signup[data-layout='inline']
+      :global(:is(.form-actions, .signup-actions)) {
+      display: contents;
+    }
+
+    /* Button beside the input: drop it by the label's height + gap. */
+    .email-signup[data-layout='inline']
+      :global(:is(.form-actions, .signup-actions) .button) {
+      grid-column: 2;
+      margin-block-start: calc(
+        var(--step-0) * var(--leading-body) + var(--space-2xs)
+      );
+    }
+
+    /* Failure message and privacy note go under the row. */
+    .email-signup[data-layout='inline'] :global([data-form-failure]),
+    .email-signup[data-layout='inline']
+      :global(:is(.form-actions, .signup-actions) p) {
+      grid-column: 1 / -1;
+      order: 1;
     }
   }
 </style>

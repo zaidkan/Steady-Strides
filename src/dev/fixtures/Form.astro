@@ -1,22 +1,90 @@
 ---
 import Form from '../../components/Form.astro';
 import { forms } from '../../content/forms';
+import { ui } from '../../content/helpers';
 
-const schemas = [
-  forms.contact,
-  forms.volunteer,
-  forms.partner,
-  forms.newsletter,
-];
+// The five states (P2-CMP-06), forced on copies of the contact form.
+const states = [
+  { id: 'default', label: ui('Default') },
+  { id: 'invalid', label: ui('Invalid') },
+  { id: 'sending', label: ui('Sending') },
+  { id: 'failure', label: ui('Failure') },
+  { id: 'success', label: ui('Success') },
+] as const;
+const others = [forms.volunteer, forms.partner, forms.newsletter];
 ---
 
-{schemas.map((schema) => (
-  <div class="stack">
-    <h3 id={`example-heading-${schema.name}`}>{schema.name}</h3>
-    <Form
-      schema={schema}
-      idPrefix={`example-${schema.name}`}
-      headingId={`example-heading-${schema.name}`}
-    />
-  </div>
-))}
+<div class="stack-xl">
+  {states.map(({ id, label }) => (
+    <div class="stack" data-fixture-state={id}>
+      <h3 id={`form-state-${id}`}>{label}</h3>
+      <Form
+        schema={forms.contact}
+        idPrefix={`form-state-${id}`}
+        headingId={`form-state-${id}`}
+      />
+    </div>
+  ))}
+  {others.map((schema) => (
+    <div class="stack">
+      <h3 id={`example-heading-${schema.name}`}>{schema.name}</h3>
+      <Form
+        schema={schema}
+        idPrefix={`example-${schema.name}`}
+        headingId={`example-heading-${schema.name}`}
+      />
+    </div>
+  ))}
+</div>
+
+<script>
+  // Fixture only: put each copy in its state the way form-enhance.ts does
+  // (same attributes, same copy from the form's config). No network.
+  interface Config {
+    fields: { name: string; required?: boolean }[];
+    messages: { required: Record<string, string>; sending: string };
+  }
+
+  for (const wrap of document.querySelectorAll<HTMLElement>(
+    '[data-fixture-state]',
+  )) {
+    const form = wrap.querySelector<HTMLFormElement>('form[data-form-config]');
+    if (!form) continue;
+    const config = JSON.parse(form.dataset.formConfig ?? '{}') as Config;
+    const submit = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+    const state = wrap.dataset.fixtureState;
+
+    if (state === 'invalid') {
+      const summary = form.querySelector<HTMLElement>('[data-form-summary]')!;
+      const items = config.fields
+        .filter((field) => field.required)
+        .map((field) => {
+          const control = form.elements.namedItem(field.name) as HTMLElement;
+          const message = config.messages.required[field.name] ?? field.name;
+          const block = document.getElementById(`${control.id}-error`)!;
+          control.setAttribute('aria-invalid', 'true');
+          block.querySelector('[data-field-error]')!.textContent = message;
+          block.hidden = false;
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = `#${control.id}`;
+          link.textContent = message;
+          item.append(link);
+          return item;
+        });
+      summary.querySelector('ul')!.replaceChildren(...items);
+      summary.hidden = false;
+    } else if (state === 'sending') {
+      submit.disabled = true;
+      submit.setAttribute('aria-busy', 'true');
+      submit.textContent = config.messages.sending;
+    } else if (state === 'failure') {
+      form.querySelector<HTMLElement>('[data-form-failure]')!.hidden = false;
+    } else if (state === 'success') {
+      form.hidden = true;
+      form.parentElement!.querySelector<HTMLElement>(
+        '[data-form-success]',
+      )!.hidden = false;
+    }
+  }
+</script>

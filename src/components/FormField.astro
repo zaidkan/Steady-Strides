@@ -25,7 +25,7 @@ const attributes = {
 <div class="form-field">
   <label for={id}>
     {field.label}
-    {!field.required && <span> {forms.ui.optional}</span>}
+    {!field.required && <span class="optional"> {forms.ui.optional}</span>}
   </label>
   {field.hint && (
     <p id={hintId} class="hint">
@@ -63,45 +63,67 @@ const attributes = {
 </div>
 
 <style>
+  /* Visual spec §3 FormField: label above (bold, 2xs gap), 48px inputs at
+     18px (also stops iOS zoom), 1px --border (8.26:1), white fill. */
   .form-field {
     display: grid;
-    gap: var(--space-3xs);
+    gap: var(--space-2xs);
   }
 
   label {
     font-weight: var(--weight-bold);
   }
 
-  label span {
+  .optional,
+  .hint {
+    color: var(--text-soft);
     font-weight: var(--weight-regular);
+  }
+
+  .hint {
+    font-size: var(--step--1);
   }
 
   input,
   select,
   textarea {
     width: 100%;
-    min-block-size: var(--tap-min);
-    padding: var(--space-2xs) var(--space-xs);
+    min-block-size: var(--space-xl);
+    padding: calc(var(--space-xs) - 1px) var(--space-xs);
     border: 1px solid var(--border);
     border-radius: var(--radius-s);
-    background: var(--bg);
-    color: var(--text);
+    background: var(--color-paper);
+    color: var(--color-navy);
+    font: inherit;
+    font-size: var(--step-0);
+    line-height: 1.4;
   }
 
   textarea {
     resize: vertical;
   }
 
+  /* Invalid: 2px error border; padding gives back the extra 1px so the
+     field does not grow. The words and icon below carry the meaning. */
   :is(input, select, textarea)[aria-invalid='true'] {
+    border-width: 2px;
     border-color: var(--error);
-  }
-
-  .hint,
-  .field-error {
-    font-size: var(--step--1);
+    padding: calc(var(--space-xs) - 2px) calc(var(--space-xs) - 1px);
   }
 
   .field-error {
     color: var(--error);
+    font-size: var(--step--1);
+  }
+
+  .field-error:not([hidden]) {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2xs);
+  }
+
+  .field-error :global(svg) {
+    flex: none;
+    margin-block-start: 0.15em;
   }
 </style>
