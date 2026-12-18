@@ -5,6 +5,7 @@
 - **All prompts sent out in this repo** (Kiro, Claude subagents, Codex workers, or background terminal runs) **MUST start at the top with:**
   `First read .dev/agents/AGENTS.md`
   followed by the required skills: **`ponytail`**, **`caveman`**, **`fast-sh` (`fastsh`)**, **`billion-context`** (plus **`frontend-design`** for UI/design tasks).
+- **Mandatory Orca Messaging Rule (Dispatched Prompts):** Every outgoing prompt dispatched to a worker/worktree MUST instruct the agent to use the Orca messaging system (`orca orchestration send`) to message the coordinator/caller upon **completion**, **blockers/decisions**, or **any concerns / notable observations** it noticed (e.g. `orca orchestration send --to "<caller-handle>" --type status --subject "<TASK-ID>: <status>" --body "<summary, PR/branch, verification, concerns/observations>"`).
 - **Project context status:** `.dev/context/CONTEXT.md` is currently a stub (no application code exists yet) and will be populated once actual implementation begins.
 
 ---
