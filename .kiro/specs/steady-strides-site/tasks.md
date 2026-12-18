@@ -176,7 +176,7 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
 - **Objective:** The footer on every page, with mission, quick links, socials, email, legal line, flagged EIN, and the full disclaimer. Plus the HealthDisclaimer component (full and inline).
 - **Owns:** `src/components/Footer.astro`, `src/components/HealthDisclaimer.astro`, `src/dev/fixtures/Footer.astro`, `src/dev/fixtures/HealthDisclaimer.astro`
 - **Respect:** RB-ALL, RB-P1. X-NAV-6, X-FLAG-5/6, X-HEALTH-1, design §3.4. Interim footer brand = the text "Steady Strides" (League Spartan, white on navy) because the PNG can't sit on navy (§8 C-6). Never use `ink-soft` on navy.
-- **Changes:** navy footer (`data-tone="navy"`). Mission (O). `footerRoutes` links. Socials via ExternalLink (omitted if empty). Email `mailto:` (`requireAtLaunch(…, 'OWNER-02')`; ContentSlot on preview, hidden live). Socials ContentSlot (OWNER-04) on preview. Legal = `© {copyrightYear} Steady Strides. ` + `site.footer.legal` (+ `EIN: {ein}` only when `irsApproved`, and throw if the EIN is empty or not `NN-NNNNNNN`). `<HealthDisclaimer variant="full"/>`.
+- **Changes:** navy footer (`data-tone="navy"`). Mission (O). `footerRoutes` links. Socials via ExternalLink (hidden live if empty). Email `mailto:` (`requireAtLaunch(…, 'OWNER-02')`; ContentSlot on preview, hidden live). Socials ContentSlot (OWNER-04) on preview. Legal = `© {copyrightYear} Steady Strides. ` + `site.footer.legal` (+ `EIN: {ein}` only when `irsApproved`, and throw if the EIN is empty or not `NN-NNNNNNN`). `<HealthDisclaimer variant="full"/>`.
 - **Out of scope:** the logo SVG swap (P3-CNT-01), visual polish.
 - **Acceptance:**
   - [ ] Every built page's footer contains the exact owner disclaimer and mission line.
@@ -293,7 +293,7 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
 ### P1-CIT-01 · Citation system and strict guard
 - **Phase/Wave:** P1 · W1 · **Lane:** CITATIONS · **Tier:** BUILD · **Seat:** SOL (careful seat)
 - **Depends on:** P1-FND-05 · **Linked:** L-WHY (→ P1-PG-WHY, same seat recommended)
-- **Objective:** Make it impossible to ship an unsourced statistic. Numbered footnotes, a sources list, a dev flag, and a STRICT build failure.
+- **Objective:** Make it impossible to ship an unsourced statistic. Numbered footnotes, a sources list, a preview badge, a production hide, and a STRICT report failure.
 - **Owns:** `src/components/Claim.astro`, `src/components/Citation.astro`, `src/components/SourceList.astro`, `src/lib/citations.ts`, `src/content/sources.ts`, `tests/citations.test.ts`, `src/dev/fixtures/Claim.astro`, `src/dev/fixtures/SourceList.astro`, `src/dev/fixtures/Citation.astro`
 - **Respect:** RB-ALL, RB-P1. Design §3.5 in full. **Never set a claim to `verified`. Never edit claim text.** Fill a source `title`/`year` only from the live source page, opened in a browser. If you can't open it, leave `null` and file a DN.
 - **Changes:** `buildCitationIndex` (first-appearance numbering, dedupe). Under STRICT, it throws **one aggregated error** listing every non-verified claim ID before any rendering happens. Claim's own throw is a backstop. Claim's three render modes (verified / flagged / throw). Citation `<sup>` links with aria-labels and ids. SourceList `<ol>` with back-links. Fill `sources.ts` metadata. Tests: unknown ids fail, STRICT throws for non-verified claims, numbering is stable.
@@ -898,7 +898,7 @@ Fix lanes take **only** findings from the P3 audit reports that name their files
   - [ ] The email appears in the footer, on Contact, and in the error copy.
   - [ ] `mailto:` works.
   - [ ] Socials render with text labels.
-  - [ ] `contactEmail` disappears from the `V-STRICT` output.
+  - [ ] `OWNER-02` disappears from the `V-STRICT` output. Integrator marks OWNER-02 ☑ in the register and `flags.ts`.
 - **Verify:** `V-CORE`, `V-STRICT`, `V-OWN`
 - **Status:** ⛔ DN-04
 
@@ -922,7 +922,7 @@ Fix lanes take **only** findings from the P3 audit reports that name their files
 - **Respect:** design §3.5. **Only what DN-02 says, word for word.** Fill source title and year from the live page.
 - **Acceptance:**
   - [ ] No "Unsourced claim" badges.
-  - [ ] `V-STRICT` no longer lists any claim.
+  - [ ] `V-STRICT` no longer lists any claim. Integrator marks OWNER-01 ☑.
   - [ ] Every source URL opens in a browser.
 - **Verify:** `V-CORE`, `npm test -- citations`, `V-STRICT`, `V-OWN`
 - **Status:** ⛔ DN-02

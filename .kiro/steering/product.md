@@ -25,7 +25,7 @@ Many residents use phones on slow rural connections and read at varied literacy 
 ## Non-negotiable content rules
 - **Owner copy is verbatim.** Copy from `docs/owner-content-brief.md` is wrapped in `owner()` in `src/content/**` and a test checks it against the brief. Never paraphrase, "tighten", or re-case owner copy. Typos and casing issues go to `DECISION NEEDED`.
 - **Copy that isn't the owner's** (button labels, form messages, privacy text, 404 text, copy taken from planning.md) is wrapped in `ui()` or `pending()`. Every `pending()` string needs owner approval before launch. Once the owner approves it, it becomes `approved(text, 'DN-xx')`.
-- **No statistic renders without a source link.** Production builds fail on any unsourced claim.
+- **No statistic renders without a source link.** The live site leaves out any unproven statistic, and previews mark it "Unsourced claim · OWNER-01".
 - **No invented numbers, testimonials, partner logos, team members, events, or photos of people we don't have rights to.**
 - **No 501(c)(3), "tax-deductible", or EIN language** until `features.irsApproved` is true.
 - **Health content is education, not advice.** The disclaimer appears in the footer of every page and next to every health action.

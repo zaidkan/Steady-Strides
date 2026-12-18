@@ -23,7 +23,7 @@ inclusion: always
 ```
 npm run dev            # local dev server
 npm run build          # static build to dist/
-npm run build:strict   # SS_STRICT=1: fails on unsourced claims and missing launch-required content
+npm run build:strict   # SS_STRICT=1: REPORT mode, fails and lists every open flag (not used for production)
 npm run check          # astro check (types)
 npm run lint           # eslint + html-validate on dist
 npm test               # vitest run
@@ -41,7 +41,7 @@ npm run verify         # everything above except lh and ownership
 - **No new dependencies.** Only the Integrator edits `package.json` and the lockfile. Need a package? File a change request.
 - **No third-party requests on page load** before Phase 3 analytics.
 - **Feature flags live in `src/config/features.ts` only.** A disabled page is never generated (it is injected by `src/integrations/feature-routes.ts` only when its flag is on).
-- **Strict mode:** `src/lib/env.ts` exports `STRICT`. It is true when `SS_STRICT=1`, or when `CONTEXT === 'production'` on Netlify. In strict mode, unsourced claims and missing launch-required content throw during build.
+- **Launch with flags (design.md §9):** production (`CONTEXT === 'production'`) never fails on missing owner content. Empty slots and unproven statistics are hidden. Previews show a dashed `ContentSlot` per open flag. `STRICT` (`SS_STRICT=1` only) is a report mode that throws and lists every open flag. Config mistakes still fail every build: `donations` without a URL, `irsApproved` without an EIN, or an unknown flag ID.
 - **External URLs** live in `src/config/integrations.ts` or `src/content/sources.ts`, never inline in pages.
 - **TypeScript strict.** Every component exports a `Props` interface. Props are a frozen contract (design.md §1). Changing a Props interface requires a contract change request.
 - Secrets: none in the repo. Form notification emails are configured in the Netlify UI by a human.

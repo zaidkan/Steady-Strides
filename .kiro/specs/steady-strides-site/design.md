@@ -354,7 +354,7 @@ export const site = {
             legal: owner('All rights reserved. Steady Strides is a nonprofit organization based in Ohio.'),
             copyrightYear: new Date().getFullYear() /* DN-14; renders "© {year} Steady Strides." before legal */ },
   disclaimer: owner('The information on this website is for education only and is not a substitute for professional medical advice, diagnosis, or treatment. Always talk with your doctor or another qualified health provider about your health.'),
-  contact: { email: null as string|null /* DN-04, launch-required */, phone: null as string|null,
+  contact: { email: null as string|null /* OWNER-02 */, phone: null as string|null,
              location: owner('Columbus, Ohio'), mailingAddress: null as string|null,
              labels: { email: owner('Email'), phone: owner('Phone'), location: owner('Location'), social: owner('Social media') } },
   socials: [] as { network: 'facebook'|'instagram'|'linkedin'|'youtube'|'x'; url: string; label: string }[], // DN-09
@@ -499,7 +499,7 @@ Verification shared by every page (`V-PAGE`): `npm run build && npm run check &&
 | 5 | `#stay-connected` | Section(navy or mist, h2), `p`, EmailSignup (no inner heading) | **Stay connected**: Get updates on programs and events. | O |
 
 - **CTAs:** each section is its own conversion. The page hides the MobileCTABar (P2).
-- **Placeholders:** volunteer role cards ("Good fit if…", plan §2) are **not built** until the owner supplies roles (DN-08). EIN shows only with `irsApproved`, and an empty EIN fails the build.
+- **Placeholders:** volunteer role cards ("Good fit if…", plan §2) have a reserved slot: a dashed ContentSlot on previews (OWNER-15), hidden live until the owner supplies roles. Photo slots `involvedVolunteer` and `involvedPartner` (OWNER-08) work the same way. EIN shows only with `irsApproved`, and an empty EIN fails the build.
 - **SEO:** title "Get Involved | Steady Strides". Description = the intro (67 chars, O). H1 "Get Involved". JSON-LD: none beyond global. Add a `DonateAction` on the NGO only when `donations` is true.
 - **Acceptance:** R-INV-1…6, X-FLAG-3…6. With `irsApproved:false`, `grep -E '501\(c\)\(3\)|tax-deductible|EIN' dist/get-involved/index.html` finds nothing. Hash links land with the heading visible.
 - **Verify:** `V-PAGE`. Flip `donations`/`irsApproved` locally, rebuild, check all three `#donate` states, and revert.
@@ -512,10 +512,10 @@ Verification shared by every page (`V-PAGE`): `npm run build && npm run check &&
 |---|---|---|---|---|
 | 1 | Page header | Section, `h1`, lead `p` | **Contact Us**: Questions, ideas, or want to bring Steady Strides to your community? We'd love to hear from you. | O |
 | 2 | `#message` | Section(h2), Form `contact` | **H2:** Send us a message · fields per §3.2 | U · O labels |
-| 3 | `#details` | Section(mist, h2), `dl` | **H2:** Other ways to reach us<br>Email: `mailto:` link (omit row if null) · Phone: `tel:` (omit if null) · Location: Columbus, Ohio (+ mailing address if set) · Social media: ExternalLinks (omit row if none) | U · O labels · O |
+| 3 | `#details` | Section(mist, h2), `dl` | **H2:** Other ways to reach us<br>Email: `mailto:` link (dashed slot on preview, hidden live if null) · Phone: `tel:` (same) · Location: Columbus, Ohio (+ mailing address if set) · Social media: ExternalLinks (dashed slot on preview, hidden live if none) | U · O labels · O |
 
 - **CTAs:** the form ("Send message"). `?interest=` prefill (R-CON-3) makes deep links like `/contact/?interest=programs` land preselected.
-- **Placeholders:** each missing detail row is omitted. With email null, the error copy drops the "email us at" clause (§3.2). Tracked as OWNER-02. It never fails a production build.
+- **Placeholders:** each missing detail row is a dashed ContentSlot on previews (OWNER-02/03/04) and hidden live. With email null, the error copy drops the "email us at" clause (§3.2). Tracked as OWNER-02. It never fails a production build.
 - **SEO:** title "Contact Us | Steady Strides". Description = the intro (96 chars, O). H1 "Contact Us". JSON-LD: `ContactPage`. NGO `contactPoint` gets the email once it's set.
 - **Acceptance:** R-CON-1…4, X-FORM-1…9. The dropdown has the five owner options plus a "Choose one" empty first option, and it is required.
 - **Verify:** `V-PAGE`. Open `/contact/?interest=partnership` → "Partnership" preselected. Submit empty → the error summary gets focus.
@@ -1006,6 +1006,7 @@ Repo: https://github.com/zaidkan/Steady-Strides  Integration branch: swarm/p<N>
 ---
 
 ## 7. Open decisions and owner blockers
+The plain-language master list is **`docs/flags-register.md`**: OWNER-xx items for the owner, AGENT-xx items for agent findings. The DN table below is the agent-facing view of the same items, and each DN names its OWNER flag where one exists. Since we launch with flags (§9), no row here blocks launch.
 **Bold** = blocks a gate. "Meantime" is what agents do until it's answered, which is also the default if nobody answers before the gate.
 | DN | Question | Blocks | Decides | Meantime (default) |
 |---|---|---|---|---|
@@ -1015,9 +1016,9 @@ Repo: https://github.com/zaidkan/Steady-Strides  Integration branch: swarm/p<N>
 | **DN-04** (OWNER-02) | Contact email (ideally a domain address) | Form notifications | Owner | Email rows hidden. Contact error copy drops the "email us" clause. Submissions are still saved in Netlify. |
 | DN-05 (OWNER-05, ⏸ parked) | Domain name and ownership | Nothing; parked for later | Owner | Launch on the free Netlify address. `SITE_URL` defaults to it. Switching later is a settings change plus a redirect. |
 | DN-06 (OWNER-06/07) | Founder story (2–4 sentences); team names, titles, bios, photos | — | Owner | Story card and team grid are built. Previews show the slots, and production hides them. |
-| DN-07 | Real photos (with consent), or approval of the P2-IMG-01 shortlist | — | Owner | Photo-free layouts. The path is the hero visual. |
-| DN-08 | Volunteer and partner form fields (§3.2 proposal); volunteer roles with "Good fit if…" | — | Owner | Ship the §3.2 fields (U). No role cards. |
-| DN-09 | Social links | — | Owner | Social rows and icons omitted. |
+| DN-07 | Real photos (with consent), or approval of the P2-IMG-01 shortlist | — | Owner | Photo slots built. Dashed boxes on previews. Live is photo-free with the path as the hero visual (OWNER-08). |
+| DN-08 | Volunteer and partner form fields (§3.2 proposal); volunteer roles with "Good fit if…" | — | Owner | Ship the §3.2 fields (U). Role-card slot built, dashed on previews, hidden live (OWNER-15). |
+| DN-09 | Social links | — | Owner | Dashed slots on previews. Hidden live (OWNER-04). |
 | DN-10 | Donation platform (Zeffy / Givebutter / PayPal Giving Fund); IRS status and EIN | `features.donations`, `irsApproved` | Owner | Both flags false. Donate → `#donate` "coming soon". |
 | DN-11 | Spanish version? | — | Owner | Not at launch. All copy lives in `src/content/`, `lang="en"` set, no i18n routing yet. |
 | DN-12 | The partner sentence is missing punctuation: "…community organizations let's bring programs…". OK to add a colon ("…organizations: let's bring…")? | G3 polish | Owner | Ship verbatim. Listed in the AUD-04 report. |
@@ -1027,8 +1028,8 @@ Repo: https://github.com/zaidkan/Steady-Strides  Integration branch: swarm/p<N>
 | DN-16 | Email list provider: Mailchimp or Buttondown | — | Owner | Netlify form `newsletter`. The owner exports it as CSV later. |
 | DN-17 | Analytics: Cloudflare Web Analytics (free) or Plausible (paid) | LCH-01 | Owner | Cloudflare Web Analytics at launch (GUESS: it's the free, cookie-free option). |
 | DN-18 | "Is it free? Do I need insurance?" Owner answers for a short FAQ near the top of Home/Approach (plan §2, RAM pattern) | — | Owner | No FAQ. Nothing implies cost or insurance terms. |
-| **DN-19** | Approve the Privacy page draft. Who handles deletion requests? | **G3** | Owner | Draft (P) ships to previews only. |
-| **DN-20** | Approve the `pending()` strings: Home risk-check block, inline disclaimers, Approach tools copy, Donate "coming soon" | **G3** | Owner | Ship as P on previews. |
+| **DN-19** | Approve the Privacy page draft. Who handles deletion requests? | Owner OK at G3 (OWNER-14) | Owner | Ships live as written and is listed as an open flag until the owner approves. |
+| **DN-20** | Approve the `pending()` strings: Home risk-check block, inline disclaimers, Approach tools copy, Donate "coming soon" | Owner OK at G3 (OWNER-13) | Owner | Ships live as written and is listed as an open flag until the owner approves. |
 | DN-21 | Add the endocrinologist statistic (9 of 32 Appalachian counties; plan §3)? | — | Owner | Not added. |
 | DN-22 | Cite "The good news" and the Columbus/Franklin County sentence? | — | Owner | Not cited. They're not statistics. |
 | DN-23 | Netlify account owner; enable form detection; notification email | **G1 form test**, G3 | Owner + Dispatcher | The Dispatcher's Netlify account for previews. The site transfers to the owner before launch. |
