@@ -21,7 +21,7 @@ const jump = [
   { id: 'donate', label: donate.heading },
   { id: 'stay-connected', label: stayConnected.heading },
 ];
-const photoSizes = '(min-width: 48em) 34rem, 100vw';
+const photoSizes = '(min-width: 64em) 26rem, (min-width: 48em) 43rem, 100vw';
 const jsonLd = features.donations
   ? [
       {
@@ -37,9 +37,9 @@ const jsonLd = features.donations
 <BaseLayout routeId="involved" seo={involved.seo} jsonLd={jsonLd}>
   <Section width="prose">
     <h1>{involved.h1}</h1>
-    <p>{involved.intro}</p>
+    <p class="lead">{involved.intro}</p>
     <nav aria-label={site.a11y.onThisPage}>
-      <ul class="cluster">
+      <ul class="cluster jump-nav">
         {jump.map(({ id, label }) => (
           <li>
             <a href={`#${id}`}>{label}</a>
@@ -49,24 +49,8 @@ const jsonLd = features.donations
     </nav>
   </Section>
 
-  <Section id="volunteer" heading={volunteer.heading} width="prose">
+  <Section id="volunteer" heading={volunteer.heading} class="form-row">
     <p>{volunteer.body}</p>
-    {photos.involvedVolunteer ? (
-      <Img
-        src={photos.involvedVolunteer.src}
-        alt={photos.involvedVolunteer.alt}
-        credit={photos.involvedVolunteer.credit}
-        sizes={photoSizes}
-        aspect="4/3"
-      />
-    ) : (
-      <ContentSlot
-        flag="OWNER-08"
-        kind="photo"
-        label={involvedSlots.volunteerPhoto}
-        aspect="4/3"
-      />
-    )}
     <ContentSlot
       flag="OWNER-15"
       kind="card"
@@ -77,12 +61,36 @@ const jsonLd = features.donations
       idPrefix="volunteer"
       headingId="volunteer-heading"
     />
+    {photos.involvedVolunteer ? (
+      <Img
+        class="form-row-photo"
+        src={photos.involvedVolunteer.src}
+        alt={photos.involvedVolunteer.alt}
+        credit={photos.involvedVolunteer.credit}
+        sizes={photoSizes}
+        aspect="4/3"
+      />
+    ) : (
+      <ContentSlot
+        class="form-row-photo"
+        flag="OWNER-08"
+        kind="photo"
+        label={involvedSlots.volunteerPhoto}
+        aspect="4/3"
+      />
+    )}
   </Section>
 
-  <Section id="partner" tone="mist" heading={partner.heading} width="prose">
+  <Section id="partner" tone="mist" heading={partner.heading} class="form-row">
     <p>{partner.body}</p>
+    <Form
+      schema={forms.partner}
+      idPrefix="partner"
+      headingId="partner-heading"
+    />
     {photos.involvedPartner ? (
       <Img
+        class="form-row-photo"
         src={photos.involvedPartner.src}
         alt={photos.involvedPartner.alt}
         credit={photos.involvedPartner.credit}
@@ -91,17 +99,13 @@ const jsonLd = features.donations
       />
     ) : (
       <ContentSlot
+        class="form-row-photo"
         flag="OWNER-08"
         kind="photo"
         label={involvedSlots.partnerPhoto}
         aspect="4/3"
       />
     )}
-    <Form
-      schema={forms.partner}
-      idPrefix="partner"
-      headingId="partner-heading"
-    />
   </Section>
 
   <Section id="donate" heading={donate.heading} width="prose">
@@ -144,3 +148,32 @@ const jsonLd = features.donations
     <EmailSignup idPrefix="stay-connected-signup" />
   </Section>
 </BaseLayout>
+
+<style>
+  /* Visual spec §2.5 + design §2.5 P2. Layout only.
+     Volunteer and Partner: one column (text, form, photo last) below lg;
+     at >= 64em copy (h2, body, photo) on the left and the form on the
+     right, the same side in both sections so forms scan in one line. */
+  :global(.form-row > .container > *) {
+    max-inline-size: var(--measure);
+  }
+
+  @media (min-width: 64em) {
+    :global(.form-row > .container) {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      column-gap: var(--space-xl);
+      align-items: start;
+    }
+
+    :global(.form-row > .container > *) {
+      grid-column: 1;
+    }
+
+    :global(.form-row > .container > div:has(> .netlify-form)) {
+      grid-column: 2;
+      grid-row: 1 / span 6;
+      margin-block-start: 0;
+    }
+  }
+</style>
