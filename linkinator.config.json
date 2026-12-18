@@ -1,0 +1,9 @@
+{
+  "recurse": true,
+  "checkFragments": true,
+  "skip": [
+    "^https?://(?:[^./]+\\.)*cdc\\.gov(?::\\d+)?(?:[/?#]|$)",
+    "^https?://jom\\.osteopathic\\.org(?::\\d+)?(?:[/?#]|$)",
+    "^https://steady-strides\\.netlify\\.app(?:[/?#]|$)"
+  ]
+}
