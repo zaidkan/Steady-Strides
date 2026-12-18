@@ -29,6 +29,16 @@ if (
 }
 
 const openInNewTab = newTab && url.protocol === 'https:';
+
+// Keep the icon with the last word so it never wraps onto a line alone.
+// The tail is the trailing plain word, or a trailing simple element such as
+// `<span>(CDC)</span>`; anything else keeps the icon in its own span.
+const html = openInNewTab ? await Astro.slots.render('default') : '';
+const tail =
+  /^([\s\S]*?)([^\s<>]+)\s*$/.exec(html) ??
+  /^([\s\S]*?)(<(\w+)\b[^<>]*>[^<]*<\/\3>)\s*$/.exec(html);
+const lead = tail ? tail[1] : html;
+const lastWord = tail ? tail[2] : '';
 ---
 
 <a
@@ -38,12 +48,29 @@ const openInNewTab = newTab && url.protocol === 'https:';
   class={className}
   aria-describedby={ariaDescribedBy}
 >
-  <slot />
-  {openInNewTab && (
+  {openInNewTab ? (
     <>
-      {' '}
-      <Icon name="external" size="s" />{' '}
+      <Fragment set:html={lead} />
+      <span class="external-tail">
+        <Fragment set:html={lastWord} />
+        <Icon name="external" size="s" />
+      </span>
       <span class="visually-hidden">{site.a11y.newTab}</span>
     </>
+  ) : (
+    <slot />
   )}
 </a>
+
+<style>
+  .external-tail {
+    white-space: nowrap;
+  }
+
+  .external-tail :global(svg) {
+    inline-size: 0.8em;
+    block-size: 0.8em;
+    margin-inline-start: 0.2em;
+    vertical-align: -0.05em;
+  }
+</style>

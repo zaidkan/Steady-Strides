@@ -72,62 +72,91 @@ const attributes = {
 )}
 
 <style>
+  /* Visual spec §3 Button. Hover changes color only (design §4.2 item 6):
+     token colors, no tints, no transform, no shadow. */
   .button {
-    --button-bg: var(--bg-inverse);
-    --button-ink: var(--text-inverse);
-    --button-border: transparent;
+    --button-bg: var(--color-navy);
+    --button-ink: var(--color-paper);
+    --button-border: var(--button-bg);
+    --button-hover-bg: var(--color-ink-soft);
+    --button-hover-ink: var(--button-ink);
+    --button-hover-border: var(--button-hover-bg);
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--space-2xs);
     min-inline-size: var(--tap-min);
-    min-block-size: var(--tap-min);
-    padding: var(--space-2xs) var(--space-s);
+    min-block-size: var(--space-xl);
+    padding: var(--space-xs) var(--space-m);
     border: 2px solid var(--button-border);
     border-radius: var(--radius-s);
     background-color: var(--button-bg);
     color: var(--button-ink);
     font: inherit;
     font-weight: var(--weight-bold);
+    line-height: 1.2;
+    text-align: center;
     text-decoration: none;
     cursor: pointer;
+    transition:
+      background-color var(--dur-fast) linear,
+      border-color var(--dur-fast) linear,
+      color var(--dur-fast) linear;
   }
 
+  /* On navy: primary is a white fill. */
   .button[data-button-tone='dark'] {
-    --button-bg: var(--text-inverse);
-    --button-ink: var(--bg-inverse);
+    --button-bg: var(--color-paper);
+    --button-ink: var(--color-navy);
+    --button-hover-bg: var(--color-mist);
   }
 
   .button[data-variant='secondary'] {
     --button-bg: transparent;
-    --button-ink: var(--bg-inverse);
-    --button-border: currentColor;
+    --button-ink: var(--color-navy);
+    --button-border: var(--color-navy);
+    --button-hover-bg: var(--color-mist);
+    --button-hover-border: var(--color-navy);
   }
 
+  /* On mist, the mist hover fill would vanish: use paper instead. */
+  :global(.section[data-tone='mist']) .button[data-variant='secondary'] {
+    --button-hover-bg: var(--color-paper);
+  }
+
+  /* Gold is allowed as text and borders on navy only. */
   .button[data-variant='secondary'][data-button-tone='dark'] {
-    --button-ink: var(--text-inverse);
+    --button-ink: var(--color-paper);
+    --button-border: var(--color-paper);
+    --button-hover-bg: transparent;
+    --button-hover-ink: var(--accent);
+    --button-hover-border: var(--accent);
   }
 
+  /* Gold fill is Donate only. */
   .button[data-variant='donate'] {
     --button-bg: var(--accent);
-    --button-ink: var(--bg-inverse);
+    --button-ink: var(--color-navy);
+    --button-hover-bg: var(--accent);
+    --button-hover-border: var(--accent-text);
   }
 
   .button[data-size='l'] {
-    padding: var(--space-xs) var(--space-l);
+    min-block-size: 3.5rem;
+    padding-inline: var(--space-l);
   }
 
   .button:not([aria-disabled='true']):hover {
-    /* Dimming in linear sRGB preserves the required Donate text contrast. */
-    background-color: color-mix(in srgb-linear, var(--button-bg) 90%, black);
+    background-color: var(--button-hover-bg);
+    border-color: var(--button-hover-border);
+    color: var(--button-hover-ink);
   }
 
-  .button:not([aria-disabled='true']):active {
-    background-color: color-mix(in srgb-linear, var(--button-bg) 85%, black);
-  }
-
-  .button[aria-disabled='true'] {
+  /* Disabled: no hover change (also beats the global a:hover color). */
+  .button[aria-disabled='true'],
+  .button[aria-disabled='true']:hover {
+    color: var(--button-ink);
     border-color: currentColor;
     border-style: dashed;
     cursor: not-allowed;
@@ -135,5 +164,12 @@ const attributes = {
 
   .button[aria-busy='true']:not([aria-disabled='true']) {
     cursor: progress;
+  }
+
+  /* Two half-width buttons (MobileCTABar) still fit their labels at 320. */
+  @media (width < 22.5em) {
+    .button {
+      padding-inline: var(--space-xs);
+    }
   }
 </style>
