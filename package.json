@@ -1,0 +1,46 @@
+{
+  "name": "steady-strides",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:strict": "node scripts/run.mjs build:strict",
+    "check": "astro check",
+    "lint": "eslint . && node scripts/run.mjs html",
+    "test": "vitest run",
+    "verify:dist": "node scripts/run.mjs dist",
+    "verify:flags": "node scripts/run.mjs flags",
+    "verify:a11y": "node scripts/run.mjs a11y",
+    "verify:links": "node scripts/run.mjs links",
+    "verify:lh": "node scripts/run.mjs lh",
+    "verify:ownership": "node scripts/run.mjs ownership",
+    "verify": "npm run build && npm run check && npm run lint && npm test && npm run verify:dist && npm run verify:flags && npm run verify:a11y && npm run verify:links"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/atkinson-hyperlegible-next": "5.3.1",
+    "@fontsource-variable/league-spartan": "5.3.1",
+    "astro": "7.5.2",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@lhci/cli": "0.18.0",
+    "@playwright/test": "1.66.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "html-validate": "11.29.0",
+    "linkinator": "8.1.0",
+    "pa11y-ci": "5.0.0",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  }
+}
