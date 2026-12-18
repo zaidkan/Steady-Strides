@@ -12,8 +12,16 @@ export interface Props {
 const { icon, title, body } = Astro.props;
 ---
 
-<li>
+<li class="stack">
   <Icon name={icon} />
   <h3>{title}</h3>
   <p>{body}</p>
 </li>
+
+<style>
+  li {
+    gap: var(--space-2xs);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+</style>

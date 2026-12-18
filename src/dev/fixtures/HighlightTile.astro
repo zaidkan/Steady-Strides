@@ -1,13 +1,14 @@
 ---
 import HighlightTile from '../../components/HighlightTile.astro';
-import { ui } from '../../content/helpers';
-import { site } from '../../content/site';
+import { owner } from '../../content/helpers';
 ---
 
 <ul>
   <HighlightTile
     icon="education"
-    title={ui('Education')}
-    body={site.footer.mission}
+    title={owner('Education')}
+    body={owner(
+      'Clear, practical lessons on diabetes risk, blood sugar, nutrition, and movement.',
+    )}
   />
 </ul>

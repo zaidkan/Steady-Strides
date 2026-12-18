@@ -1,13 +1,14 @@
 ---
 import FocusAreaItem from '../../components/FocusAreaItem.astro';
-import { ui } from '../../content/helpers';
-import { site } from '../../content/site';
+import { owner } from '../../content/helpers';
 ---
 
 <ul>
   <FocusAreaItem
-    icon="community"
-    title={ui('Community-based delivery')}
-    body={site.footer.mission}
+    icon="culture"
+    title={owner('Culturally responsive outreach.')}
+    body={owner(
+      'We build trust through local partnerships and respectful engagement with communities that have historically been underserved by the healthcare system.',
+    )}
   />
 </ul>

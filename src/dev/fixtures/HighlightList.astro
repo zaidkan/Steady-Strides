@@ -1,11 +1,30 @@
 ---
 import HighlightList from '../../components/HighlightList.astro';
-import { ui } from '../../content/helpers';
-import { site } from '../../content/site';
+import { owner } from '../../content/helpers';
 ---
 
 <HighlightList
   items={[
-    { icon: 'education', title: ui('Education'), body: site.footer.mission },
+    {
+      icon: 'education',
+      title: owner('Education'),
+      body: owner(
+        'Clear, practical lessons on diabetes risk, blood sugar, nutrition, and movement.',
+      ),
+    },
+    {
+      icon: 'prevention',
+      title: owner('Prevention'),
+      body: owner(
+        'Early screening and support to help people prevent or delay type 1 and 2 diabetic complications.',
+      ),
+    },
+    {
+      icon: 'mobility',
+      title: owner('Mobility'),
+      body: owner(
+        'Connecting neighbors to care, resources, and the confidence to keep moving forward.',
+      ),
+    },
   ]}
 />
