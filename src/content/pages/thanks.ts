@@ -1,13 +1,25 @@
-import { ui } from '../helpers';
+import { href } from '../../config/routes';
+import { forms } from '../forms';
+import { owner, ui } from '../helpers';
+import { site } from '../site';
 import type { ThanksContent } from '../types';
 
 const h1 = ui('Thanks. We got your form.');
+const body = ui("We'll be in touch by email.");
 
-// STUB
 export const thanks = {
   h1,
-  seo: {
-    title: h1,
-    description: ui("We'll be in touch by email."),
-  },
-} satisfies Partial<ThanksContent>;
+  body,
+  seo: { title: h1, description: body },
+  links: [
+    { label: owner('Home'), href: href('home') },
+    { label: site.cta.getInvolved, href: href('involved') },
+  ],
+} satisfies ThanksContent;
+
+export const thanksMessages = {
+  [forms.contact.name]: forms.contact.success,
+  [forms.volunteer.name]: forms.volunteer.success,
+  [forms.partner.name]: forms.partner.success,
+  [forms.newsletter.name]: forms.newsletter.success,
+};
