@@ -123,8 +123,8 @@ Long-form reading page: everything **prose** width except the callout.
 | Section | Tone · width | Recipe |
 |---|---|---|
 | Page header | paper · prose | h1, `.lead`, jump nav as a `.cluster` of text links (not buttons) |
-| `#volunteer` | paper · wide | `.split.split-wide-start`: left = h2, body, form (form max `--measure`); right = photo 4/3 or slot. Below `md`: text, form, photo last |
-| `#partner` | mist · wide | same as volunteer, photo on the right again (no zig-zag: forms stay left for scanning) |
+| `#volunteer` | paper · wide | At ≥ 64em, left copy column (2fr) with h2, body, roles slot, and 4/3 photo or slot. Right form column (3fr). Below 64em, one column with text, form, then photo or slot. |
+| `#partner` | mist · wide | Same layout as Volunteer. At ≥ 64em, copy and photo or slot in the left column (2fr), form in the right column (3fr). Below 64em, one column with text, form, then photo or slot. |
 | `#donate` | paper · prose | h2, body, the state block (coming-soon line + link, or the Donate button) |
 | `#stay-connected` | mist · prose | h2, body, EmailSignup stacked. (Navy is allowed later, but only after FormField gets an on-navy state.) |
 
