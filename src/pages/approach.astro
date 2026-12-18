@@ -1,8 +1,111 @@
 ---
-import { approach } from '../content/pages/approach';
+import { photos } from '../assets/photos';
+import Button from '../components/Button.astro';
+import ContentSlot from '../components/ContentSlot.astro';
+import EmailSignup from '../components/EmailSignup.astro';
+import ExternalLink from '../components/ExternalLink.astro';
+import FocusAreaList from '../components/FocusAreaList.astro';
+import HealthAction from '../components/HealthAction.astro';
+import HealthDisclaimer from '../components/HealthDisclaimer.astro';
+import Img from '../components/Img.astro';
+import Section from '../components/Section.astro';
+import { href, isEnabled } from '../config/routes';
+import { approach, approachLabels } from '../content/pages/approach';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const { upcoming, events, tools, nextStep } = approach;
+const heroPhoto = photos.approachHero;
+const formatDate = new Intl.DateTimeFormat('en-US', {
+  weekday: 'long',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
 ---
 
 <BaseLayout routeId="approach" seo={approach.seo}>
-  <h1>{approach.h1}</h1>
+  <Section width="prose">
+    <div class="stack">
+      <h1>{approach.h1}</h1>
+      <p>{approach.intro}</p>
+      {heroPhoto ? (
+        <Img
+          src={heroPhoto.src}
+          alt={heroPhoto.alt}
+          credit={heroPhoto.credit}
+          sizes="(min-width: 48em) 34rem, 100vw"
+          aspect="3/2"
+          loading="eager"
+        />
+      ) : (
+        <ContentSlot
+          flag="OWNER-08"
+          kind="photo"
+          label={approachLabels.heroPhoto}
+          aspect="3/2"
+        />
+      )}
+    </div>
+  </Section>
+
+  <Section
+    id="focus-areas"
+    heading={approach.focusAreasHeading}
+    headingVisuallyHidden
+  >
+    <FocusAreaList items={approach.focusAreas} />
+  </Section>
+
+  <Section id="upcoming" tone="mist" heading={upcoming.heading} width="prose">
+    {events.length === 0 ? (
+      <>
+        <p>{upcoming.empty}</p>
+        <EmailSignup idPrefix="upcoming-signup" />
+      </>
+    ) : (
+      <ul class="stack">
+        {events.map((event) => (
+          <li>
+            <h3>{event.title}</h3>
+            <p>
+              {[
+                <time datetime={event.date}>
+                  {formatDate.format(new Date(event.date))}
+                </time>,
+                `, ${event.venue}, ${event.town}`,
+              ]}
+            </p>
+            {event.whatToBring && <p>{event.whatToBring}</p>}
+            {event.signupUrl && (
+              <ExternalLink href={event.signupUrl}>
+                {approachLabels.eventSignup}
+              </ExternalLink>
+            )}
+          </li>
+        ))}
+      </ul>
+    )}
+    {isEnabled('events') && (
+      <p>
+        <a href={href('events')}>{approachLabels.allEvents}</a>
+      </p>
+    )}
+  </Section>
+
+  <Section id="check-your-risk" heading={tools.heading} width="prose">
+    <div class="stack">
+      <HealthAction id="approach-risk-test" {...tools.riskTest} />
+      <HealthAction id="approach-dpp-locator" {...tools.dppLocator} />
+    </div>
+  </Section>
+
+  <Section id="health-information" width="prose">
+    <HealthDisclaimer variant="full" />
+  </Section>
+
+  <Section width="prose">
+    <Button variant="primary" href={nextStep.href}>
+      {nextStep.label}
+    </Button>
+  </Section>
 </BaseLayout>
