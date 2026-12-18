@@ -1,5 +1,6 @@
 ---
 import { site } from '../content/site';
+import Icon from './Icon.astro';
 
 export interface Props {
   href: string;
@@ -8,15 +9,34 @@ export interface Props {
 }
 
 const { href, newTab = true, class: className } = Astro.props;
-const openInNewTab = newTab && href.startsWith('https:');
+const url = URL.parse(href);
+
+if (
+  !url ||
+  (url.protocol !== 'mailto:' &&
+    url.protocol !== 'tel:' &&
+    !(url.protocol === 'https:' && /^https:\/\/[^/\\?#\s]/i.test(href)))
+) {
+  throw new Error(
+    'ExternalLink requires an absolute https:, mailto:, or tel: URL.',
+  );
+}
+
+const openInNewTab = newTab && url.protocol === 'https:';
 ---
 
 <a
-  href={href}
+  href={url.href}
   target={openInNewTab ? '_blank' : undefined}
   rel={openInNewTab ? 'noopener' : undefined}
   class={className}
 >
   <slot />
-  {openInNewTab && <span class="visually-hidden">{site.a11y.newTab}</span>}
+  {openInNewTab && (
+    <>
+      {' '}
+      <Icon name="external" size="s" />{' '}
+      <span class="visually-hidden">{site.a11y.newTab}</span>
+    </>
+  )}
 </a>

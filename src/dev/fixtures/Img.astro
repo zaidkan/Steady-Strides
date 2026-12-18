@@ -1,7 +1,26 @@
 ---
 import Img from '../../components/Img.astro';
-import { logoMark } from '../../assets/brand';
+import { logoFull, logoMark } from '../../assets/brand';
 import { ui } from '../../content/helpers';
+import { site } from '../../content/site';
 ---
 
-<Img src={logoMark} alt={ui('Steady Strides logo')} sizes="100vw" />
+<Img src={logoFull} alt={ui('Steady Strides logo')} sizes="100vw" />
+<div class="credited-example">
+  <Img
+    src={logoMark}
+    alt=""
+    sizes="(min-width: 30em) 480px, 100vw"
+    widths={[240, 480]}
+    loading="eager"
+    fetchpriority="high"
+    aspect="1/1"
+    credit={site.name}
+  />
+</div>
+
+<style>
+  .credited-example {
+    max-inline-size: 480px;
+  }
+</style>
