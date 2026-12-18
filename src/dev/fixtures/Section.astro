@@ -1,8 +1,33 @@
 ---
 import Section from '../../components/Section.astro';
+import { href } from '../../config/routes';
+import { ui } from '../../content/helpers';
 import { site } from '../../content/site';
 ---
 
-<Section id="section-example" heading={site.name}>
+<Section
+  id="section-example"
+  tone="paper"
+  width="wide"
+  heading={ui('Paper section')}
+>
   <p>{site.footer.mission}</p>
+</Section>
+<Section
+  tone="mist"
+  width="prose"
+  heading={ui('Mist section')}
+  headingLevel={3}
+>
+  <p>{site.footer.mission}</p>
+</Section>
+<Section
+  tone="navy"
+  width="wide"
+  heading={ui('Navy section')}
+  headingLevel={3}
+  headingVisuallyHidden
+>
+  <p>{site.footer.mission}</p>
+  <a href={href('contact')}>{site.cta.contact}</a>
 </Section>

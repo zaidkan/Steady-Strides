@@ -1,6 +1,71 @@
 ---
 import Button from '../../components/Button.astro';
+import Section from '../../components/Section.astro';
+import { integrations } from '../../config/integrations';
+import { href } from '../../config/routes';
+import { forms } from '../../content/forms';
 import { ui } from '../../content/helpers';
+import { site } from '../../content/site';
+import { donateHref, donateIsExternal } from '../../lib/links';
+
+const tones = [
+  { button: 'light', surface: 'paper', heading: ui('Light surface') },
+  { button: 'dark', surface: 'navy', heading: ui('Navy surface') },
+] as const;
+const sizes = ['m', 'l'] as const;
 ---
 
-<Button variant="primary">{ui('Send message')}</Button>
+{tones.map(({ button, surface, heading }) => (
+  <Section tone={surface} heading={heading} headingLevel={3}>
+    <div class="stack">
+      {sizes.map((size) => (
+        <div class="cluster">
+          <Button variant="primary" tone={button} size={size}>
+            {forms.contact.submit}
+          </Button>
+          <Button
+            variant="secondary"
+            tone={button}
+            size={size}
+            href={href('contact')}
+          >
+            {site.cta.contact}
+          </Button>
+          <Button
+            variant="donate"
+            tone={button}
+            size={size}
+            href={donateHref()}
+            external={donateIsExternal()}
+          >
+            {site.cta.donate}
+          </Button>
+        </div>
+      ))}
+      <div class="cluster">
+        <Button variant="primary" type="submit" tone={button} disabled>
+          {forms.contact.submit}
+        </Button>
+        <Button
+          variant="secondary"
+          href={href('contact')}
+          tone={button}
+          disabled
+        >
+          {site.cta.contact}
+        </Button>
+        <Button variant="primary" tone={button} busy>
+          {forms.ui.sending}
+        </Button>
+        <Button
+          variant="secondary"
+          href={integrations.dppLocator.url}
+          tone={button}
+          external
+        >
+          {ui('Find a CDC-recognized program')}
+        </Button>
+      </div>
+    </div>
+  </Section>
+))}

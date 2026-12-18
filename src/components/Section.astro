@@ -11,23 +11,63 @@ export interface Props {
 
 const {
   id,
+  tone = 'paper',
+  width = 'wide',
   heading,
   headingLevel = 2,
   headingVisuallyHidden,
   class: className,
 } = Astro.props;
 const Heading = headingLevel === 3 ? 'h3' : 'h2';
-const headingId = id && heading ? `${id}-heading` : undefined;
+const headingId = heading
+  ? `${id ?? `section-${crypto.randomUUID()}`}-heading`
+  : undefined;
 ---
 
-<section id={id} aria-labelledby={headingId} class={className}>
-  {heading && (
-    <Heading
-      id={headingId}
-      class:list={{ 'visually-hidden': headingVisuallyHidden }}
-    >
-      {heading}
-    </Heading>
-  )}
-  <slot />
+<section
+  id={id}
+  aria-labelledby={headingId}
+  data-tone={tone}
+  class:list={['section', className]}
+>
+  <div class:list={['container', { 'section-prose': width === 'prose' }]}>
+    {heading && (
+      <Heading
+        id={headingId}
+        class:list={{ 'visually-hidden': headingVisuallyHidden }}
+      >
+        {heading}
+      </Heading>
+    )}
+    <slot />
+  </div>
 </section>
+
+<style>
+  .section {
+    --bg: var(--text-inverse);
+    --text: var(--bg-inverse);
+    --focus-dark: var(--focus-light);
+
+    padding-block: var(--section-pad);
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  .section[data-tone='mist'] {
+    --bg: var(--bg-alt);
+  }
+
+  .section[data-tone='navy'] {
+    --bg: var(--bg-inverse);
+    --text: var(--text-inverse);
+    --focus-dark: var(--accent);
+  }
+
+  .section-prose {
+    max-inline-size: min(
+      var(--container-max),
+      calc(var(--measure) + 2 * var(--container-pad))
+    );
+  }
+</style>
