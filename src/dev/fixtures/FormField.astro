@@ -2,7 +2,18 @@
 import FormField from '../../components/FormField.astro';
 import { forms } from '../../content/forms';
 
-const [field] = forms.contact.fields;
+const phone = forms.volunteer.fields.find((field) => field.type === 'tel');
 ---
 
-{field && <FormField field={field} idPrefix="field-example" />}
+{forms.contact.fields.map((field) => (
+  <FormField field={field} idPrefix="field-example" />
+))}
+{phone && (
+  <>
+    <FormField field={phone} idPrefix="field-example" />
+    <fieldset disabled>
+      <legend>{phone.label}</legend>
+      <FormField field={phone} idPrefix="disabled-field-example" />
+    </fieldset>
+  </>
+)}
