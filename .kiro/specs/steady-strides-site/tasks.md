@@ -36,6 +36,17 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
 
 **Status legend:** ☐ open · ◐ in progress (seat) · ☑ merged · ⛔ blocked (DN-xx)
 
+## Dispatching & Dependency Notes (Anti-Waste Guide)
+To avoid wasting tokens/turns on tasks whose dependencies are not yet merged:
+1. **P1 Wave 0b (`P1-FND-02`, `P1-FND-03`, `P1-FND-04`):** These three cross-import each other (`FND-02` imports `types.ts`, `flags.ts`, `site.ts`; `FND-03` imports `BaseLayout`, `Gallery`, `routes.ts`, `site.ts`, `forms.ts`). Their individual PRs verify `verify:ownership` + isolated checks only; `Source.title` and `Source.url` are nullable (`string | null`) in `types.ts` until `CIT-01`. Full `V-CORE` + `SS_GALLERY=1` runs in **`P1-FND-05`** after all three merge.
+2. **P1 Wave 1 — `P1-QA-01` first:** `V-DIST`, `V-A11Y`, and `tests/copy.test.ts` do not exist until `P1-QA-01` merges. Dispatch `P1-QA-01` in the first Wave 1 batch; other W1 PRs skip missing verify scripts until `P1-QA-01` lands (then `P1-INT-01` runs the full suite).
+3. **P1 Wave 1 — Linked chains (do NOT run in parallel with their upstream):**
+   - `P1-FRM-01` → merge → `P1-FRM-02` (same seat; `FRM-02` extends `validate.ts` from `FRM-01`).
+   - `P1-CIT-01` → merge → `P1-PG-WHY` (same seat recommended; `PG-WHY` uses `CIT-01` data).
+   - **Recommended W1 batching:** Batch 1 = `P1-QA-01`, `P1-SHL-01`, `P1-SHL-02`, `P1-PRM-01`, `P1-PRM-02`, `P1-BLK-01`, `P1-BLK-02`, `P1-FRM-01`, `P1-CIT-01`, `P1-SEO-01`, `P1-FLG-01`. Batch 2 (after components + QA merge) = `P1-FRM-02` + all `P1-PG-*` pages (so page agents can verify against real components and real `V-PAGE` checks).
+4. **P2 Wave 0 → Wave 1:** Only `P2-DS-01` and `P2-IMG-01` can start at P2 kickoff. `P2-PTH-01` and all `P2-CMP-*` tasks **must wait** for `P2-DS-01` (`docs/visual-spec.md`) to merge. P2 page passes should wait for `P2-CMP-*` + `P2-PTH-01` to merge.
+5. **P3 Audits → Fixes → Content:** `P3-AUD-01..06` are read-only and 100% parallel at P3 kickoff. `P3-FIX-*` wait for audit reports. `P3-CNT-*` only start when their specific `OWNER-xx`/`DN-xx` blocker is resolved by the owner.
+
 ---
 
 # PHASE 1: Functionality (integration branch `swarm/p1`)
