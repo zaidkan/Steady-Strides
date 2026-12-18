@@ -1,0 +1,17 @@
+---
+import type { HighlightTileProps } from '../content/types';
+import HighlightTile from './HighlightTile.astro';
+
+export interface Props {
+  items: HighlightTileProps[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<ul role="list" class={className}>
+  {items.map((item) => (
+    <HighlightTile {...item} />
+  ))}
+</ul>

@@ -1,0 +1,21 @@
+---
+import Claim from '../../components/Claim.astro';
+import { ui } from '../../content/helpers';
+import type { CitationIndex, ClaimEntry } from '../../content/types';
+
+const claim: ClaimEntry = {
+  id: 'appalachia-rates-mortality',
+  text: ui('Citation example'),
+  sourceIds: [],
+  status: 'needs-review',
+};
+const index: CitationIndex = {
+  numbers: new Map(),
+  sourceIds: [],
+  claimIdsBySource: new Map(),
+};
+---
+
+<p>
+  <Claim claim={claim} index={index} />
+</p>

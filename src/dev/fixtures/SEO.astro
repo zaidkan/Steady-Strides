@@ -1,0 +1,16 @@
+---
+import SEO from '../../components/SEO.astro';
+import { site } from '../../content/site';
+---
+
+<template>
+  <SEO
+    seo={{
+      title: site.seo.homeTitle,
+      description: site.seo.defaultDescription,
+      titleExact: true,
+    }}
+    canonicalPath="/"
+    noindex={true}
+  />
+</template>

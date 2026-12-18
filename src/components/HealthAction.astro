@@ -1,0 +1,24 @@
+---
+import { site } from '../content/site';
+
+export interface Props {
+  label: string;
+  href: string;
+  provider: string;
+  description?: string;
+  disclaimer: string;
+  id: string;
+}
+
+const { label, href, provider, description, disclaimer, id } = Astro.props;
+const disclaimerId = `${id}-disclaimer`;
+---
+
+<div id={id}>
+  <a href={href} target="_blank" rel="noopener" aria-describedby={disclaimerId}>
+    {label} <span>({provider})</span>
+    <span class="visually-hidden">{site.a11y.newTab}</span>
+  </a>
+  {description && <p>{description}</p>}
+  <p id={disclaimerId}>{disclaimer}</p>
+</div>

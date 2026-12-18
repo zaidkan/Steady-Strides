@@ -1,0 +1,47 @@
+---
+import type { FieldSchema } from '../content/types';
+
+export interface Props {
+  field: FieldSchema;
+  idPrefix: string;
+  value?: string;
+}
+
+const { field, idPrefix, value } = Astro.props;
+const id = `${idPrefix}-${field.name}`;
+const hintId = field.hint ? `${id}-hint` : undefined;
+const attributes = {
+  id,
+  name: field.name,
+  required: field.required,
+  'aria-describedby': hintId,
+};
+---
+
+<div>
+  <label for={id}>{field.label}</label>
+  {field.hint && <p id={hintId}>{field.hint}</p>}
+  {field.type === 'textarea' ? (
+    <textarea
+      {...attributes}
+      rows={field.rows}
+      maxlength={field.maxLength}
+    >{value}</textarea>
+  ) : field.type === 'select' ? (
+    <select {...attributes}>
+      {field.options?.map((option) => (
+        <option value={option.value} selected={value === option.value}>
+          {option.label}
+        </option>
+      ))}
+    </select>
+  ) : (
+    <input
+      {...attributes}
+      type={field.type}
+      autocomplete={field.autocomplete}
+      maxlength={field.maxLength}
+      value={value}
+    />
+  )}
+</div>

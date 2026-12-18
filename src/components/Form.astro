@@ -1,0 +1,35 @@
+---
+import { integrations } from '../config/integrations';
+import { forms } from '../content/forms';
+import type { FormSchema } from '../content/types';
+import FormField from './FormField.astro';
+
+export interface Props {
+  schema: FormSchema;
+  idPrefix: string;
+  headingId?: string;
+}
+
+const { schema, idPrefix, headingId } = Astro.props;
+const action = `${integrations.forms.successPath}?form=${schema.name}`;
+---
+
+<form
+  name={schema.name}
+  method="POST"
+  action={action}
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  aria-labelledby={headingId}
+>
+  <input type="hidden" name="form-name" value={schema.name} />
+  <p hidden>
+    <label>
+      {forms.ui.honeypot} <input name="bot-field" />
+    </label>
+  </p>
+  {schema.fields.map((field) => (
+    <FormField field={field} idPrefix={idPrefix} />
+  ))}
+  <button type="submit">{schema.submit}</button>
+</form>

@@ -1,0 +1,14 @@
+---
+import HealthAction from '../../components/HealthAction.astro';
+import { integrations } from '../../config/integrations';
+import { ui } from '../../content/helpers';
+import { site } from '../../content/site';
+---
+
+<HealthAction
+  id="health-action-example"
+  href={integrations.riskTest.url}
+  label={ui('Take the 1-minute risk test')}
+  provider={integrations.riskTest.provider}
+  disclaimer={site.disclaimer}
+/>

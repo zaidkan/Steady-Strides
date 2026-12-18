@@ -1,0 +1,8 @@
+---
+import FormField from '../../components/FormField.astro';
+import { forms } from '../../content/forms';
+
+const [field] = forms.contact.fields;
+---
+
+{field && <FormField field={field} idPrefix="field-example" />}

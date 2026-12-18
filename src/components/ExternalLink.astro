@@ -1,0 +1,22 @@
+---
+import { site } from '../content/site';
+
+export interface Props {
+  href: string;
+  newTab?: boolean;
+  class?: string;
+}
+
+const { href, newTab = true, class: className } = Astro.props;
+const openInNewTab = newTab && href.startsWith('https:');
+---
+
+<a
+  href={href}
+  target={openInNewTab ? '_blank' : undefined}
+  rel={openInNewTab ? 'noopener' : undefined}
+  class={className}
+>
+  <slot />
+  {openInNewTab && <span class="visually-hidden">{site.a11y.newTab}</span>}
+</a>

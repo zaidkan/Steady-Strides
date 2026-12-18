@@ -1,0 +1,14 @@
+---
+import SourceList from '../../components/SourceList.astro';
+import type { CitationIndex } from '../../content/types';
+
+const index: CitationIndex = {
+  numbers: new Map([['cdc-appalachia', 1]]),
+  sourceIds: ['cdc-appalachia'],
+  claimIdsBySource: new Map([
+    ['cdc-appalachia', ['appalachia-rates-mortality']],
+  ]),
+};
+---
+
+<SourceList index={index} headingId="SourceList" />

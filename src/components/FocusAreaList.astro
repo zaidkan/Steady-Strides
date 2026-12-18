@@ -1,0 +1,17 @@
+---
+import type { FocusAreaItemProps } from '../content/types';
+import FocusAreaItem from './FocusAreaItem.astro';
+
+export interface Props {
+  items: FocusAreaItemProps[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<ul role="list" class={className}>
+  {items.map((item) => (
+    <FocusAreaItem {...item} />
+  ))}
+</ul>

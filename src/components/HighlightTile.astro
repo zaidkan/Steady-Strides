@@ -1,0 +1,19 @@
+---
+import type { IconName } from '../content/types';
+import Icon from './Icon.astro';
+
+export interface Props {
+  icon: IconName;
+  title: string;
+  body: string;
+  headingLevel?: 3;
+}
+
+const { icon, title, body } = Astro.props;
+---
+
+<li>
+  <Icon name={icon} />
+  <h3>{title}</h3>
+  <p>{body}</p>
+</li>

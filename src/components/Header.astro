@@ -1,0 +1,24 @@
+---
+import { href, navRoutes, type RouteId } from '../config/routes';
+import { site } from '../content/site';
+
+export interface Props {
+  current: RouteId;
+}
+
+const { current } = Astro.props;
+---
+
+<header>
+  <nav aria-label={site.a11y.mainNav}>
+    <ul>
+      {navRoutes.map(({ id, navLabel }) => (
+        <li>
+          <a href={href(id)} aria-current={id === current ? 'page' : undefined}>
+            {navLabel}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
