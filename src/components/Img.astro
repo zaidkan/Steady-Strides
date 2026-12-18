@@ -18,24 +18,52 @@ const {
   src,
   alt,
   sizes,
-  widths,
+  widths = [480, 800, 1200],
   loading = 'lazy',
   fetchpriority,
+  aspect,
   credit,
   class: className,
 } = Astro.props;
-const image = { src, alt, sizes, widths, loading, fetchpriority };
+const Wrapper = credit ? 'figure' : 'div';
 ---
 
-{credit ? (
-  <figure class={className}>
-    <Picture {...image} formats={['avif', 'webp']} />
-    <figcaption>{credit}</figcaption>
-  </figure>
-) : (
+<Wrapper class:list={['responsive-image', className]} data-aspect={aspect}>
   <Picture
-    {...image}
+    src={src}
+    alt={alt}
+    sizes={sizes}
+    widths={widths}
+    loading={loading}
+    fetchpriority={fetchpriority}
     formats={['avif', 'webp']}
-    pictureAttributes={{ class: className }}
   />
-)}
+  {credit && <figcaption>{credit}</figcaption>}
+</Wrapper>
+
+<style>
+  .responsive-image :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--image-aspect, auto);
+    object-fit: cover;
+  }
+
+  [data-aspect='3/2'] {
+    --image-aspect: 3 / 2;
+  }
+  [data-aspect='4/3'] {
+    --image-aspect: 4 / 3;
+  }
+  [data-aspect='1/1'] {
+    --image-aspect: 1 / 1;
+  }
+  [data-aspect='16/9'] {
+    --image-aspect: 16 / 9;
+  }
+
+  figcaption {
+    font-size: var(--step--1);
+  }
+</style>
