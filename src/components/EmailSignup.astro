@@ -1,6 +1,11 @@
 ---
+import { integrations } from '../config/integrations';
+import { href } from '../config/routes';
 import { forms } from '../content/forms';
+import { emailAdapter } from '../lib/email-adapter';
+import Button from './Button.astro';
 import Form from './Form.astro';
+import FormField from './FormField.astro';
 
 export interface Props {
   idPrefix: string;
@@ -10,13 +15,84 @@ export interface Props {
   layout?: 'inline' | 'stacked';
 }
 
-const { idPrefix, heading, headingLevel = 2, body } = Astro.props;
+const {
+  idPrefix,
+  heading,
+  headingLevel = 2,
+  body,
+  layout = 'stacked',
+} = Astro.props;
 const Heading = headingLevel === 3 ? 'h3' : 'h2';
 const headingId = heading ? `${idPrefix}-heading` : undefined;
+const hasCopy = Boolean(heading || body);
+const adapter = emailAdapter(integrations.email);
+const [emailField] = forms.newsletter.fields;
 ---
 
-<div>
-  {heading && <Heading id={headingId}>{heading}</Heading>}
-  {body && <p>{body}</p>}
-  <Form schema={forms.newsletter} idPrefix={idPrefix} headingId={headingId} />
+<div
+  class:list={['email-signup', { inline: layout === 'inline' && hasCopy }]}
+  data-layout={layout}
+>
+  {hasCopy && (
+    <div class="signup-copy">
+      {heading && <Heading id={headingId}>{heading}</Heading>}
+      {body && <p>{body}</p>}
+    </div>
+  )}
+  {adapter.netlify ? (
+    <Form schema={forms.newsletter} idPrefix={idPrefix} headingId={headingId} />
+  ) : (
+    <form
+      class="external-signup stack"
+      name={forms.newsletter.name}
+      action={adapter.action}
+      method={adapter.method}
+      aria-labelledby={headingId}
+    >
+      {integrations.email.provider === 'buttondown' && (
+        <input type="hidden" name="embed" value="1" />
+      )}
+      <FormField
+        field={{ ...emailField, name: adapter.fieldName }}
+        idPrefix={idPrefix}
+      />
+      <div class="signup-actions">
+        <Button variant="primary" type="submit">
+          {forms.newsletter.submit}
+        </Button>
+        <p>
+          {forms.ui.privacy.text}{' '}
+          <a href={href('privacy')}>{forms.ui.privacy.label}</a>
+        </p>
+      </div>
+    </form>
+  )}
 </div>
+
+<style>
+  .email-signup {
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  .signup-copy,
+  .signup-actions {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  .external-signup {
+    max-inline-size: var(--measure);
+  }
+
+  .signup-actions {
+    justify-items: start;
+  }
+
+  @media (min-width: 48em) {
+    .email-signup.inline {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+</style>
