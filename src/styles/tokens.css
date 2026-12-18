@@ -1,0 +1,53 @@
+:root {
+  /* Brand colors (plan §4). Values locked. */
+  --color-navy:     #0B2A5B; /* 14.03:1 on paper, 12.85:1 on mist */
+  --color-gold:     #C8962A; /* 2.67:1 on paper ✗, 2.45:1 on mist ✗, 5.25:1 with navy ✓ */
+  --color-gold-ink: #8C6519; /* 5.26:1 on paper, 4.82:1 on mist: the only gold-colored text on light bg */
+  --color-paper:    #FFFFFF;
+  --color-mist:     #F3F5F8;
+  --color-ink-soft: #3D4F6E; /* 8.26:1 on paper, 7.56:1 on mist, 1.7:1 on navy ✗ */
+  /* Added by this doc (needed for form states; plan §4 has none). GUESS values, a11y-checked. */
+  --color-error:    #A4161A; /* 7.75:1 on paper */
+  --color-success:  #1E6B3A; /* 6.52:1 on paper */
+
+  /* Semantic aliases. Components use ONLY these. */
+  --text: var(--color-navy);            --text-soft: var(--color-ink-soft);
+  --bg: var(--color-paper);             --bg-alt: var(--color-mist);
+  --bg-inverse: var(--color-navy);      --text-inverse: var(--color-paper);
+  --accent: var(--color-gold);          /* fills, rules, strokes; text only on navy */
+  --accent-text: var(--color-gold-ink); /* gold-looking text on light bg */
+  --border: var(--color-ink-soft);      /* input borders: 8.26:1, passes 1.4.11 */
+  --focus-light: var(--color-navy);     --focus-dark: var(--color-gold);
+  --error: var(--color-error);          --success: var(--color-success);
+
+  /* Type */
+  --font-display: "League Spartan Variable", "League Spartan", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --step--1: 1rem;                                       /* 16px: the floor. Captions, legal. */
+  --step-0:  1.125rem;                                   /* 18px body */
+  --step-1:  clamp(1.25rem, 1.18rem + 0.35vw, 1.5rem);   /* 20→24 lead text, h3 */
+  --step-2:  clamp(1.5rem, 1.36rem + 0.7vw, 2rem);       /* 24→32 h2 */
+  --step-3:  clamp(1.875rem, 1.6rem + 1.4vw, 2.75rem);   /* 30→44 inner-page h1 */
+  --step-4:  clamp(2.25rem, 1.8rem + 2.25vw, 3.5rem);    /* 36→56 Home h1, callout */
+  --leading-body: 1.6;  --leading-heading: 1.15;  --measure: 68ch;
+  --weight-regular: 400; --weight-bold: 700;
+
+  /* Space (rem, so it scales with user font size) */
+  --space-3xs: 0.25rem; --space-2xs: 0.5rem; --space-xs: 0.75rem; --space-s: 1rem;
+  --space-m: 1.5rem;    --space-l: 2rem;     --space-xl: 3rem;    --space-2xl: 4rem; --space-3xl: 6rem;
+  --section-pad: clamp(var(--space-xl), 6vw, var(--space-3xl));
+
+  /* Shape and layout */
+  --radius-s: 0.25rem;  --radius-m: 0.5rem;
+  --container-max: 72rem; --container-pad: clamp(1rem, 4vw, 2rem);
+  --header-h: 4rem;     --cta-bar-h: 4.5rem;
+  --rule-w: 4px;        /* gold left rule on FocusAreaItem, callout rule */
+  --focus-w: 3px;       --focus-offset: 2px;
+  --tap-min: 44px;
+
+  /* Motion. Only used by the items in §4.2. */
+  --dur-fast: 150ms;    --dur-path: 1200ms;   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Stacking */
+  --z-ctabar: 90; --z-header: 100; --z-menu: 110;
+}
