@@ -1,0 +1,25 @@
+---
+import ExternalLink from '../components/ExternalLink.astro';
+import HealthAction from '../components/HealthAction.astro';
+import { resources } from '../content/future/resources';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const { riskTest, dppLocator } = resources.tools;
+---
+
+<BaseLayout routeId="resources" seo={resources.seo}>
+  <div class="container stack">
+    <h1>{resources.h1}</h1>
+    <HealthAction id="resources-risk-test" {...riskTest} />
+    <HealthAction id="resources-dpp-locator" {...dppLocator} />
+    {resources.items.length > 0 && (
+      <ul>
+        {resources.items.map((item) => (
+          <li>
+            <ExternalLink href={item.url}>{item.title}</ExternalLink>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</BaseLayout>

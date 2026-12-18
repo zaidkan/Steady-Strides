@@ -1,0 +1,146 @@
+---
+import { photos } from '../assets/photos';
+import Button from '../components/Button.astro';
+import ContentSlot from '../components/ContentSlot.astro';
+import EmailSignup from '../components/EmailSignup.astro';
+import Form from '../components/Form.astro';
+import Img from '../components/Img.astro';
+import Section from '../components/Section.astro';
+import { features } from '../config/features';
+import { forms } from '../content/forms';
+import { involved, involvedSlots } from '../content/pages/involved';
+import { site } from '../content/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_URL } from '../lib/env';
+import { donateHref, donateIsExternal } from '../lib/links';
+
+const { volunteer, partner, donate, stayConnected } = involved;
+const jump = [
+  { id: 'volunteer', label: volunteer.heading },
+  { id: 'partner', label: partner.heading },
+  { id: 'donate', label: donate.heading },
+  { id: 'stay-connected', label: stayConnected.heading },
+];
+const photoSizes = '(min-width: 48em) 34rem, 100vw';
+const jsonLd = features.donations
+  ? [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'DonateAction',
+        recipient: { '@id': new URL('/#organization', SITE_URL).href },
+        target: donateHref(),
+      },
+    ]
+  : [];
+---
+
+<BaseLayout routeId="involved" seo={involved.seo} jsonLd={jsonLd}>
+  <Section width="prose">
+    <h1>{involved.h1}</h1>
+    <p>{involved.intro}</p>
+    <nav aria-label={site.a11y.onThisPage}>
+      <ul class="cluster">
+        {jump.map(({ id, label }) => (
+          <li>
+            <a href={`#${id}`}>{label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </Section>
+
+  <Section id="volunteer" heading={volunteer.heading} width="prose">
+    <p>{volunteer.body}</p>
+    {photos.involvedVolunteer ? (
+      <Img
+        src={photos.involvedVolunteer.src}
+        alt={photos.involvedVolunteer.alt}
+        credit={photos.involvedVolunteer.credit}
+        sizes={photoSizes}
+        aspect="4/3"
+      />
+    ) : (
+      <ContentSlot
+        flag="OWNER-08"
+        kind="photo"
+        label={involvedSlots.volunteerPhoto}
+        aspect="4/3"
+      />
+    )}
+    <ContentSlot
+      flag="OWNER-15"
+      kind="card"
+      label={involvedSlots.volunteerRoles}
+    />
+    <Form
+      schema={forms.volunteer}
+      idPrefix="volunteer"
+      headingId="volunteer-heading"
+    />
+  </Section>
+
+  <Section id="partner" tone="mist" heading={partner.heading} width="prose">
+    <p>{partner.body}</p>
+    {photos.involvedPartner ? (
+      <Img
+        src={photos.involvedPartner.src}
+        alt={photos.involvedPartner.alt}
+        credit={photos.involvedPartner.credit}
+        sizes={photoSizes}
+        aspect="4/3"
+      />
+    ) : (
+      <ContentSlot
+        flag="OWNER-08"
+        kind="photo"
+        label={involvedSlots.partnerPhoto}
+        aspect="4/3"
+      />
+    )}
+    <Form
+      schema={forms.partner}
+      idPrefix="partner"
+      headingId="partner-heading"
+    />
+  </Section>
+
+  <Section id="donate" heading={donate.heading} width="prose">
+    <p>{donate.body}</p>
+    {features.donations ? (
+      <Button
+        variant="donate"
+        href={donateHref()}
+        external={donateIsExternal()}
+      >
+        {site.cta.donate}
+      </Button>
+    ) : (
+      <>
+        <p>
+          {donate.comingSoon}{' '}
+          <a href={donate.signupLink.href}>{donate.signupLink.label}</a>
+        </p>
+        <ContentSlot
+          flag="OWNER-09"
+          kind="text"
+          label={involvedSlots.donationPlatform}
+        />
+      </>
+    )}
+    {features.irsApproved && (
+      <p>
+        {site.donationNote} {site.einLabel} {site.ein}
+      </p>
+    )}
+  </Section>
+
+  <Section
+    id="stay-connected"
+    tone="mist"
+    heading={stayConnected.heading}
+    width="prose"
+  >
+    <p>{stayConnected.body}</p>
+    <EmailSignup idPrefix="stay-connected-signup" />
+  </Section>
+</BaseLayout>

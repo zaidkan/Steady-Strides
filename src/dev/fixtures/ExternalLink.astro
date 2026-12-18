@@ -1,0 +1,16 @@
+---
+import ExternalLink from '../../components/ExternalLink.astro';
+import { integrations } from '../../config/integrations';
+import { ui } from '../../content/helpers';
+---
+
+<ExternalLink href={integrations.dppLocator.url}>
+  {ui('Find a CDC-recognized program')}
+</ExternalLink>
+<ExternalLink href={integrations.riskTest.url} newTab={false}>
+  {ui('Take the CDC risk test')}
+</ExternalLink>
+<ExternalLink href="mailto:fixture@example.com">
+  {ui('Example email link')}
+</ExternalLink>
+<ExternalLink href="tel:+12025550100">{ui('Example phone link')}</ExternalLink>

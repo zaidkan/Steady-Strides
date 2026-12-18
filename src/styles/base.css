@@ -1,0 +1,108 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-h) + var(--space-s));
+  scroll-padding-bottom: var(--cta-bar-h);
+}
+
+@media (min-width: 48em) {
+  html {
+    scroll-padding-bottom: 0;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: var(--weight-regular) var(--step-0) / var(--leading-body)
+    var(--font-body);
+  text-wrap: pretty;
+}
+
+:where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, ul, ol) {
+  margin: 0;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-heading);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--step-3);
+}
+
+h2 {
+  font-size: var(--step-2);
+}
+
+h3 {
+  font-size: var(--step-1);
+}
+
+:where(h4, h5, h6) {
+  font-size: var(--step-0);
+}
+
+a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+:where(img, picture, svg) {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+:where(button, input, select, textarea) {
+  color: inherit;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: var(--focus-w) solid var(--focus-light);
+  outline-offset: var(--focus-offset);
+}
+
+[data-tone='navy']:focus-visible,
+[data-tone='navy'] :focus-visible {
+  outline-color: var(--focus-dark);
+}
+
+.visually-hidden,
+.skip-link:not(:focus) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link:focus {
+  position: fixed;
+  z-index: calc(var(--z-menu) + 1);
+  inset-block-start: var(--space-s);
+  inset-inline-start: var(--space-s);
+  padding: var(--space-xs) var(--space-m);
+  background: var(--bg-inverse);
+  color: var(--text-inverse);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

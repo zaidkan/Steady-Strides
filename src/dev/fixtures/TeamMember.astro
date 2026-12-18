@@ -1,0 +1,20 @@
+---
+import TeamMember from '../../components/TeamMember.astro';
+import { logoMark } from '../../assets/brand';
+import { ui } from '../../content/helpers';
+
+const sample = {
+  title: ui('Example role'),
+  bio: ui('This sample appears only in the component gallery.'),
+};
+---
+
+<ul class="stack">
+  <TeamMember {...sample} name={ui('Example Team Member')} />
+  <TeamMember
+    {...sample}
+    name={ui('Example Team Member with an Image')}
+    photo={logoMark}
+    photoAlt={ui('Steady Strides mark used as a fixture image')}
+  />
+</ul>

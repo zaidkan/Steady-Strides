@@ -1,0 +1,129 @@
+---
+import ContentSlot from '../components/ContentSlot.astro';
+import ExternalLink from '../components/ExternalLink.astro';
+import Form from '../components/Form.astro';
+import Section from '../components/Section.astro';
+import { forms } from '../content/forms';
+import { contact, contactSlots } from '../content/pages/contact';
+import { site } from '../content/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { IS_PRODUCTION, SITE_URL } from '../lib/env';
+import { requireAtLaunch } from '../lib/launch';
+import { pageSchema } from '../lib/seo';
+
+const { labels, location } = site.contact;
+const email = requireAtLaunch(site.contact.email?.trim() || null, 'OWNER-02');
+const socials = requireAtLaunch(site.socials, 'OWNER-04');
+// Phone and mailing address are optional in the brief (OWNER-03).
+const phone = site.contact.phone?.trim() || null;
+const mailingAddress = site.contact.mailingAddress?.trim() || null;
+const preview = !IS_PRODUCTION;
+
+const jsonLd = [
+  pageSchema('ContactPage', {
+    name: contact.h1,
+    url: new URL('/contact/', SITE_URL).href,
+  }),
+];
+---
+
+<BaseLayout routeId="contact" seo={contact.seo} jsonLd={jsonLd}>
+  <Section width="prose">
+    <div class="stack">
+      <h1>{contact.h1}</h1>
+      <p>{contact.intro}</p>
+    </div>
+  </Section>
+
+  <Section id="message" heading={contact.messageHeading} width="prose">
+    <Form
+      schema={forms.contact}
+      idPrefix="contact"
+      headingId="message-heading"
+    />
+  </Section>
+
+  <Section
+    id="details"
+    tone="mist"
+    heading={contact.detailsHeading}
+    width="prose"
+  >
+    <dl class="details stack">
+      {(email || preview) && (
+        <div>
+          <dt>{labels.email}</dt>
+          <dd>
+            {email ? (
+              <a href={`mailto:${email}`}>{email}</a>
+            ) : (
+              <ContentSlot flag="OWNER-02" kind="text" label={labels.email} />
+            )}
+          </dd>
+        </div>
+      )}
+      {(phone || preview) && (
+        <div>
+          <dt>{labels.phone}</dt>
+          <dd>
+            {phone ? (
+              <a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a>
+            ) : (
+              <ContentSlot flag="OWNER-03" kind="text" label={labels.phone} />
+            )}
+          </dd>
+        </div>
+      )}
+      <div>
+        <dt>{labels.location}</dt>
+        <dd>
+          {location}
+          {mailingAddress ? (
+            <address>{mailingAddress}</address>
+          ) : (
+            preview && (
+              <ContentSlot
+                flag="OWNER-03"
+                kind="text"
+                label={contactSlots.mailingAddress}
+              />
+            )
+          )}
+        </dd>
+      </div>
+      {(socials.length > 0 || preview) && (
+        <div>
+          <dt>{labels.social}</dt>
+          <dd>
+            {socials.length > 0 ? (
+              <ul class="cluster">
+                {socials.map(({ url, label }) => (
+                  <li>
+                    <ExternalLink href={url}>{label}</ExternalLink>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <ContentSlot flag="OWNER-04" kind="text" label={labels.social} />
+            )}
+          </dd>
+        </div>
+      )}
+    </dl>
+  </Section>
+</BaseLayout>
+
+<style>
+  .details dt {
+    font-weight: var(--weight-bold);
+  }
+
+  .details dd {
+    margin: 0;
+  }
+
+  .details ul {
+    padding: 0;
+    list-style: none;
+  }
+</style>

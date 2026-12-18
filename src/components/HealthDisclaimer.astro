@@ -1,0 +1,20 @@
+---
+import { site } from '../content/site';
+
+export interface Props {
+  variant: 'full' | 'inline';
+  text?: string;
+}
+
+const { variant, text } = Astro.props;
+---
+
+<p class="disclaimer">{variant === 'full' ? site.disclaimer : text}</p>
+
+<style>
+  .disclaimer {
+    color: inherit;
+    font-size: var(--step--1);
+    max-inline-size: var(--measure);
+  }
+</style>

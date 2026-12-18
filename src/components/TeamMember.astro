@@ -1,0 +1,47 @@
+---
+import type { ImageMetadata } from 'astro';
+import Img from './Img.astro';
+
+export interface Props {
+  name: string;
+  title: string;
+  bio: string;
+  photo?: ImageMetadata;
+  photoAlt?: string;
+}
+
+const { name, title, bio, photo, photoAlt } = Astro.props;
+---
+
+<li class="team-member">
+  {photo && (
+    <div class="photo">
+      <Img
+        src={photo}
+        alt={photoAlt ?? name}
+        sizes="min(100vw, 240px)"
+        widths={[240, 480]}
+        aspect="1/1"
+      />
+    </div>
+  )}
+  <h3>{name}</h3>
+  <p class="title">{title}</p>
+  <p>{bio}</p>
+</li>
+
+<style>
+  .team-member {
+    display: grid;
+    gap: var(--space-2xs);
+    max-inline-size: var(--measure);
+  }
+
+  .photo {
+    max-inline-size: 15rem;
+  }
+
+  .title {
+    font-weight: var(--weight-bold);
+  }
+</style>

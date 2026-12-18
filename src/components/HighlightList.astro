@@ -1,0 +1,25 @@
+---
+import type { HighlightTileProps } from '../content/types';
+import HighlightTile from './HighlightTile.astro';
+
+export interface Props {
+  items: HighlightTileProps[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<!-- [html-validate-disable-next no-redundant-role: Required by the accessible list contract.] -->
+<ul role="list" class:list={['stack', className]}>
+  {items.map((item) => (
+    <HighlightTile {...item} />
+  ))}
+</ul>
+
+<style>
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+</style>

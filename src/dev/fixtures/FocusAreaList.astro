@@ -1,0 +1,51 @@
+---
+import FocusAreaList from '../../components/FocusAreaList.astro';
+import { owner } from '../../content/helpers';
+---
+
+<FocusAreaList
+  items={[
+    {
+      icon: 'prevention-first',
+      title: owner('Prevention-first education.'),
+      body: owner(
+        'We help residents understand their risk, recognize prediabetes, and take early, achievable steps to prevent or delay diabetes.',
+      ),
+    },
+    {
+      icon: 'literacy',
+      title: owner('Diabetes management literacy.'),
+      body: owner(
+        'We teach blood sugar monitoring, medication adherence, and how blood sugar control connects to long-term health.',
+      ),
+    },
+    {
+      icon: 'nutrition',
+      title: owner('Nutrition and physical activity.'),
+      body: owner(
+        'We share practical, affordable ways to eat well and move more that fit the realities of each community.',
+      ),
+    },
+    {
+      icon: 'whole-health',
+      title: owner('Whole-health support.'),
+      body: owner(
+        'We address complications and related conditions, mental and emotional well-being, and connection to screening, primary care, and community resources.',
+      ),
+    },
+    {
+      icon: 'community',
+      title: owner('Community-based delivery.'),
+      body: owner(
+        'We meet people where they are, so no one has to travel to an urban specialty center to get help.',
+      ),
+    },
+    {
+      icon: 'culture',
+      title: owner('Culturally responsive outreach.'),
+      body: owner(
+        'We build trust through local partnerships and respectful engagement with communities that have historically been underserved by the healthcare system.',
+      ),
+    },
+  ]}
+/>

@@ -1,0 +1,78 @@
+---
+import Button from '../components/Button.astro';
+import Section from '../components/Section.astro';
+import { integrations } from '../config/integrations';
+import {
+  privacy,
+  privacyContact,
+  privacyForms,
+  privacyLabels,
+} from '../content/pages/privacy';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const updated = new Intl.DateTimeFormat('en-US', {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+}).format(new Date(privacy.updated));
+---
+
+<BaseLayout routeId="privacy" seo={privacy.seo}>
+  <Section width="prose">
+    <div class="stack">
+      <h1>{privacy.h1}</h1>
+      <div>
+        <h2>{privacy.collection.heading}</h2>
+        <p>{privacy.collection.body}</p>
+        {privacyForms.map(({ label, fields }) => (
+          <div class="form-details">
+            <h3>{label}</h3>
+            <ul>
+              {fields.map(({ label: field }) => (
+                <li>{field}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      {[privacy.use, privacy.storage, privacy.sharing].map(
+        ({ heading, body }) => (
+          <div>
+            <h2>{heading}</h2>
+            <p>{body}</p>
+          </div>
+        ),
+      )}
+      <div>
+        <h2>{privacyLabels.health}</h2>
+        <p>{privacy.healthInformation}</p>
+      </div>
+      {integrations.analytics.provider && (
+        <div>
+          <h2>{privacyLabels.analytics}</h2>
+          <p>{privacy.analytics}</p>
+        </div>
+      )}
+      <div class="stack">
+        <div>
+          <h2>{privacy.choices.heading}</h2>
+          <p>{privacy.choices.body}</p>
+        </div>
+        <div>
+          <Button variant="secondary" href={privacyContact.href}>
+            {privacyContact.label}
+          </Button>
+        </div>
+      </div>
+      <p>
+        {privacyLabels.updated}{' '}
+        <time datetime={privacy.updated}>{updated}</time>
+      </p>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .form-details {
+    margin-block-start: var(--space-s);
+  }
+</style>

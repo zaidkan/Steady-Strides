@@ -1,0 +1,49 @@
+---
+import { site } from '../content/site';
+import Icon from './Icon.astro';
+
+export interface Props {
+  href: string;
+  newTab?: boolean;
+  class?: string;
+  'aria-describedby'?: string;
+}
+
+const {
+  href,
+  newTab = true,
+  class: className,
+  'aria-describedby': ariaDescribedBy,
+} = Astro.props;
+const url = URL.parse(href);
+
+if (
+  !url ||
+  (url.protocol !== 'mailto:' &&
+    url.protocol !== 'tel:' &&
+    !(url.protocol === 'https:' && /^https:\/\/[^/\\?#\s]/i.test(href)))
+) {
+  throw new Error(
+    'ExternalLink requires an absolute https:, mailto:, or tel: URL.',
+  );
+}
+
+const openInNewTab = newTab && url.protocol === 'https:';
+---
+
+<a
+  href={url.href}
+  target={openInNewTab ? '_blank' : undefined}
+  rel={openInNewTab ? 'noopener' : undefined}
+  class={className}
+  aria-describedby={ariaDescribedBy}
+>
+  <slot />
+  {openInNewTab && (
+    <>
+      {' '}
+      <Icon name="external" size="s" />{' '}
+      <span class="visually-hidden">{site.a11y.newTab}</span>
+    </>
+  )}
+</a>

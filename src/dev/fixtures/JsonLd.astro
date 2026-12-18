@@ -1,0 +1,8 @@
+---
+import JsonLd from '../../components/JsonLd.astro';
+import { site } from '../../content/site';
+---
+
+<JsonLd
+  data={[{ '@context': 'https://schema.org', '@type': 'NGO', name: site.name }]}
+/>

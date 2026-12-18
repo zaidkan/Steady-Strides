@@ -1,0 +1,12 @@
+---
+import HealthDisclaimer from '../../components/HealthDisclaimer.astro';
+import { pending } from '../../content/helpers';
+
+const inlineText = pending(
+  "This isn't a diagnosis. Talk with your doctor about your results.",
+  'DN-20',
+);
+---
+
+<HealthDisclaimer variant="full" />
+<HealthDisclaimer variant="inline" text={inlineText} />

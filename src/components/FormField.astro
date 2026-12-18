@@ -1,0 +1,107 @@
+---
+import { forms } from '../content/forms';
+import type { FieldSchema } from '../content/types';
+import Icon from './Icon.astro';
+
+export interface Props {
+  field: FieldSchema;
+  idPrefix: string;
+  value?: string;
+}
+
+const { field, idPrefix, value } = Astro.props;
+const id = `${idPrefix}-${field.name}`;
+const hintId = field.hint ? `${id}-hint` : undefined;
+const errorId = `${id}-error`;
+const attributes = {
+  id,
+  name: field.name,
+  required: field.required,
+  'aria-required': field.required || undefined,
+  'aria-describedby': hintId ? `${hintId} ${errorId}` : errorId,
+};
+---
+
+<div class="form-field">
+  <label for={id}>
+    {field.label}
+    {!field.required && <span> {forms.ui.optional}</span>}
+  </label>
+  {field.hint && (
+    <p id={hintId} class="hint">
+      {field.hint}
+    </p>
+  )}
+  {field.type === 'textarea' ? (
+    <textarea
+      {...attributes}
+      rows={field.rows}
+      autocomplete={field.autocomplete}
+      maxlength={field.maxLength}
+    >{value}</textarea>
+  ) : field.type === 'select' ? (
+    <select {...attributes} data-prefill-param={field.prefillParam}>
+      {field.options?.map((option) => (
+        <option value={option.value} selected={value === option.value}>
+          {option.label}
+        </option>
+      ))}
+    </select>
+  ) : (
+    <input
+      {...attributes}
+      type={field.type}
+      autocomplete={field.autocomplete}
+      maxlength={field.maxLength}
+      value={value}
+    />
+  )}
+  <p id={errorId} class="field-error" hidden>
+    <Icon name="alert" size="s" />
+    <span data-field-error></span>
+  </p>
+</div>
+
+<style>
+  .form-field {
+    display: grid;
+    gap: var(--space-3xs);
+  }
+
+  label {
+    font-weight: var(--weight-bold);
+  }
+
+  label span {
+    font-weight: var(--weight-regular);
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-block-size: var(--tap-min);
+    padding: var(--space-2xs) var(--space-xs);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-s);
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  :is(input, select, textarea)[aria-invalid='true'] {
+    border-color: var(--error);
+  }
+
+  .hint,
+  .field-error {
+    font-size: var(--step--1);
+  }
+
+  .field-error {
+    color: var(--error);
+  }
+</style>

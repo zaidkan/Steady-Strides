@@ -1,0 +1,22 @@
+---
+import Button from '../components/Button.astro';
+import Section from '../components/Section.astro';
+import { notfound } from '../content/pages/notfound';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout routeId="notfound" seo={notfound.seo} noindex>
+  <Section width="prose">
+    <div class="stack">
+      <h1>{notfound.h1}</h1>
+      <p>{notfound.body}</p>
+      <div class="cluster">
+        {notfound.links.map(({ label, href }) => (
+          <Button variant="secondary" href={href}>
+            {label}
+          </Button>
+        ))}
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

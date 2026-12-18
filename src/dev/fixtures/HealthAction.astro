@@ -1,0 +1,34 @@
+---
+import HealthAction from '../../components/HealthAction.astro';
+import { integrations } from '../../config/integrations';
+import { pending, ui } from '../../content/helpers';
+
+const riskDisclaimer = pending(
+  "This isn't a diagnosis. Talk with your doctor about your results.",
+  'DN-20',
+);
+const programDisclaimer = pending(
+  'For education only. Ask your doctor if a program is right for you.',
+  'DN-20',
+);
+const programDescription = pending(
+  'The National Diabetes Prevention Program lists lifestyle change programs, including online options.',
+  'DN-20',
+);
+---
+
+<HealthAction
+  id="health-action-example"
+  href={integrations.riskTest.url}
+  label={ui('Take the 1-minute risk test')}
+  provider={integrations.riskTest.provider}
+  disclaimer={riskDisclaimer}
+/>
+<HealthAction
+  id="health-program-example"
+  href={integrations.dppLocator.url}
+  label={ui('Find a CDC-recognized program')}
+  provider={integrations.dppLocator.provider}
+  description={programDescription}
+  disclaimer={programDisclaimer}
+/>

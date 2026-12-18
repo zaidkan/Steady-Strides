@@ -1,0 +1,14 @@
+---
+import FocusAreaItem from '../../components/FocusAreaItem.astro';
+import { owner } from '../../content/helpers';
+---
+
+<ul>
+  <FocusAreaItem
+    icon="culture"
+    title={owner('Culturally responsive outreach.')}
+    body={owner(
+      'We build trust through local partnerships and respectful engagement with communities that have historically been underserved by the healthcare system.',
+    )}
+  />
+</ul>

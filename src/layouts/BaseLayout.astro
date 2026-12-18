@@ -1,0 +1,73 @@
+---
+import bodyFont from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import JsonLd from '../components/JsonLd.astro';
+import MobileCTABar from '../components/MobileCTABar.astro';
+import PreviewNotice from '../components/PreviewNotice.astro';
+import SEO from '../components/SEO.astro';
+import { href, type RouteId } from '../config/routes';
+import { site } from '../content/site';
+import type { SeoEntry } from '../content/types';
+import { IS_PRODUCTION } from '../lib/env';
+import tokensCss from '../styles/tokens.css?inline';
+import baseCss from '../styles/base.css?inline';
+import layoutCss from '../styles/layout.css?inline';
+import fontsCss from '../styles/fonts.css?inline';
+
+export interface Props {
+  routeId: RouteId;
+  seo: SeoEntry;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { routeId, seo, noindex = false, jsonLd = [] } = Astro.props;
+const styles = [tokensCss, baseCss, layoutCss, fontsCss].join('\n');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SEO
+      seo={seo}
+      canonicalPath={href(routeId)}
+      noindex={!IS_PRODUCTION || noindex}
+    />
+    <JsonLd data={jsonLd} />
+    <link
+      rel="preload"
+      href={bodyFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <style is:inline set:html={styles}></style>
+    <noscript>
+      <style is:inline>
+        header .js-menu[hidden] {
+          display: block !important;
+        }
+
+        header button[aria-controls][aria-expanded] {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      {site.a11y.skipLink}
+    </a>
+    {!IS_PRODUCTION && <PreviewNotice />}
+    <Header current={routeId} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <MobileCTABar current={routeId} />
+  </body>
+</html>

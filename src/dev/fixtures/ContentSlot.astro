@@ -1,0 +1,25 @@
+---
+import ContentSlot from '../../components/ContentSlot.astro';
+import { ui } from '../../content/helpers';
+---
+
+<ContentSlot
+  flag="OWNER-08"
+  kind="photo"
+  label={ui('Hero photo')}
+  aspect="3/2"
+/>
+<ContentSlot
+  flag="OWNER-08"
+  kind="photo"
+  label={ui('Community photo')}
+  aspect="4/3"
+/>
+<ContentSlot
+  flag="OWNER-08"
+  kind="photo"
+  label={ui('Square photo')}
+  aspect="1/1"
+/>
+<ContentSlot flag="OWNER-02" kind="text" label={ui('Contact email')} />
+<ContentSlot flag="OWNER-07" kind="card" label={ui('Team member')} />

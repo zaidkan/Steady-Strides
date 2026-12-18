@@ -1,0 +1,58 @@
+---
+import ExternalLink from './ExternalLink.astro';
+
+export interface Props {
+  label: string;
+  href: string;
+  provider: string;
+  description?: string;
+  disclaimer: string;
+  id: string;
+}
+
+const { label, href, provider, description, disclaimer, id } = Astro.props;
+const disclaimerId = `${id}-disclaimer`;
+
+if (!/^https:\/\//i.test(href)) {
+  throw new Error('HealthAction requires an absolute HTTPS link.');
+}
+---
+
+<div id={id} class="health-action">
+  <ExternalLink
+    href={href}
+    newTab
+    aria-describedby={disclaimerId}
+    class="health-action-link"
+  >
+    {label} <span>({provider})</span>
+  </ExternalLink>
+  <p id={disclaimerId} class="inline-disclaimer">
+    {disclaimer}
+  </p>
+  {description && <p>{description}</p>}
+</div>
+
+<style>
+  .health-action {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-2xs);
+    max-inline-size: var(--measure);
+  }
+
+  .health-action :global(.health-action-link) {
+    display: inline-block;
+    min-inline-size: var(--tap-min);
+    min-block-size: var(--tap-min);
+    padding: var(--space-2xs) var(--space-s);
+    border: 2px solid currentColor;
+    border-radius: var(--radius-s);
+    font-weight: var(--weight-bold);
+    text-decoration: none;
+  }
+
+  .inline-disclaimer {
+    font-size: var(--step--1);
+  }
+</style>

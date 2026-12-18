@@ -1,0 +1,23 @@
+---
+import Citation from '../../components/Citation.astro';
+import type { CitationIndex } from '../../content/types';
+
+// A footnote link fixture can exercise navigation without verifying any claim.
+const index: CitationIndex = {
+  numbers: new Map([
+    ['cdc-appalachia', 1],
+    ['ohio-u-diabetes-belt', 2],
+  ]),
+  sourceIds: ['cdc-appalachia', 'ohio-u-diabetes-belt'],
+  claimIdsBySource: new Map([
+    ['cdc-appalachia', ['appalachia-rates-mortality']],
+    ['ohio-u-diabetes-belt', ['appalachia-rates-mortality']],
+  ]),
+};
+---
+
+<Citation
+  sourceIds={['cdc-appalachia', 'ohio-u-diabetes-belt']}
+  index={index}
+  claimId="appalachia-rates-mortality"
+/>

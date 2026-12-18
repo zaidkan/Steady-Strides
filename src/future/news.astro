@@ -1,0 +1,39 @@
+---
+import ExternalLink from '../components/ExternalLink.astro';
+import { news } from '../content/future/news';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const formatDate = new Intl.DateTimeFormat('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<BaseLayout routeId="news" seo={news.seo}>
+  <div class="container stack">
+    <h1>{news.h1}</h1>
+    {news.posts.length === 0 ? (
+      <p>{news.empty}</p>
+    ) : (
+      <ul>
+        {news.posts.map((post) => (
+          <li>
+            <h2>
+              <ExternalLink href={post.url} newTab={false}>
+                {post.title}
+              </ExternalLink>
+            </h2>
+            <p>
+              <time datetime={post.date}>
+                {formatDate.format(new Date(post.date))}
+              </time>
+            </p>
+            <p>{post.summary}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</BaseLayout>

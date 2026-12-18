@@ -1,0 +1,115 @@
+---
+import { integrations } from '../config/integrations';
+import { href } from '../config/routes';
+import { forms } from '../content/forms';
+import type { FormSchema } from '../content/types';
+import Button from './Button.astro';
+import FormField from './FormField.astro';
+import Icon from './Icon.astro';
+
+export interface Props {
+  schema: FormSchema;
+  idPrefix: string;
+  headingId?: string;
+}
+
+const { schema, idPrefix, headingId } = Astro.props;
+const action = `${integrations.forms.successPath}?form=${schema.name}`;
+const validationCopy = forms.ui;
+const config = {
+  fields: schema.fields.map(({ name, type, required, maxLength }) => ({
+    name,
+    type,
+    required,
+    maxLength,
+  })),
+  messages: {
+    required: validationCopy.required,
+    invalidEmail: validationCopy.invalidEmail,
+    tooLong: validationCopy.tooLong,
+    sending: validationCopy.sending,
+  },
+};
+---
+
+<div>
+  <form
+    class="netlify-form stack"
+    name={schema.name}
+    method="POST"
+    action={action}
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+    data-form-config={JSON.stringify(config)}
+    aria-labelledby={headingId}
+  >
+    <input type="hidden" name="form-name" value={schema.name} />
+    <p hidden>
+      <label>
+        {forms.ui.honeypot} <input type="text" name="bot-field" />
+      </label>
+    </p>
+    <div class="form-error" data-form-summary role="alert" tabindex="-1" hidden>
+      <p>
+        <Icon name="alert" size="s" /> <strong>{forms.ui.errorSummary}</strong>
+      </p>
+      <ul></ul>
+    </div>
+    {schema.fields.map((field) => (
+      <FormField field={field} idPrefix={idPrefix} />
+    ))}
+    <div class="form-error" data-form-failure role="alert" tabindex="-1" hidden>
+      <p>
+        <Icon name="alert" size="s" /> <strong>{schema.error.heading}</strong>
+      </p>
+      <p>{schema.error.body}</p>
+      {schema.error.email && <p>{schema.error.email}</p>}
+    </div>
+    <div class="form-actions">
+      <Button variant="primary" type="submit">
+        {schema.submit}
+      </Button>
+      <p>
+        {forms.ui.privacy.text}{' '}
+        <a href={href('privacy')}>{forms.ui.privacy.label}</a>
+      </p>
+    </div>
+    <div
+      data-form-status
+      role="status"
+      aria-live="polite"
+      class="visually-hidden"
+    ></div>
+  </form>
+  <div data-form-success hidden>
+    <h3 tabindex="-1">{schema.success.heading}</h3>
+    <p>{schema.success.body}</p>
+  </div>
+</div>
+
+<script>
+  // Keep the enhancement in external chunks for the site's script policy.
+  void import('../scripts/form-enhance').then(({ init }) => init());
+</script>
+
+<style>
+  .netlify-form {
+    max-inline-size: var(--measure);
+  }
+
+  .netlify-form[hidden] {
+    display: none;
+  }
+
+  .form-error {
+    padding: var(--space-s);
+    border: 2px solid var(--error);
+    color: var(--error);
+  }
+
+  .form-actions {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-2xs);
+  }
+</style>

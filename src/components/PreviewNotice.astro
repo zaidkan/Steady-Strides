@@ -1,0 +1,44 @@
+---
+import { flags } from '../content/flags';
+import { previewNotice } from '../content/future/preview-notice';
+import { why } from '../content/pages/why';
+import type { ClaimEntry, FlagId, WhyContent } from '../content/types';
+import { IS_PRODUCTION } from '../lib/env';
+import { missingAtLaunch } from '../lib/launch';
+
+export interface Props {}
+
+const missing = [...missingAtLaunch]
+  .sort()
+  .map((id: FlagId) => `${id} ${flags[id]?.title ?? ''}`.trim());
+const claims: ClaimEntry[] = (why as Partial<WhyContent>).claims ?? [];
+const unsourced = claims
+  .filter((claim) => claim.status !== 'verified')
+  .map((claim) => claim.id);
+const show = !IS_PRODUCTION && (missing.length > 0 || unsourced.length > 0);
+---
+
+{show && (
+  <aside class="preview-notice" role="note">
+    {missing.length > 0 && (
+      <p>
+        <strong>{previewNotice.heading}</strong> {missing.join(' · ')}
+      </p>
+    )}
+    {unsourced.length > 0 && (
+      <p>
+        <strong>{previewNotice.claims}</strong> {unsourced.join(' · ')}
+      </p>
+    )}
+  </aside>
+)}
+
+<style>
+  .preview-notice {
+    padding: var(--space-2xs) var(--container-pad);
+    border-block-end: 2px dashed var(--border);
+    background-color: var(--bg-alt);
+    color: var(--text);
+    font-size: var(--step--1);
+  }
+</style>

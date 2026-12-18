@@ -1,0 +1,34 @@
+---
+import Claim from '../../components/Claim.astro';
+import { ui } from '../../content/helpers';
+import type { ClaimEntry } from '../../content/types';
+import { buildCitationIndex } from '../../lib/citations';
+
+const examples: ClaimEntry[] = [
+  {
+    id: 'appalachia-rates-mortality',
+    text: ui('Citation example'),
+    sourceIds: ['cdc-appalachia'],
+    status: 'needs-review',
+  },
+  {
+    id: 'ohio-mortality-rank-18pct',
+    text: ui('Citation example'),
+    sourceIds: ['kff-diabetes-deaths'],
+    status: 'blocked',
+  },
+  {
+    id: 'nine-of-ten-appalachia',
+    text: ui('Citation example'),
+    sourceIds: [],
+    status: 'blocked',
+  },
+];
+const index = buildCitationIndex(examples);
+---
+
+{examples.map((claim) => (
+  <p>
+    <Claim claim={claim} index={index} />
+  </p>
+))}

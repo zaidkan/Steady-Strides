@@ -1,0 +1,44 @@
+---
+import Icon from '../../components/Icon.astro';
+import { ui } from '../../content/helpers';
+import type { IconName } from '../../content/types';
+
+const names = [
+  'education',
+  'prevention',
+  'mobility',
+  'prevention-first',
+  'literacy',
+  'nutrition',
+  'whole-health',
+  'community',
+  'culture',
+  'external',
+  'menu',
+  'close',
+  'mail',
+  'phone',
+  'location',
+  'facebook',
+  'instagram',
+  'linkedin',
+  'youtube',
+  'x',
+  'check',
+  'alert',
+  'calendar',
+] satisfies IconName[];
+---
+
+<ul>
+  {names.map((name) => (
+    <li>
+      <Icon
+        name={name}
+        size={name === 'calendar' ? 'l' : name === 'external' ? 's' : 'm'}
+        label={name === 'calendar' ? ui('Calendar') : undefined}
+      />
+      <code>{name}</code>
+    </li>
+  ))}
+</ul>

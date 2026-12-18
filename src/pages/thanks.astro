@@ -1,0 +1,37 @@
+---
+import Button from '../components/Button.astro';
+import Section from '../components/Section.astro';
+import { thanks, thanksMessages } from '../content/pages/thanks';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout routeId="thanks" seo={thanks.seo} noindex>
+  <Section width="prose">
+    <div class="stack">
+      <h1 id="thanks-heading">{thanks.h1}</h1>
+      <p id="thanks-body" data-messages={JSON.stringify(thanksMessages)}>
+        {thanks.body}
+      </p>
+      <div class="cluster">
+        {thanks.links.map(({ label, href }) => (
+          <Button variant="secondary" href={href}>
+            {label}
+          </Button>
+        ))}
+      </div>
+    </div>
+  </Section>
+</BaseLayout>
+
+<script>
+  const form = new URLSearchParams(location.search).get('form');
+  const heading = document.getElementById('thanks-heading');
+  const body = document.getElementById('thanks-body');
+  if (form && heading && body?.dataset.messages) {
+    const messages = JSON.parse(body.dataset.messages);
+    if (Object.hasOwn(messages, form)) {
+      heading.textContent = messages[form].heading;
+      body.textContent = messages[form].body;
+    }
+  }
+</script>

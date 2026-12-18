@@ -1,0 +1,95 @@
+---
+import { features } from '../config/features';
+import { footerRoutes, href } from '../config/routes';
+import { site } from '../content/site';
+import { requireAtLaunch } from '../lib/launch';
+import ContentSlot from './ContentSlot.astro';
+import ExternalLink from './ExternalLink.astro';
+import HealthDisclaimer from './HealthDisclaimer.astro';
+
+export interface Props {}
+
+const email = requireAtLaunch(site.contact.email?.trim(), 'OWNER-02');
+const socials = requireAtLaunch(site.socials, 'OWNER-04');
+---
+
+<footer class="site-footer" data-tone="navy">
+  <div class="container stack">
+    <div>
+      <p class="wordmark">{site.name}</p>
+      <p class="prose">{site.footer.mission}</p>
+    </div>
+
+    <nav aria-label={site.a11y.footerNav}>
+      <ul>
+        {footerRoutes.map((route) => (
+          <li><a href={href(route.id)}>{route.navLabel}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    {email ? (
+      <p>
+        <ExternalLink href={`mailto:${email}`} newTab={false}>{email}</ExternalLink>
+      </p>
+    ) : (
+      <ContentSlot flag="OWNER-02" kind="text" label={site.contact.labels.email} />
+    )}
+
+    {socials.length ? (
+      <ul aria-label={site.contact.labels.social}>
+        {socials.map(({ url, label }) => (
+          <li><ExternalLink href={url}>{label}</ExternalLink></li>
+        ))}
+      </ul>
+    ) : (
+      <ContentSlot flag="OWNER-04" kind="text" label={site.contact.labels.social} />
+    )}
+
+    <p class="legal prose">
+      © {site.footer.copyrightYear} {site.name}. {site.footer.legal}
+      {features.irsApproved && (
+        <> {site.donationNote} {site.einLabel} {site.ein}</>
+      )}
+    </p>
+    <HealthDisclaimer variant="full" />
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    --text: var(--text-inverse);
+    background: var(--bg-inverse);
+    color: var(--text);
+    padding-block: var(--space-l);
+    overflow-wrap: anywhere;
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-heading);
+    margin-block-end: var(--space-2xs);
+  }
+
+  ul {
+    padding-inline-start: var(--space-m);
+  }
+
+  nav ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .site-footer :global(a) {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--tap-min);
+    min-inline-size: var(--tap-min);
+  }
+
+  .legal {
+    font-size: var(--step--1);
+  }
+</style>

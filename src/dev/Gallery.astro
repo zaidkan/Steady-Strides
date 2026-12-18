@@ -1,0 +1,38 @@
+---
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import { ui } from '../content/helpers';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+import '../styles/fonts.css';
+
+const title = ui('Component gallery');
+const fixtures = import.meta.glob<AstroComponentFactory>('./fixtures/*.astro', {
+  eager: true,
+  import: 'default',
+});
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <main class="container stack">
+      <h1>{title}</h1>
+      {Object.entries(fixtures).map(([file, Fixture]) => {
+        const name = file.slice('./fixtures/'.length, -'.astro'.length);
+        return (
+          <section id={name} class="stack">
+            <h2>{name}</h2>
+            <Fixture />
+          </section>
+        );
+      })}
+    </main>
+  </body>
+</html>
