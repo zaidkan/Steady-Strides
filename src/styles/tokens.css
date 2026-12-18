@@ -21,21 +21,22 @@
   --error: var(--color-error);          --success: var(--color-success);
 
   /* Type */
-  --font-display: "League Spartan Variable", "League Spartan", system-ui, sans-serif;
-  --font-body: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-display: "League Spartan Variable", "League Spartan", "League Spartan Fallback", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", "Atkinson Fallback", system-ui, sans-serif;
+  /* Fluid steps reach their max at 80em (1280px). P2-DS-01, docs/visual-spec.md §1. */
   --step--1: 1rem;                                       /* 16px: the floor. Captions, legal. */
   --step-0:  1.125rem;                                   /* 18px body */
-  --step-1:  clamp(1.25rem, 1.18rem + 0.35vw, 1.5rem);   /* 20→24 lead text, h3 */
-  --step-2:  clamp(1.5rem, 1.36rem + 0.7vw, 2rem);       /* 24→32 h2 */
-  --step-3:  clamp(1.875rem, 1.6rem + 1.4vw, 2.75rem);   /* 30→44 inner-page h1 */
-  --step-4:  clamp(2.25rem, 1.8rem + 2.25vw, 3.5rem);    /* 36→56 Home h1, callout */
-  --leading-body: 1.6;  --leading-heading: 1.15;  --measure: 68ch;
+  --step-1:  clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);     /* 20→24 lead text, h3 */
+  --step-2:  clamp(1.5rem, 1.25rem + 1vw, 2rem);         /* 24→32 h2 */
+  --step-3:  clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);   /* 30→44 inner-page h1, callout */
+  --step-4:  clamp(2.25rem, 1.6rem + 3vw, 4rem);         /* 36→64 Home h1 only */
+  --leading-body: 1.6;  --leading-heading: 1.1;   --measure: 68ch;
   --weight-regular: 400; --weight-bold: 700;
 
   /* Space (rem, so it scales with user font size) */
   --space-3xs: 0.25rem; --space-2xs: 0.5rem; --space-xs: 0.75rem; --space-s: 1rem;
   --space-m: 1.5rem;    --space-l: 2rem;     --space-xl: 3rem;    --space-2xl: 4rem; --space-3xl: 6rem;
-  --section-pad: clamp(var(--space-xl), 6vw, var(--space-3xl));
+  --section-pad: clamp(var(--space-xl), 2rem + 4vw, var(--space-3xl)); /* 48px at 375 → 83px at 1280 → 96px cap */
 
   /* Shape and layout */
   --radius-s: 0.25rem;  --radius-m: 0.5rem;

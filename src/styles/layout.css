@@ -21,3 +21,56 @@
 .prose {
   max-inline-size: var(--measure);
 }
+
+.stack-s {
+  gap: var(--space-s);
+}
+
+.stack-l {
+  gap: var(--space-l);
+}
+
+.stack-xl {
+  gap: var(--space-xl);
+}
+
+/*
+ * Section body rhythm: direct children of a Section's container get
+ * --space-m between them, and tighter --space-s under the section heading.
+ * Scoped to .section so flex rows (header, footer) are untouched.
+ */
+.section > .container > * + * {
+  margin-block-start: var(--space-m);
+}
+
+.section > .container > :is(h2, h3) + * {
+  margin-block-start: var(--space-s);
+}
+
+.section > .container > .visually-hidden + * {
+  margin-block-start: 0;
+}
+
+/* Two columns from md (48em). Default 1:1; .split-wide-start = 3:2. */
+.split {
+  display: grid;
+  gap: var(--space-l) var(--space-xl);
+}
+
+@media (min-width: 48em) {
+  .split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .split-wide-start {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+/* Auto-filling grid; items never narrower than 16rem (or the full width). */
+.grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-l);
+}
