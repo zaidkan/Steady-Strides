@@ -1,8 +1,152 @@
 ---
-import { about } from '../content/pages/about';
+import { photos } from '../assets/photos';
+import Button from '../components/Button.astro';
+import ContentSlot from '../components/ContentSlot.astro';
+import Img from '../components/Img.astro';
+import Section from '../components/Section.astro';
+import TeamMember from '../components/TeamMember.astro';
+import { about, aboutSlots, aboutStoryCard } from '../content/pages/about';
+import type { TeamMemberProps } from '../content/types';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { IS_PRODUCTION, SITE_URL } from '../lib/env';
+import { requireAtLaunch } from '../lib/launch';
+import { pageSchema } from '../lib/seo';
+
+const story: string | null = requireAtLaunch(about.story, 'OWNER-06');
+const team: TeamMemberProps[] = requireAtLaunch(about.team, 'OWNER-07');
+const founder = aboutStoryCard.founder;
+const storyPhoto = photos.aboutStory;
+const showStory = story !== null || !IS_PRODUCTION;
+const showTeam = team.length > 0 || !IS_PRODUCTION;
+
+const org = new URL('/#organization', SITE_URL).href;
+const jsonLd = [
+  pageSchema('AboutPage', {
+    name: about.h1,
+    url: new URL('/about/', SITE_URL).href,
+    mainEntity:
+      team.length > 0
+        ? {
+            '@type': 'NGO',
+            '@id': org,
+            member: team.map(({ name, title }) => ({
+              '@type': 'Person',
+              name,
+              jobTitle: title,
+            })),
+          }
+        : { '@id': org },
+  }),
+];
 ---
 
-<BaseLayout routeId="about" seo={about.seo}>
-  <h1>{about.h1}</h1>
+<BaseLayout routeId="about" seo={about.seo} jsonLd={jsonLd}>
+  <Section width="prose">
+    <h1>{about.h1}</h1>
+  </Section>
+
+  <Section id="mission" heading={about.mission.heading} width="prose">
+    <p>{about.mission.body}</p>
+  </Section>
+
+  <Section id="vision" heading={about.vision.heading} width="prose">
+    <p>{about.vision.body}</p>
+  </Section>
+
+  <Section id="purpose" heading={about.purpose.heading} width="prose">
+    <p>{about.purpose.body}</p>
+  </Section>
+
+  <Section
+    id="who-we-serve"
+    tone="mist"
+    heading={about.whoWeServe.heading}
+    width="prose"
+  >
+    <ul>
+      {about.whoWeServe.items.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </Section>
+
+  {showStory && (
+    <Section id="our-story" heading={about.storyHeading} width="prose">
+      <div class="stack">
+        {story ? (
+          <p>{story}</p>
+        ) : (
+          <ContentSlot
+            flag="OWNER-06"
+            kind="text"
+            label={aboutSlots.storyText}
+          />
+        )}
+        {founder ? (
+          <p>
+            {founder.name}, {founder.title}
+          </p>
+        ) : (
+          <ContentSlot
+            flag="OWNER-06"
+            kind="text"
+            label={aboutSlots.founderLine}
+          />
+        )}
+        {storyPhoto ? (
+          <Img
+            src={storyPhoto.src}
+            alt={storyPhoto.alt}
+            credit={storyPhoto.credit}
+            sizes="(min-width: 48em) 34rem, 100vw"
+            aspect="4/3"
+          />
+        ) : (
+          <ContentSlot
+            flag="OWNER-06"
+            kind="photo"
+            label={aboutSlots.storyPhoto}
+            aspect="4/3"
+          />
+        )}
+      </div>
+    </Section>
+  )}
+
+  {showTeam && (
+    <Section id="our-team" heading={about.teamHeading}>
+      <ul class="team-grid">
+        {team.length > 0
+          ? team.map((member) => <TeamMember {...member} />)
+          : [1, 2, 3].map(() => (
+              <li>
+                <ContentSlot
+                  flag="OWNER-07"
+                  kind="card"
+                  label={aboutSlots.teamCard}
+                />
+              </li>
+            ))}
+      </ul>
+    </Section>
+  )}
+
+  <Section width="prose">
+    <div class="cluster">
+      {about.nextSteps.map((step) => (
+        <Button variant="secondary" href={step.href}>
+          {step.label}
+        </Button>
+      ))}
+    </div>
+  </Section>
 </BaseLayout>
+
+<style>
+  .team-grid {
+    display: grid;
+    gap: var(--space-l);
+    padding: 0;
+    list-style: none;
+  }
+</style>
