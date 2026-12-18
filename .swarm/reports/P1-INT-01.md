@@ -6,6 +6,8 @@ All 19 Wave 1 tasks were already merged at `038c76d`. The branch includes the di
 
 Local runs used Node 24.24.0 with `SS_REQUIRE_ALL_CHECKS=1`. The Pa11y run used the installed Chrome via `CHROME_PATH`.
 
+The first GitHub Actions run passed through `verify:flags`, then Puppeteer's bundled Chrome failed to start under Ubuntu's AppArmor namespace restrictions. The workflow supplies the runner's installed Chrome to Pa11y through `CHROME_PATH` so it can use the system sandbox. GitHub reports that `swarm/p1` has no branch protection or active rules requiring the CI result.
+
 | Gate | Command or check | Result |
 | --- | --- | --- |
 | V-CORE | `npm run build` | Exit 0. All nine live routes built. |
