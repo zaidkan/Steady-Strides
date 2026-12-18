@@ -6,53 +6,90 @@ import { requireAtLaunch } from '../lib/launch';
 import ContentSlot from './ContentSlot.astro';
 import ExternalLink from './ExternalLink.astro';
 import HealthDisclaimer from './HealthDisclaimer.astro';
+import Icon from './Icon.astro';
+import type { IconName } from '../content/types';
 
 export interface Props {}
 
 const email = requireAtLaunch(site.contact.email?.trim(), 'OWNER-02');
 const socials = requireAtLaunch(site.socials, 'OWNER-04');
+// Networks with a matching outline in Icon; others show text only.
+const socialIcons: Partial<Record<string, IconName>> = {
+  facebook: 'facebook',
+  instagram: 'instagram',
+  linkedin: 'linkedin',
+  youtube: 'youtube',
+};
 ---
 
 <footer class="site-footer" data-tone="navy">
-  <div class="container stack">
-    <div>
+  <div class="container footer-inner">
+    <div class="footer-brand">
       <p class="wordmark">{site.name}</p>
-      <p class="prose">{site.footer.mission}</p>
+      <p class="mission">{site.footer.mission}</p>
     </div>
 
-    <nav aria-label={site.a11y.footerNav}>
-      <ul>
+    <nav class="footer-nav" aria-label={site.a11y.footerNav}>
+      <ul class="footer-links">
         {footerRoutes.map((route) => (
-          <li><a href={href(route.id)}>{route.navLabel}</a></li>
+          <li>
+            <a href={href(route.id)}>{route.navLabel}</a>
+          </li>
         ))}
       </ul>
     </nav>
 
-    {email ? (
-      <p>
-        <ExternalLink href={`mailto:${email}`} newTab={false}>{email}</ExternalLink>
-      </p>
-    ) : (
-      <ContentSlot flag="OWNER-02" kind="text" label={site.contact.labels.email} />
-    )}
-
-    {socials.length ? (
-      <ul aria-label={site.contact.labels.social}>
-        {socials.map(({ url, label }) => (
-          <li><ExternalLink href={url}>{label}</ExternalLink></li>
-        ))}
-      </ul>
-    ) : (
-      <ContentSlot flag="OWNER-04" kind="text" label={site.contact.labels.social} />
-    )}
-
-    <p class="legal prose">
-      © {site.footer.copyrightYear} {site.name}. {site.footer.legal}
-      {features.irsApproved && (
-        <> {site.donationNote} {site.einLabel} {site.ein}</>
+    <div class="footer-connect">
+      {email ? (
+        <p>
+          <ExternalLink href={`mailto:${email}`} newTab={false}>
+            <Icon name="mail" />
+            {email}
+          </ExternalLink>
+        </p>
+      ) : (
+        <ContentSlot
+          flag="OWNER-02"
+          kind="text"
+          label={site.contact.labels.email}
+        />
       )}
-    </p>
-    <HealthDisclaimer variant="full" />
+
+      {socials.length ? (
+        <ul class="social-links" aria-label={site.contact.labels.social}>
+          {socials.map(({ network, url, label }) => {
+            const icon = socialIcons[network];
+            return (
+              <li>
+                <ExternalLink href={url}>
+                  {icon && <Icon name={icon} />}
+                  {label}
+                </ExternalLink>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <ContentSlot
+          flag="OWNER-04"
+          kind="text"
+          label={site.contact.labels.social}
+        />
+      )}
+    </div>
+
+    <div class="footer-base">
+      <p class="legal">
+        © {site.footer.copyrightYear} {site.name}. {site.footer.legal}
+        {features.irsApproved && (
+          <>
+            {' '}
+            {site.donationNote} {site.einLabel} {site.ein}
+          </>
+        )}
+      </p>
+      <HealthDisclaimer variant="full" />
+    </div>
   </div>
 </footer>
 
@@ -61,8 +98,17 @@ const socials = requireAtLaunch(site.socials, 'OWNER-04');
     --text: var(--text-inverse);
     background: var(--bg-inverse);
     color: var(--text);
-    padding-block: var(--space-l);
+    padding-block: var(--space-xl) var(--space-l);
     overflow-wrap: anywhere;
+  }
+
+  .footer-inner {
+    display: grid;
+    gap: var(--space-l);
+  }
+
+  .footer-brand > * + * {
+    margin-block-start: var(--space-s);
   }
 
   .wordmark {
@@ -70,26 +116,121 @@ const socials = requireAtLaunch(site.socials, 'OWNER-04');
     font-size: var(--step-2);
     font-weight: var(--weight-bold);
     line-height: var(--leading-heading);
-    margin-block-end: var(--space-2xs);
+  }
+
+  /* The gold rule: decorative, and only ever on navy. */
+  .wordmark::after {
+    content: '';
+    display: block;
+    inline-size: var(--space-xl);
+    block-size: 3px;
+    margin-block-start: var(--space-s);
+    background: var(--accent);
+  }
+
+  .mission {
+    max-inline-size: 40ch;
   }
 
   ul {
-    padding-inline-start: var(--space-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  nav ul {
-    list-style: none;
-    padding: 0;
+  /* 2 columns of 48px rows on mobile. */
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-m);
+  }
+
+  .footer-links a {
+    min-block-size: var(--space-xl);
+    text-decoration: none;
+  }
+
+  .footer-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
   }
 
   .site-footer :global(a) {
     display: inline-flex;
     align-items: center;
+    gap: var(--space-2xs);
     min-block-size: var(--tap-min);
     min-inline-size: var(--tap-min);
   }
 
+  .footer-connect {
+    display: grid;
+    gap: var(--space-2xs);
+    align-content: start;
+  }
+
+  .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-m);
+  }
+
+  .footer-base {
+    display: grid;
+    gap: var(--space-s);
+    padding-block-start: var(--space-l);
+    border-block-start: 1px solid var(--accent);
+  }
+
   .legal {
     font-size: var(--step--1);
+    max-inline-size: var(--measure);
+  }
+
+  @media (min-width: 48em) {
+    .footer-inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas:
+        'brand nav'
+        'brand connect'
+        'base base';
+      column-gap: var(--space-xl);
+    }
+
+    .footer-brand {
+      grid-area: brand;
+    }
+
+    .footer-nav {
+      grid-area: nav;
+    }
+
+    .footer-connect {
+      grid-area: connect;
+    }
+
+    .footer-base {
+      grid-area: base;
+    }
+  }
+
+  /* lg: brand and contact side by side, then all links in one row. */
+  @media (min-width: 64em) {
+    .footer-inner {
+      grid-template-areas:
+        'brand connect'
+        'nav nav'
+        'base base';
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: var(--space-l);
+    }
+
+    .footer-links a {
+      min-block-size: var(--tap-min);
+    }
   }
 </style>
