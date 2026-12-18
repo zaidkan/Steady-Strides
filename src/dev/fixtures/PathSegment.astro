@@ -1,5 +1,71 @@
 ---
 import PathSegment from '../../components/PathSegment.astro';
+import Section from '../../components/Section.astro';
+import { ui } from '../../content/helpers';
+
+// Home-like placement (docs/visual-spec.md §9): connectors and `end` sit in
+// the top padding of the section they enter; the hero sits beside the text.
+const labels = {
+  hero: ui('hero: draws once on load (1.2s, gold 150ms later)'),
+  toLeft: ui('to-left: draws as it scrolls into view'),
+  toRight: ui('to-right: same, opposite side, on mist'),
+  end: ui('end: settles into the last section'),
+  forced: ui('Forced static (what reduced motion, print, and Firefox show)'),
+};
 ---
 
-<PathSegment variant="hero" />
+<Section>
+  <div class="split split-wide-start">
+    <p>{labels.hero}</p>
+    <PathSegment variant="hero" />
+  </div>
+</Section>
+
+<Section class="path-fx-tall">
+  <PathSegment variant="to-left" class="path-fx-in-pad" />
+  <p>{labels.toLeft}</p>
+</Section>
+
+<Section tone="mist" class="path-fx-tall">
+  <PathSegment variant="to-right" class="path-fx-in-pad" />
+  <p>{labels.toRight}</p>
+</Section>
+
+<Section class="path-fx-tall">
+  <PathSegment variant="end" class="path-fx-in-pad path-fx-end-right" />
+  <p>{labels.end}</p>
+</Section>
+
+<Section tone="mist" heading={labels.forced} headingLevel={3}>
+  <div class="forced-static stack-l">
+    <PathSegment variant="hero" />
+    <PathSegment variant="to-left" />
+    <PathSegment variant="to-right" />
+    <PathSegment variant="end" />
+  </div>
+</Section>
+
+<style>
+  :global(.path-fx-tall) {
+    min-block-size: 70vh;
+  }
+
+  /* The placement Home uses: fill the section's top padding. */
+  :global(.path-fx-in-pad) {
+    margin-block-start: calc(-1 * var(--section-pad));
+  }
+
+  :global(.path-fx-end-right) {
+    margin-inline-start: auto;
+    block-size: var(--section-pad);
+    inline-size: auto;
+  }
+
+  .forced-static {
+    display: grid;
+  }
+
+  .forced-static :global(.path *) {
+    animation: none !important;
+  }
+</style>

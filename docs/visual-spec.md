@@ -314,7 +314,7 @@ General: no `box-shadow` anywhere (AV-02). Radii: `--radius-s` for buttons and i
 | **SourceList** | `ol` with numbers, `--step--1`, items `--space-s` apart; publisher · title link · year on one line, "Back to text" link after. |
 | **ContentSlot** | Preview only. 2px dashed `--border`, `--radius-m`, label `--step--1` `--text-soft`, centered vertically; keeps its aspect ratio. Never styled to look finished. |
 | **PreviewNotice** | Preview only. `--bg-alt`, `--step--1`, `--space-xs` padding, dashed bottom border. Collapsible is not required. |
-| **PathSegment** | §6 and design §4.1. |
+| **PathSegment** | §6 (placement) and §9 (build). |
 | **SEO** | No visual output (head tags only). |
 | **JsonLd** | No visual output (one `<script type="application/ld+json">`). |
 
@@ -341,7 +341,7 @@ Follows design §4.3. In layout terms:
 | 1 | `hero` | hero right column (launch); with a photo, the bottom edge of the hero | right column width, aspect box ~4/3; below `md` right-aligned under the CTAs, ≤ 12rem |
 | 2 | `to-left` | first child of `#who-we-are`'s container, before the h2 | occupies the section's top padding (pull up by `--section-pad`), left side |
 | 3 | `to-right` | first child of `#check-your-risk`'s container | same, right side (skips the navy callout so the navy strand never sits on navy) |
-| 4 | `end` | first child of `#join-us`'s container | short tail, left side |
+| 4 | `end` | first child of `#join-us`'s container | short tail, **right side** (it continues from `to-right`, then settles leftward) |
 
 - 4 segments total (limit 6). Connectors live **inside the top padding** of the section they enter, so they never touch text at any width, including below 22em — they are never hidden.
 - Navy strand on mist stays navy (12.85:1); the path never sits on the navy band.
@@ -366,3 +366,45 @@ Follows design §4.3. In layout terms:
 | F-2 | P2-CMP-05 (CalloutBanner) | At 1280 the text runs edge to edge with no container. | Wrap the text in `.container` per §3. |
 | F-3 | P2-CMP-05 (HighlightList) | Tiles are 1-up at every width. | 3 cols at `md` per §3. |
 | F-4 | P2-CMP-07 (Citation) | See the Citation row: don't zero the `sup` line-height globally. | Inside the component if needed. |
+
+## 9. Path (P2-PTH-01)
+Built in `src/components/PathSegment.astro`; every variant and a forced-static set are in the gallery (`/dev/components/#PathSegment`).
+
+### 9.1 Geometry
+- Two strands traced from the logo mark's S-curve (a motif, not the logo). **Navy** 3px is Steady Strides; **gold** 2px is the community. As in the mark, gold joins partway and then runs alongside the navy, 12–16 viewBox units outside it. All strokes are `vector-effect: non-scaling-stroke`, `stroke-linecap: round`, `pathLength="1"`.
+- Interim, hand-traced from `logo-mark.png`. Re-trace from the owner's SVG in P3-CNT-01 (DN-01); keep the viewBoxes and sizes so placement doesn't change.
+
+| Variant | viewBox · fit | Box | Shape |
+|---|---|---|---|
+| `hero` | 400×300 · meet | `aspect-ratio: 4/3`; max 12rem below `md`, 28rem at `md`; right-aligned (`margin-inline-start: auto`) | enters at the right edge, full S, exits bottom-centre |
+| `to-left` | 1000×120 · `none` | full width × `--section-pad` tall | drops in at 70 % across, one gentle wave, lands bottom-left |
+| `to-right` | 1000×120 · `none` | same | mirror of `to-left` |
+| `end` | 400×160 · meet | `aspect-ratio: 5/2`, max 12rem | drops in top-right, settles flat to the left |
+
+Connectors stretch to the section width. Their strands run mostly horizontally, so the navy–gold gap is vertical and scales with `--section-pad`: about 6px at 375 and 11px at 1280.
+
+### 9.2 Motion (design §4.2 items 1–2 only)
+- **Base state is fully drawn** (`stroke-dasharray: 1; stroke-dashoffset: 0`). The undrawn state exists only in `@keyframes path-draw`.
+- **Only Home animates.** The component sets `data-motion` when the page is `/` (and the dev gallery). On Thanks, 404, or anywhere else, every variant is static.
+- `hero`: `path-draw` 1.2s `--ease-out` on load, gold 150ms later, once (`fill-mode: both`).
+- Connectors and `end`: scroll-driven, `view-timeline: --path-segment block` on the SVG, `animation-range: entry 10% cover 45%`, inside `@supports (animation-timeline: view())`. **Written as longhands on purpose**: the CSS minifier folds `animation` + `animation-timeline` into one shorthand that Chrome rejects, which silently disables the effect.
+- Everything is inside `@media (prefers-reduced-motion: no-preference)`; `reduce` and `print` force `animation: none; stroke-dashoffset: 0`.
+- 0 JS. About 450 bytes of markup per segment (limit 3 KB). Only `stroke-dashoffset` animates.
+
+### 9.3 Placement CSS for P2-PG-HOME
+Pass the class with the `class` prop (layout only), as the first child of the section container:
+```css
+/* connectors + end: fill the top padding of the section they enter */
+:global(.path-in) { margin-block-start: calc(-1 * var(--section-pad)); }
+/* end on Home: right-aligned, as tall as the padding */
+:global(.path-end) { margin-inline-start: auto; block-size: var(--section-pad); inline-size: auto; }
+```
+The layout.css rhythm then puts `--space-m` between the segment and the section's h2. The hero needs no class: it sits in the right column of the hero `.split`.
+
+### 9.4 Verified (P2-PTH-01)
+- Chrome: the hero is mid-draw at 0.35s (navy 0.14, gold 0.27 still undrawn) and complete by 2.1s. A connector goes 0 → 0.05 → 0.21 → 0.43 → 0.88 → 1 drawn as it moves from just below the fold to 30 % of the viewport.
+- Firefox 162 **supports** scroll timelines and behaves like Chrome. With that support switched off (`layout.css.scroll-driven-animations.enabled = false`, standing in for older browsers), connectors are fully drawn with 0 animations and the hero still draws once.
+- Reduced motion emulated: every strand fully drawn, 0 animations.
+- CLS 0 with the path fixtures isolated, through the load draw and every scroll draw. At 4× CPU throttle: 0 long tasks while scrolling, frame interval 18.1ms median — identical to the same run with motion off (18.0ms), so the path adds no measurable cost.
+- No path box intersects any text box at 375 or 1280.
+- Test note: on this Windows machine Chrome reports `prefers-reduced-motion: reduce` by default (the OS "animation effects" setting), so motion tests must emulate `no-preference`.
