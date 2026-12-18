@@ -31,6 +31,9 @@ Many residents use phones on slow rural connections and read at varied literacy 
 - **Health content is education, not advice.** The disclaimer appears in the footer of every page and next to every health action.
 - **Voice:** a neighbor, not an institution. Talk about barriers and systems ("historic underinvestment"), never deficits in people. Rights-based, dignified, plain language, 6th–8th grade target for copy we write.
 
+## Launch with flags
+The org is brand new, so missing owner content is normal. Build every slot now. Previews show a dashed `ContentSlot` naming its flag, and the live site hides it. Production never fails on missing owner content. Every gap is tracked in `docs/flags-register.md` (OWNER-xx / AGENT-xx), and the code mirror is `src/content/flags.ts`. Never fill a gap with invented content.
+
 ## Escalation
 On any ambiguity about brand, copy, medical content, or statistics: stop and return `DECISION NEEDED: <question>`. Never guess.
 

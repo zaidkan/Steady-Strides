@@ -19,10 +19,11 @@ Execution contract: `design.md`. Requirements: `requirements.md`. Rules: `.kiro/
 | `V-A11Y` | `npm run verify:a11y` |
 | `V-OWN` | `npm run verify:ownership -- --base origin/swarm/p<N>` |
 | `V-GAL` | `npm run dev`, then open `http://localhost:4321/dev/components/#<Component>` at 375px and 1280px and Tab through every state |
-| `V-PAGE` | `V-CORE && V-DIST && V-A11Y`, then open the page in `npm run dev` at 375px and 1280px and Tab through it once |
+| `V-PAGE` | `V-CORE && V-DIST && V-A11Y && V-PROD`, then open the page in `npm run dev` at 375px and 1280px and Tab through it once |
 | `V-LH` | `npm run verify:lh` |
 | `V-LINKS` | `npm run verify:links` |
-| `V-STRICT` | `SS_STRICT=1 SITE_URL=https://example.org npm run build`. Expected to **fail** until G3, listing the missing items. |
+| `V-STRICT` | `SS_STRICT=1 npm run build`. A **report**: it fails while any flag is open and lists them. Production builds don't use it (design §9). |
+| `V-PROD` | `CONTEXT=production npm run build`. Must **pass** with open flags, with no ContentSlot, PreviewNotice, or "Unsourced claim" markup in `dist`. |
 Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist yet and prints a warning. P1-INT-01 turns that off (`SS_REQUIRE_ALL_CHECKS=1` in CI).
 
 **Respect bundles** (every task respects `RB-ALL`; others where listed):
@@ -78,7 +79,7 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
 - **Changes:**
   1. `features.ts`, `integrations.ts`, `routes.ts` (the full table, `isEnabled`, `href` that throws for disabled routes, `navRoutes`, `footerRoutes`, `sitemapFilter` excluding non-indexable, disabled, and `/dev/` routes).
   2. `feature-routes.ts`: `injectRoute` for each enabled flagged route. Inject `/dev/components/` → `src/dev/Gallery.astro` when `command === 'dev'` or `SS_GALLERY=1`.
-  3. `env.ts`, `links.ts` (`donateHref`, `donateIsExternal`), `launch.ts` (`requireAtLaunch`, `missingAtLaunch`).
+  3. `env.ts`, `links.ts` (`donateHref`, `donateIsExternal`), `launch.ts` (`requireAtLaunch(value, flag)`, `missingAtLaunch`; records the flag and returns empty, throws only under `SS_STRICT=1`; design §9).
   4. `BaseLayout.astro` per §1.2: skip link, `<main id="main" tabindex="-1">`, scroll-padding, noindex on non-production builds, the `<noscript>` nav fallback, font preload.
   5. `tokens.css` (verbatim from §1.1). `base.css`: modern reset, body type (18px, 1.6, Atkinson), headings (League Spartan 700, `--leading-heading`, `text-wrap: balance`), links (navy, underlined, 2px offset), `:focus-visible` (3px navy outline, 2px offset; gold inside `[data-tone=navy]`), `.visually-hidden`, `.skip-link`, and a global `prefers-reduced-motion` kill switch. `layout.css`: `.container`, `.stack`, `.cluster`, `.prose` (max `--measure`). `fonts.css`: fontsource latin-only imports.
   6. `Gallery.astro`: globs `src/dev/fixtures/*.astro` and renders each under `<section id="<FileName>">` with an h2 heading.
@@ -99,8 +100,8 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
 - **Owns:** `src/content/types.ts`, `src/components/*.astro`, `src/dev/fixtures/*.astro`, `src/pages/index.astro`, `src/pages/about.astro`, `src/pages/approach.astro`, `src/pages/why-it-matters.astro`, `src/pages/get-involved.astro`, `src/pages/contact.astro`, `src/pages/privacy.astro`, `src/pages/thanks.astro`, `src/pages/404.astro`, `src/content/pages/*.ts`, `src/scripts/form-enhance.ts`
 - **Respect:** RB-ALL, RB-P1. Props exactly as in the design §1.4 tables. Types exactly as in §1.5 and §3.5. Page H1s and SEO exactly as in design §2.
 - **Changes:**
-  1. `types.ts`: `SeoEntry`, `Cta`, `IconName` (full union), `FieldSchema`, `FormSchema`, `Source`, `SourceId`, `ClaimId`, `ClaimEntry`, `CitationIndex`, `PhotoKey`, `EventItem`, `TeamMemberProps`, `HighlightTileProps`, `FocusAreaItemProps`, `HealthActionContent`, and the page content interfaces `HomeContent` … `ThanksContent`, with fields mapped one-to-one from the design §2 outlines.
-  2. One stub per §1.4 component (26 files, including FocusAreaList, HighlightList, PathSegment, PreviewNotice, SEO, JsonLd). Each exports its exact `Props` and renders **minimal semantic HTML** (Button → `<a>`/`<button>` with slot; FormField → `<label>` + control; Form → `<form>` with fields and the netlify attributes; Header → nav list from `navRoutes`; Footer → `<footer>` with the disclaimer). MobileCTABar and PathSegment render nothing. SEO renders title, description, and canonical.
+  1. `types.ts`: `SeoEntry`, `Cta`, `IconName` (full union), `FlagId`, `FieldSchema`, `FormSchema`, `Source`, `SourceId`, `ClaimId`, `ClaimEntry`, `CitationIndex`, `PhotoKey`, `EventItem`, `TeamMemberProps`, `HighlightTileProps`, `FocusAreaItemProps`, `HealthActionContent`, and the page content interfaces `HomeContent` … `ThanksContent`, with fields mapped one-to-one from the design §2 outlines.
+  2. One stub per §1.4 component (27 files, including FocusAreaList, HighlightList, PathSegment, PreviewNotice, ContentSlot, SEO, JsonLd). Each exports its exact `Props` and renders **minimal semantic HTML** (Button → `<a>`/`<button>` with slot; FormField → `<label>` + control; Form → `<form>` with fields and the netlify attributes; Header → nav list from `navRoutes`; Footer → `<footer>` with the disclaimer). MobileCTABar and PathSegment render nothing. SEO renders title, description, and canonical.
   3. One fixture per component in `src/dev/fixtures/<Name>.astro`, showing the default state.
   4. Page stubs: each live page uses BaseLayout, reads `seo` and `h1` from its `src/content/pages/<x>.ts`, and renders the `h1` only. Content stubs hold only `seo` and `h1` (owner strings from §2).
   5. `form-enhance.ts`: an empty exported `init()`.
@@ -109,7 +110,7 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
   - [ ] `npm run check` passes with every Props interface exported.
   - [ ] `npm run build` generates all 9 live routes, each with exactly one `h1`.
   - [ ] Each `.ts` page stub type-checks against its content interface (missing fields are allowed by `Partial<>` only in stubs, marked `// STUB`).
-  - [ ] Gallery lists all 26 components.
+  - [ ] Gallery lists all 27 components.
 - **Verify:** `V-CORE`, `SS_GALLERY=1 npm run dev` → `/dev/components/`, `V-OWN`
 - **Status:** ☐
 
@@ -117,7 +118,7 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
 - **Phase/Wave:** P1 · W0b · **Lane:** GLOBAL-CONTENT · **Tier:** BUILD · **Seat:** SOL-3
 - **Depends on:** P1-FND-01 · **Merge order:** after FND-03 · **Linked:** none
 - **Objective:** Write `site.ts` and `forms.ts` verbatim from design §1.5 and §3.2, stub `sources.ts`, and create the brand and photo registries, including web-ready crops of the logo PNG.
-- **Owns:** `src/content/site.ts`, `src/content/forms.ts`, `src/content/sources.ts`, `src/assets/brand/**`, `src/assets/photos/index.ts`
+- **Owns:** `src/content/site.ts`, `src/content/forms.ts`, `src/content/sources.ts`, `src/content/flags.ts`, `src/assets/brand/**`, `src/assets/photos/index.ts`
 - **Respect:** RB-ALL. Owner strings character-for-character from the brief. Form field names exactly as in §3.2. Do not recolor, redraw, or restyle the logo (§8 C-6).
 - **Changes:**
   1. `site.ts`, exactly per design §1.5.
@@ -125,6 +126,7 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
   3. `sources.ts`: the 6 `Source` entries with `url` from plan §3, `publisher` filled, and `title`/`year` set to `null` (CIT-01 fills them from the source pages). Export an empty `claims` array placeholder.
   4. Crop the logo: from `assets/brand/steady-strides-logo-full.png`, produce `src/assets/brand/logo-full.png` (trimmed to the artwork plus 4% padding, near-white pixels flattened to pure `#FFFFFF`, ~1200px wide) and `src/assets/brand/logo-mark.png` (the S-mark only, square, ~512px). Use a one-off `sharp` command; don't commit a script. Record the exact command in the PR body.
   5. `src/assets/brand/index.ts` exports `logoFull`, `logoMark`, and `logoReversed = null`. `src/assets/photos/index.ts` exports every `PhotoKey` set to `null`, plus an empty `teamPhotos`.
+  6. `src/content/flags.ts`: one entry per ID in `docs/flags-register.md` (OWNER-01…20, AGENT-01…17), with title, status, and affected files, per design §9.2.
 - **Out of scope:** favicons and OG image (SEO-01), components, pages.
 - **Acceptance:**
   - [ ] `tests/copy.test.ts` (once QA-01 lands) passes for `site.ts` and `forms.ts`. Until then, check each `owner()` string by hand against the brief with `grep -F`.
@@ -143,7 +145,7 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
 - **Changes:** merge the three PRs; run the full build; check the gallery; tag `contracts-v1` on `swarm/p1`; mark the W1 tasks ☐ ready in `board.md`.
 - **Out of scope:** any feature work.
 - **Acceptance:**
-  - [ ] `swarm/p1` builds. 9 routes. Gallery shows 26 stubs.
+  - [ ] `swarm/p1` builds. 9 routes. Gallery shows 27 stubs.
   - [ ] `git tag contracts-v1` is pushed.
   - [ ] `G0.md` lists every contract file and its SHA.
 - **Verify:** `V-CORE && SS_GALLERY=1 npm run build`
@@ -174,7 +176,7 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
 - **Objective:** The footer on every page, with mission, quick links, socials, email, legal line, flagged EIN, and the full disclaimer. Plus the HealthDisclaimer component (full and inline).
 - **Owns:** `src/components/Footer.astro`, `src/components/HealthDisclaimer.astro`, `src/dev/fixtures/Footer.astro`, `src/dev/fixtures/HealthDisclaimer.astro`
 - **Respect:** RB-ALL, RB-P1. X-NAV-6, X-FLAG-5/6, X-HEALTH-1, design §3.4. Interim footer brand = the text "Steady Strides" (League Spartan, white on navy) because the PNG can't sit on navy (§8 C-6). Never use `ink-soft` on navy.
-- **Changes:** navy footer (`data-tone="navy"`). Mission (O). `footerRoutes` links. Socials via ExternalLink (omitted if empty). Email `mailto:` (omitted if null). Legal = `© {copyrightYear} Steady Strides. ` + `site.footer.legal` (+ `EIN: {ein}` only when `irsApproved`, and throw if the EIN is empty or not `NN-NNNNNNN`). `<HealthDisclaimer variant="full"/>`.
+- **Changes:** navy footer (`data-tone="navy"`). Mission (O). `footerRoutes` links. Socials via ExternalLink (omitted if empty). Email `mailto:` (`requireAtLaunch(…, 'OWNER-02')`; ContentSlot on preview, hidden live). Socials ContentSlot (OWNER-04) on preview. Legal = `© {copyrightYear} Steady Strides. ` + `site.footer.legal` (+ `EIN: {ein}` only when `irsApproved`, and throw if the EIN is empty or not `NN-NNNNNNN`). `<HealthDisclaimer variant="full"/>`.
 - **Out of scope:** the logo SVG swap (P3-CNT-01), visual polish.
 - **Acceptance:**
   - [ ] Every built page's footer contains the exact owner disclaimer and mission line.
@@ -233,11 +235,11 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
 - **Verify:** `V-CORE`, `V-GAL`, `V-OWN`
 - **Status:** ☐
 
-### P1-BLK-02 · HealthAction and TeamMember
+### P1-BLK-02 · HealthAction, TeamMember, ContentSlot
 - **Phase/Wave:** P1 · W1 · **Lane:** BLOCKS · **Tier:** BUILD · **Seat:** SOL / AG
 - **Depends on:** P1-FND-05 · **Linked:** affinity with P1-BLK-01
-- **Objective:** A health action that always carries its inline disclaimer, and a team card that degrades gracefully without a photo.
-- **Owns:** `src/components/HealthAction.astro`, `src/components/TeamMember.astro`, `src/dev/fixtures/HealthAction.astro`, `src/dev/fixtures/TeamMember.astro`
+- **Objective:** A health action that always carries its inline disclaimer, a team card that degrades gracefully without a photo, and the `ContentSlot` placeholder that reserves space for owner content (design §9).
+- **Owns:** `src/components/HealthAction.astro`, `src/components/TeamMember.astro`, `src/components/ContentSlot.astro`, `src/dev/fixtures/HealthAction.astro`, `src/dev/fixtures/TeamMember.astro`, `src/dev/fixtures/ContentSlot.astro`
 - **Respect:** RB-ALL, RB-P1. Design §3.4 rule 3 (the disclaimer is a required prop, sits directly below the link, and is tied by `aria-describedby`). Always opens in a new tab through ExternalLink. TeamMember never shows a silhouette avatar.
 - **Changes:** implement per design §1.4. The fixture HealthAction uses `integrations.riskTest`. The fixture TeamMember uses an obviously fake name **only inside the fixture** (fixtures never ship).
 - **Out of scope:** real team data.
@@ -245,6 +247,8 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
   - [ ] Omitting `disclaimer` fails `astro check`.
   - [ ] The link's `aria-describedby` resolves to the disclaimer's id.
   - [ ] TeamMember without a photo renders no image element.
+  - [ ] ContentSlot renders a dashed box with "{kind} needed · {flag} · {label}" at the right aspect ratio in dev, and **nothing** under `CONTEXT=production`.
+  - [ ] An unknown flag ID fails the build.
 - **Verify:** `V-CORE`, `V-GAL`, `V-OWN`
 - **Status:** ☐
 
@@ -297,6 +301,7 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
 - **Acceptance:**
   - [ ] Fixture claims show the "Unsourced claim" badge in dev.
   - [ ] `SS_STRICT=1 SS_GALLERY=1 npm run build` fails with `Unverified claim <id>`.
+  - [ ] `CONTEXT=production` renders unverified claims as nothing and drops their sources from SourceList.
   - [ ] Footnote → source → back-link round trip works by keyboard.
   - [ ] `npm test -- citations` passes.
 - **Verify:** `V-CORE`, `npm test -- citations`, `SS_STRICT=1 SS_GALLERY=1 npm run build; echo $?` (expect non-zero), `V-GAL`, `V-OWN`
@@ -337,7 +342,7 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
 - **Phase/Wave:** P1 · W1 · **Lane:** QA-TOOLS · **Tier:** LIGHT · **Seat:** FB-1 (or any)
 - **Depends on:** P1-FND-05 · **Linked:** none
 - **Objective:** Turn the quality floor into commands: banned-string and structure checks on `dist`, the verbatim-copy test, readability, axe, link check, and Lighthouse budgets.
-- **Owns:** `scripts/check-dist.mjs`, `scripts/readability.mjs`, `tests/copy.test.ts`, `tests/readability.test.ts`, `.pa11yci.cjs`, `lighthouserc.cjs`, `budget.json`, `linkinator.config.json`
+- **Owns:** `scripts/check-dist.mjs`, `scripts/readability.mjs`, `tests/copy.test.ts`, `tests/readability.test.ts`, `tests/flags-register.test.ts`, `.pa11yci.cjs`, `lighthouserc.cjs`, `budget.json`, `linkinator.config.json`
 - **Respect:** RB-ALL. The avoid-list items marked **A** in design §5. The budgets in §3.7. The normalization rule for the brief in §1.5.
 - **Changes:**
   1. `check-dist.mjs` on every `dist/**/*.html`: exactly one `h1`; `<title>` present and unique; meta description ≤ 160; canonical; `lang="en"`; first focusable = `.skip-link`; banned strings (AV-11, 13, 14, 15, 16, 28) with their exceptions; every same-page `#hash` and cross-page `href="/x/#hash"` target exists; no `href` to a disabled route. Plus a CSS scan for `text-transform: uppercase`, `box-shadow`, and gradients.
@@ -346,6 +351,7 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
   4. `.pa11yci.cjs`: start `astro preview`, test every live URL with the axe runner and WCAG2AA.
   5. `linkinator.config.json`: recurse `dist`, skip `cdc.gov` and `jom.osteopathic.org` (bot 403, design R-09).
   6. `lighthouserc.cjs` + `budget.json`: mobile preset, all live URLs, assertions per §3.7.
+  7. `tests/flags-register.test.ts`: the IDs in `src/content/flags.ts` equal the IDs in the tables of `docs/flags-register.md`. Every `ContentSlot flag=` and `requireAtLaunch(…, '<flag>')` in `src/` names an existing ID. Also, `check-dist.mjs` under `CONTEXT=production` asserts there's no `content-slot`, `preview-notice`, or `unsourced` markup.
 - **Out of scope:** fixing anything those checks find (report it to the owning lane).
 - **Acceptance:**
   - [ ] Each check fails on a seeded bad fixture (a temp file, deleted before commit) and passes on clean stubs.
@@ -360,7 +366,7 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
 - **Objective:** Build Home with every section, real owner copy, working CTAs, the risk link, and an inline signup, per design §2.1.
 - **Owns:** `src/pages/index.astro`, `src/content/pages/home.ts`
 - **Respect:** RB-ALL, RB-P1. Design §2.1 table (order, anchors, components, copy, provenance). All links go through `href()`. Only §1.4 components. No hero image unless `photos.homeHero` is set. Place **no** PathSegment in P1.
-- **Changes:** fill `home.ts` per `HomeContent`, with every owner string wrapped in `owner()`, plan copy in `pending(…, 'DN-20')`, and labels in `ui()`. Compose the page from Section, Button, HighlightList, CalloutBanner, HealthAction, and EmailSignup. `seo.titleExact = true`. Pass `jsonLd` with `websiteSchema()`.
+- **Changes:** place ContentSlots for `homeHero` and `homeJoin` (OWNER-08, design §9.3). Fill `home.ts` per `HomeContent`, with every owner string wrapped in `owner()`, plan copy in `pending(…, 'DN-20')`, and labels in `ui()`. Compose the page from Section, Button, HighlightList, CalloutBanner, HealthAction, and EmailSignup. `seo.titleExact = true`. Pass `jsonLd` with `websiteSchema()`.
 - **Out of scope:** layout polish, the path, photos, new copy beyond §2.1.
 - **Acceptance:**
   - [ ] R-HOME-1…7.
@@ -374,17 +380,17 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
 ### P1-PG-ABOUT · About page
 - **Phase/Wave:** P1 · W1 · **Lane:** PAGE-ABOUT · **Tier:** BUILD · **Seat:** AG / SOL
 - **Depends on:** P1-FND-05 · **Linked:** none
-- **Objective:** Build About per design §2.2, with conditional Story and Team sections that vanish cleanly while empty.
+- **Objective:** Build About per design §2.2 and §9.3, including the finished **story card** and **team grid**. Previews show them with ContentSlot placeholders, and production hides them while empty.
 - **Owns:** `src/pages/about.astro`, `src/content/pages/about.ts`
 - **Respect:** RB-ALL, RB-P1. §2.2. `story: null` and `team: []` by default. **Never** copy the brief's "[Name], [Title]…" placeholder or the owner instructions in italics.
-- **Changes:** fill `about.ts`. Compose sections 1–8. Use `AboutPage` JSON-LD via `pageSchema`, adding `member` Persons only when team entries exist.
+- **Changes:** fill `about.ts`. Compose sections 1–8. Story card = Section `#our-story` + text area + founder name/title line + `aboutStory` photo, with ContentSlots for OWNER-06. Team grid = TeamMember list, or 3 ContentSlot cards for OWNER-07. Use `AboutPage` JSON-LD via `pageSchema`, adding `member` Persons only when team entries exist.
 - **Out of scope:** writing a story or a team, photos.
 - **Acceptance:**
   - [ ] R-ABOUT-1…4.
-  - [ ] No `Our Story`/`Our Team` heading in `dist/about/index.html` by default.
+  - [ ] Dev build shows the story card and 3 dashed team cards. `V-PROD` output has no `Our Story`/`Our Team` heading.
   - [ ] A local test with a fake story and team renders both, and is reverted before commit.
   - [ ] Copy test passes.
-- **Verify:** `V-PAGE`, `grep -c "Our Story" dist/about/index.html` → 0, `V-OWN`
+- **Verify:** `V-PAGE`, `V-PROD && grep -c "Our Story" dist/about/index.html` → 0, `V-OWN`
 - **Status:** ☐
 
 ### P1-PG-APPR · Our Approach page
@@ -393,7 +399,7 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
 - **Objective:** Build Approach per design §2.3: six focus areas, the `#upcoming` empty state with signup, two health tools, and the in-body disclaimer.
 - **Owns:** `src/pages/approach.astro`, `src/content/pages/approach.ts`
 - **Respect:** RB-ALL, RB-P1. §2.3. Focus areas unnumbered. `events: EventItem[] = []`. Link to `/events/` only if `isEnabled('events')`. URLs come only from `integrations.ts`.
-- **Changes:** fill `approach.ts`. Compose the sections. Render the event list when data exists (date formatted with `Intl.DateTimeFormat('en-US', { weekday:'long', month:'long', day:'numeric' })`).
+- **Changes:** fill `approach.ts`. Compose the sections. ContentSlot for `approachHero` (OWNER-08). Render the event list when data exists (date formatted with `Intl.DateTimeFormat('en-US', { weekday:'long', month:'long', day:'numeric' })`).
 - **Out of scope:** real events, a new Event component (use a plain list).
 - **Acceptance:**
   - [ ] R-APPR-1…6.
@@ -406,7 +412,7 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
 ### P1-PG-WHY · Why It Matters page (citations)
 - **Phase/Wave:** P1 · W1 · **Lane:** PAGE-WHY · **Tier:** BUILD · **Seat:** same SOL as CIT-01 (recommended)
 - **Depends on:** P1-FND-05. Uses CIT-01's data once merged and can start against the stub. · **Linked:** L-WHY (after CIT-01)
-- **Objective:** Build the page per design §2.4 so each statistic is a Claim with footnotes and a Sources list, and the STRICT build fails while claims are unverified.
+- **Objective:** Build the page per design §2.4 so each statistic is a Claim with footnotes and a Sources list. Unverified claims are badged on previews (OWNER-01) and left out on production.
 - **Owns:** `src/pages/why-it-matters.astro`, `src/content/pages/why.ts`
 - **Respect:** RB-ALL, RB-P1. Design §2.4 and §3.5. **Claim text is the owner's sentence, verbatim. Statuses are exactly as in the §3.5 table. Never `verified`.** Donate CTA = `donateHref()` as `variant="secondary"`.
 - **Changes:** `why.ts` with `claims: ClaimEntry[]` (3 entries, IDs and statuses per §3.5, `replacementSuggestion` filled from plan §3 for the two blocked claims) and every other section. The opening `<p>` interleaves the three Claim components with a normal space between sentences. Build the index with `buildCitationIndex`. Render SourceList at `#sources`. Add WebPage JSON-LD with `citation` entries for verified sources only.
@@ -415,6 +421,7 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
   - [ ] R-WHY-1…6.
   - [ ] `npm run build` shows 3 "Unsourced claim" badges.
   - [ ] `V-STRICT` exits non-zero and names all 3 claim IDs.
+  - [ ] `V-PROD` passes, and `dist/why-it-matters/index.html` contains none of the 3 sentences.
   - [ ] Copy test passes (claim texts verbatim).
 - **Verify:** `V-PAGE`, `V-STRICT 2>&1 | grep -E "appalachia-rates-mortality|ohio-mortality-rank-18pct|nine-of-ten-appalachia"`, `V-OWN`
 - **Status:** ☐
@@ -425,7 +432,7 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
 - **Objective:** Build Get Involved per design §2.5: four anchored sections, the volunteer and partner forms, the flag-driven Donate states, and the signup.
 - **Owns:** `src/pages/get-involved.astro`, `src/content/pages/involved.ts`
 - **Respect:** RB-ALL, RB-P1. §2.5. The partner sentence is verbatim, typo included (DN-12). The three `#donate` states are driven only by `features`. The EIN comes from `site.ein`. No volunteer role cards (DN-08).
-- **Changes:** fill `involved.ts`. Jump nav (`<nav aria-label={site.a11y.onThisPage}>`). Sections with frozen anchors. `<Form schema={forms.volunteer}>`, `<Form schema={forms.partner}>`, `<EmailSignup>`. Donate block per state.
+- **Changes:** ContentSlots for `involvedVolunteer`, `involvedPartner` (OWNER-08), volunteer roles (OWNER-15), and the donation platform (OWNER-09). Fill `involved.ts`. Jump nav (`<nav aria-label={site.a11y.onThisPage}>`). Sections with frozen anchors. `<Form schema={forms.volunteer}>`, `<Form schema={forms.partner}>`, `<EmailSignup>`. Donate block per state.
 - **Out of scope:** the donation platform, roles.
 - **Acceptance:**
   - [ ] R-INV-1…6.
@@ -440,14 +447,14 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
 - **Depends on:** P1-FND-05 · **Linked:** none
 - **Objective:** Build Contact per design §2.6: the contact form with interest prefill, and only the contact details that exist.
 - **Owns:** `src/pages/contact.astro`, `src/content/pages/contact.ts`
-- **Respect:** RB-ALL, RB-P1. §2.6. Details come from `site.contact` and `site.socials`. Omit missing rows. Email is `requireAtLaunch(site.contact.email, 'contactEmail')`.
+- **Respect:** RB-ALL, RB-P1. §2.6. Details come from `site.contact` and `site.socials`. Omit missing rows. Email is `requireAtLaunch(site.contact.email, 'OWNER-02')`, and phone/address/socials use OWNER-03/04 ContentSlots.
 - **Changes:** fill `contact.ts`. Form `contact`. `<dl>` details. `ContactPage` JSON-LD.
 - **Out of scope:** inventing an email or phone number.
 - **Acceptance:**
   - [ ] R-CON-1…4.
   - [ ] With email null, no Email row and no `mailto:`.
   - [ ] `/contact/?interest=programs` preselects Programs.
-  - [ ] STRICT build fails on `contactEmail`.
+  - [ ] Preview shows dashed rows for email and socials. `V-PROD` passes with those rows hidden.
 - **Verify:** `V-PAGE`, `V-OWN`
 - **Status:** ☐
 
@@ -623,7 +630,7 @@ Until P1-QA-01 merges, `scripts/run.mjs` skips verify scripts that don't exist y
 - **Phase/Wave:** P2 · W1 · **Lane:** BLOCKS · **Tier:** VISUAL · **Seat:** AST
 - **Depends on:** P2-DS-01 · **Linked:** none
 - **Objective:** Make highlights, focus areas, the callout, health actions, and team cards look distinct and intentional, not like one card template repeated (AV-04).
-- **Owns:** `src/components/HighlightTile.astro`, `src/components/HighlightList.astro`, `src/components/FocusAreaItem.astro`, `src/components/FocusAreaList.astro`, `src/components/CalloutBanner.astro`, `src/components/HealthAction.astro`, `src/components/TeamMember.astro`, `src/dev/fixtures/HighlightTile.astro`, `src/dev/fixtures/HighlightList.astro`, `src/dev/fixtures/FocusAreaItem.astro`, `src/dev/fixtures/FocusAreaList.astro`, `src/dev/fixtures/CalloutBanner.astro`, `src/dev/fixtures/HealthAction.astro`, `src/dev/fixtures/TeamMember.astro`
+- **Owns:** `src/components/HighlightTile.astro`, `src/components/HighlightList.astro`, `src/components/FocusAreaItem.astro`, `src/components/FocusAreaList.astro`, `src/components/CalloutBanner.astro`, `src/components/HealthAction.astro`, `src/components/TeamMember.astro`, `src/components/ContentSlot.astro`, `src/dev/fixtures/ContentSlot.astro`, `src/dev/fixtures/HighlightTile.astro`, `src/dev/fixtures/HighlightList.astro`, `src/dev/fixtures/FocusAreaItem.astro`, `src/dev/fixtures/FocusAreaList.astro`, `src/dev/fixtures/CalloutBanner.astro`, `src/dev/fixtures/HealthAction.astro`, `src/dev/fixtures/TeamMember.astro`
 - **Respect:** RB-ALL, RB-P2. Visual spec (b). FocusAreaItem = icon + title + line with a gold left rule (`--rule-w`), two columns at ≥48em. Callout = navy band, `--step-3`, gold rule. No numbering, no shadows, no hover motion.
 - **Changes:** per the visual spec.
 - **Out of scope:** block content.
@@ -836,7 +843,7 @@ Fix lanes take **only** findings from the P3 audit reports that name their files
 ### P3-FIX-UI · Primitives, blocks, citations UI, path
 - **Phase/Wave:** P3 · W1 · **Tier:** VISUAL / BUILD · **Seat:** AST-2 · **Depends on:** the AUD reports · **Linked:** L-FIX-UI
 - **Objective:** Close every audit finding routed to the primitive, block, citation, or path components.
-- **Owns:** `src/components/Button.astro`, `src/components/Section.astro`, `src/components/ExternalLink.astro`, `src/components/Icon.astro`, `src/components/Img.astro`, `src/components/HighlightTile.astro`, `src/components/HighlightList.astro`, `src/components/FocusAreaItem.astro`, `src/components/FocusAreaList.astro`, `src/components/CalloutBanner.astro`, `src/components/HealthAction.astro`, `src/components/TeamMember.astro`, `src/components/Claim.astro`, `src/components/Citation.astro`, `src/components/SourceList.astro`, `src/components/PathSegment.astro`, `src/lib/citations.ts`, `src/dev/fixtures/Button.astro`, `src/dev/fixtures/Section.astro`, `src/dev/fixtures/ExternalLink.astro`, `src/dev/fixtures/Icon.astro`, `src/dev/fixtures/Img.astro`, `src/dev/fixtures/HighlightTile.astro`, `src/dev/fixtures/HighlightList.astro`, `src/dev/fixtures/FocusAreaItem.astro`, `src/dev/fixtures/FocusAreaList.astro`, `src/dev/fixtures/CalloutBanner.astro`, `src/dev/fixtures/HealthAction.astro`, `src/dev/fixtures/TeamMember.astro`, `src/dev/fixtures/Claim.astro`, `src/dev/fixtures/Citation.astro`, `src/dev/fixtures/SourceList.astro`, `src/dev/fixtures/PathSegment.astro`
+- **Owns:** `src/components/Button.astro`, `src/components/Section.astro`, `src/components/ExternalLink.astro`, `src/components/Icon.astro`, `src/components/Img.astro`, `src/components/HighlightTile.astro`, `src/components/HighlightList.astro`, `src/components/FocusAreaItem.astro`, `src/components/FocusAreaList.astro`, `src/components/CalloutBanner.astro`, `src/components/HealthAction.astro`, `src/components/TeamMember.astro`, `src/components/Claim.astro`, `src/components/Citation.astro`, `src/components/SourceList.astro`, `src/components/PathSegment.astro`, `src/components/ContentSlot.astro`, `src/lib/citations.ts`, `src/dev/fixtures/Button.astro`, `src/dev/fixtures/Section.astro`, `src/dev/fixtures/ExternalLink.astro`, `src/dev/fixtures/Icon.astro`, `src/dev/fixtures/Img.astro`, `src/dev/fixtures/HighlightTile.astro`, `src/dev/fixtures/HighlightList.astro`, `src/dev/fixtures/FocusAreaItem.astro`, `src/dev/fixtures/FocusAreaList.astro`, `src/dev/fixtures/CalloutBanner.astro`, `src/dev/fixtures/HealthAction.astro`, `src/dev/fixtures/TeamMember.astro`, `src/dev/fixtures/Claim.astro`, `src/dev/fixtures/Citation.astro`, `src/dev/fixtures/SourceList.astro`, `src/dev/fixtures/PathSegment.astro`
 - **Changes:** one commit per finding. The strict-citation logic may change only to fix a bug, never to loosen it.
 - **Acceptance:**
   - [ ] Every routed finding is closed.
@@ -1014,7 +1021,7 @@ Fix lanes take **only** findings from the P3 audit reports that name their files
 ## P3 · Wave 3: launch
 
 ### P3-LCH-01 · Production launch
-- **Phase/Wave:** P3 · W3 · **Lane:** INFRA · **Tier:** INTEGRATOR · **Seat:** SOL-1 (+ Dispatcher for the account steps) · **Depends on:** P3-HUM-01, `V-STRICT` passing · **Linked:** with P3-CFG-01
+- **Phase/Wave:** P3 · W3 · **Lane:** INFRA · **Tier:** INTEGRATOR · **Seat:** SOL-1 (+ Dispatcher for the account steps) · **Depends on:** P3-HUM-01, `V-PROD` passing, owner OK on every open flag · **Linked:** with P3-CFG-01
 - **Objective:** Ship to the owner's domain with forms, analytics, and search set up.
 - **Owns:** `netlify.toml`, `.github/workflows/ci.yml`, `.swarm/reports/G3.md`
 - **Respect:** RB-ALL. Design §0.5 G3. Ask the Dispatcher before every account-level action (domain DNS, transferring the Netlify site to the owner, Search Console).
@@ -1032,7 +1039,7 @@ Fix lanes take **only** findings from the P3 audit reports that name their files
   - [ ] Every G3 box ticked in `G3.md`.
   - [ ] The production `robots.txt` allows crawling and lists the sitemap.
   - [ ] A test submission from production reaches the owner's inbox.
-- **Verify:** `npm run build:strict` (passes), `npx lhci autorun --collect.url=https://<domain>/`, `curl -s https://<domain>/robots.txt`
+- **Verify:** `V-PROD`, `V-STRICT > .swarm/reports/G3-open-flags.txt` (the open-flag list for the record), `npx lhci autorun --collect.url=https://<domain>/`, `curl -s https://<domain>/robots.txt`
 - **Status:** ☐
 
 ---

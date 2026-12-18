@@ -74,6 +74,7 @@ Every box must be checked by the Integrator, with evidence in `.swarm/reports/G<
 - [ ] `npm run build`, `check`, `lint`, `test`, `verify:dist`, `verify:flags` all pass on `swarm/p1`.
 - [ ] All 9 live routes are generated: `/`, `/about/`, `/approach/`, `/why-it-matters/`, `/get-involved/`, `/contact/`, `/privacy/`, `/thanks/`, `/404.html`. `/resources/`, `/news/`, `/events/`, `/reports/` are absent from `dist/`, from every `href`, and from `sitemap-*.xml`.
 - [ ] `tests/copy.test.ts` passes: every `owner()` string appears verbatim in the brief.
+- [ ] `tests/flags-register.test.ts` passes. `CONTEXT=production npm run build` succeeds with every flag open and contains no ContentSlot, PreviewNotice, or "Unsourced claim" markup. The preview build shows a dashed slot for every row in §9.3.
 - [ ] Flag flip test: with each page flag set true locally, the page builds and shows up in the footer and sitemap. With `donations: true` and an empty URL, the build fails. With `irsApproved: true` and an empty EIN, the build fails.
 - [ ] `npm run build:strict` **fails**, and one aggregated error names all three claims (`appalachia-rates-mortality`, `ohio-mortality-rank-18pct`, `nine-of-ten-appalachia`). With the claims temporarily set to verified locally, it fails again on `contactEmail` or `SITE_URL`. A non-strict preview's PreviewNotice lists every missing item. These failures are expected and prove the guards work.
 - [ ] On a Netlify deploy preview, all four forms submit and show in Netlify → Forms. The no-JS path redirects to `/thanks/?form=…`. The JS path shows inline success. A forced offline submit shows the error copy and keeps the values.
@@ -93,7 +94,7 @@ Every box must be checked by the Integrator, with evidence in `.swarm/reports/G<
 - [ ] Owner preview link sent. Owner visual sign-off recorded in `.swarm/decisions/G2.md` (this replaces the plan's "mockup sign-off" step; see §8 C-10).
 
 **G3: Launch gate**
-- [ ] `npm run build:strict` **passes** (all claims verified, contact email and SITE_URL set, no `pending()` strings left).
+- [ ] Every open flag in `docs/flags-register.md` is either resolved or marked "OK to launch with" by the owner. `npm run build:strict` output (the open-flag list) is attached to `G3.md`. A clean pass is **not** required, because we launch with flags (see §9).
 - [ ] Every item in the §5 avoid-list audit is ✅, or waived in writing by the owner.
 - [ ] Human screen-reader pass done (NVDA + Firefox, VoiceOver + iOS Safari) using `.swarm/reports/P3-AUD-02-sr-script.md`.
 - [ ] Lighthouse mobile ≥ 95 ×4 on the production URL. A slow-4G throttle run finishes LCP ≤ 2.5 s on Home.
@@ -281,10 +282,10 @@ export const integrations = {
 **`src/lib/env.ts`** (FND-02):
 ```ts
 export const IS_PRODUCTION: boolean; // process.env.CONTEXT === 'production'
-export const STRICT: boolean;        // IS_PRODUCTION || process.env.SS_STRICT === '1'
+export const STRICT: boolean;        // process.env.SS_STRICT === '1' only. A launch-readiness REPORT mode, never used by Netlify production (§9).
 export const SITE_URL: string;       // process.env.SITE_URL ?? 'https://steady-strides.netlify.app' (GUESS preview default)
 ```
-**`src/lib/launch.ts`** (FND-02): `requireAtLaunch(value, key): value`. Under STRICT it throws `Missing launch-required content: <key>` when the value is empty. Otherwise it records the key in `missingAtLaunch` for `PreviewNotice`. The launch-required keys are `contactEmail`, `SITE_URL`, and every claim on a rendered page.
+**`src/lib/launch.ts`** (FND-02): `requireAtLaunch(value, flag: FlagId): value`. When the value is empty, it records the flag in `missingAtLaunch` (shown by `PreviewNotice` on previews) and returns the empty value, so the caller hides the element. Under STRICT (report mode) it throws instead, listing every missing flag. Production builds never fail on owner content (§9).
 
 ### 1.4 Component inventory (Props frozen at `contracts-v1`)
 Rules for every component:
@@ -319,7 +320,8 @@ Rules for every component:
 | **FormField** | `{ field: FieldSchema; idPrefix: string; value?: string }` | text, email, tel, textarea, select; states: default, focus, invalid, disabled | visible `<label for>`; optional fields get `forms.ui.optional` "(optional)" suffix in the label; required → `required` + `aria-required`; hint `<p id="…-hint">`; error `<p id="…-error" hidden>` with alert icon + text; `aria-describedby` = hint + error; `aria-invalid` toggled; `autocomplete` from schema; select prefill via `field.prefillParam` | P1-FRM-01 / P2-CMP-06 |
 | **Form** | `{ schema: FormSchema; idPrefix: string; headingId?: string }` | idle · invalid · sending · success · error | `<form name={schema.name} method="POST" action="/thanks/?form={name}" data-netlify="true" netlify-honeypot="bot-field">`; hidden `form-name`; honeypot `<p hidden><label>Don't fill this out: <input name="bot-field"></label></p>`; error summary `<div role="alert" tabindex="-1">` focused on invalid submit, listing links to fields; status `<div role="status" aria-live="polite">`; success replaces the form and moves focus to the success heading; privacy link beside the submit button; JS adds `novalidate` (native validation remains for no-JS) | P1-FRM-01 / P2-CMP-06 |
 | **EmailSignup** | `{ idPrefix: string; heading?: string; headingLevel?: 2\|3; body?: string; layout?: 'inline'\|'stacked' }` | provider adapter: netlify → Form `newsletter`; mailchimp → posts to `integrations.email.actionUrl` with field `EMAIL`; buttondown → `email`; all share `forms.newsletter` copy | same as Form; one email field + button "Join the list" | P1-FRM-02 / P2-CMP-06 |
-| **Claim** | `{ claim: ClaimEntry; index: CitationIndex }` | verified → text + Citation; not verified + !STRICT → text wrapped in `<mark class="unsourced">` + visible "Unsourced claim" badge; not verified + STRICT → **throws** | the badge is real text (not color only) | P1-CIT-01 / P2-CMP-07 |
+| **Claim** | `{ claim: ClaimEntry; index: CitationIndex }` | verified → text + Citation; not verified on dev/preview → text wrapped in `<mark class="unsourced">` + visible "Unsourced claim · OWNER-01" badge; not verified on **production → renders nothing** (the sentence is left out); not verified + STRICT report → **throws** | the badge is real text (not color only) | P1-CIT-01 / P2-CMP-07 |
+| **ContentSlot** | `{ flag: FlagId; kind: 'photo' \| 'text' \| 'card'; label: string; aspect?: '3/2'\|'4/3'\|'1/1'; class?: string }` | dev/preview → dashed box (`--border`, 2px dashed) with "{kind} needed · {flag} · {label}" and the correct aspect ratio, so layouts are reviewed with the space reserved; **production → renders nothing** | real text, `role="note"`; never focusable | P1-BLK-02 / P2-CMP-05 |
 | **Citation** | `{ sourceIds: SourceId[]; index: CitationIndex; claimId: ClaimId }` | `<sup>` numbered links `[1]`, `[1, 3]` | link text is the number; `aria-label="Source 1: {publisher}"`; `id="cite-{claimId}-{n}"` for back-links | P1-CIT-01 / P2-CMP-07 |
 | **SourceList** | `{ index: CitationIndex; headingId: string }` | `<ol>` in citation order; each item: publisher, title, year, ExternalLink, back-link "Back to text" | each `<li id="source-{sourceId}">` | P1-CIT-01 / P2-CMP-07 |
 | **SEO** | `{ seo: SeoEntry; canonicalPath: string; noindex: boolean }` | — | title, description, canonical, OG and Twitter tags, `robots` meta | P1-SEO-01 |
@@ -417,7 +419,7 @@ Verification shared by every page (`V-PAGE`): `npm run build && npm run check &&
 | 6 | Join us `#join-us` | Section(paper, h2), Button primary, two text links, EmailSignup(inline, h3) | **H2:** Join us.<br>**Body:** Whether you want to volunteer, partner, or support our work, there is a place for you.<br>**Button:** Get Involved → `/get-involved/`<br>**Links:** Volunteer → `/get-involved/#volunteer` · Partner with us → `/get-involved/#partner`<br>**Signup h3:** Stay connected · **body:** Get updates on programs and events. | O · O · O · O · O |
 
 - **CTAs:** primary = "Get in touch" (resident), secondary = "Get Involved" (supporters). Header Donate is global.
-- **Placeholders:** with no hero photo, the hero is a single column and the PathSegment (P2) is the visual. No stock filler, no empty image box. With no events, nothing on Home mentions dates.
+- **Placeholders:** with no hero photo, previews show a dashed `homeHero` ContentSlot (OWNER-08) where the photo goes. On production, the hero is a single column and the PathSegment (P2) is the visual. No stock filler. With no events, nothing on Home mentions dates.
 - **SEO:** title "Steady Strides | Diabetes Prevention & Education in Ohio" (`titleExact`, O). Description "Steady Strides is an Ohio nonprofit bringing diabetes prevention and management education to underserved communities." (117 chars, O). H1 = the hero headline. JSON-LD: global `NGO` + `WebSite` (`name`, `url`).
 - **Acceptance:** R-HOME-1…8. Exactly one `h1`. Section order exactly as above. The risk-test link opens in a new tab with the icon and sr text, and its disclaimer is referenced by `aria-describedby`. Both Join-us links land on their anchors with the heading visible below the sticky header. The newsletter form posts as `newsletter`.
 - **Verify:** `V-PAGE`, plus: `grep -c '<h1' dist/index.html` → 1; open `/#join-us` and check the h2 is not hidden under the header.
@@ -438,7 +440,7 @@ Verification shared by every page (`V-PAGE`): `npm run build && npm run check &&
 | 8 | Next steps | cluster of Button secondary ×2 (no heading) | "Partner with us" → `/get-involved/#partner` · "Why It Matters" → `/why-it-matters/` | O · O |
 
 - **CTAs:** primary "Partner with us" (partner path, 2 clicks from Home). Secondary "Why It Matters" (donor path).
-- **Placeholders:** `story === null` omits section 6 and its heading. `team.length === 0` omits section 7. The brief's "[Name], [Title], [1 to 2 sentence bio]" text is **never** copied into content. The PreviewNotice lists "Our Story" and "Our Team" as missing on previews.
+- **Placeholders (built now, see §9):** `#our-story` is a finished **story card**: the h2 "Our Story", a text area, the founder name/title line, and the `aboutStory` photo spot. While `story === null`, previews show the card with `ContentSlot` boxes (OWNER-06), and production hides the whole section. `#our-team` is a finished **team grid** of TeamMember cards. While `team` is empty, previews show 3 dashed sample cards (OWNER-07), and production hides the section. The brief's "[Name], [Title], [1 to 2 sentence bio]" text is **never** copied into content.
 - **SEO:** title "About Steady Strides" (`titleExact`, O). Description = the mission sentence (156 chars, O). H1 "About Steady Strides". JSON-LD: `AboutPage` with `mainEntity` → the NGO; adds `founder`/`member` `Person` entries only when `team` has entries.
 - **Acceptance:** R-ABOUT-1…4. The headings run h1 → h2 with no skips. The Who We Serve list is a real `<ul>`. No placeholder pattern (`\[`, "Name", "Title", "bio") appears in `dist/about/index.html`.
 - **Verify:** `V-PAGE`. Then set a test story/team locally (don't commit), build, confirm the sections render, and revert.
@@ -479,10 +481,10 @@ Verification shared by every page (`V-PAGE`): `npm run build && npm run check &&
 | 9 | `#sources` | Section(h2), SourceList | **Sources** + an ordered list of every cited source | O |
 
 - **CTAs:** primary "Get Involved". Secondary "Donate" (donor path, 3 clicks from Home via About).
-- **Placeholders:** blocked or unverified claims → the dev/preview flag (visible "Unsourced claim" badge). STRICT build → fails. If the owner approves the plan §3 replacements, they enter as `approved(text, 'DN-02')` claims. Agents never write or swap statistic text.
+- **Placeholders:** blocked or unverified claims → the dev/preview badge ("Unsourced claim · OWNER-01"). **Production → the sentence is left out** and its sources drop from the list. If the owner approves the plan §3 replacements, they enter as `approved(text, 'DN-02')` claims. Agents never write or swap statistic text. Known side effect: if all three are hidden, "These gaps are not limited to Appalachia…" has nothing before it (AGENT-02).
 - **SEO:** title "The Need in Ohio | Steady Strides". Description (P, DN-24): "Diabetes is not distributed equally across Ohio. See who is hit hardest, what shapes the risk, and how prevention helps." (120 chars). H1 "The Need in Ohio". JSON-LD: a `WebPage` node with one `citation` entry per verified source URL.
-- **Acceptance:** R-WHY-1…6, X-CITE-1…4. `npm run build:strict` fails and names the claim IDs. The non-strict build shows 3 badges (none once DN-02 resolves). Every footnote number links to `#source-<id>`, and every source links back.
-- **Verify:** `V-PAGE`. `SS_STRICT=1 npm run build` → non-zero exit with the claim IDs in stderr. `npm test -- citations`.
+- **Acceptance:** R-WHY-1…6, X-CITE-1…4. `npm run build:strict` (report) fails and names the claim IDs. The preview build shows 3 badges. `CONTEXT=production npm run build` succeeds, contains none of the 3 sentences, and has no badge markup. Every footnote number links to `#source-<id>`, and every source links back.
+- **Verify:** `V-PAGE`. `SS_STRICT=1 npm run build` → non-zero exit with the claim IDs in stderr. `CONTEXT=production npm run build && ! grep -q "roughly 18%" dist/why-it-matters/index.html`. `npm test -- citations`.
 - **P1:** citations, strict guard, all copy. **P2:** readable long-form layout (prose width, lists as styled blocks), footnote styling, Sources list typography.
 
 ### 2.5 Get Involved: `/get-involved/` · `get-involved.astro` · `pages/involved.ts`
@@ -513,7 +515,7 @@ Verification shared by every page (`V-PAGE`): `npm run build && npm run check &&
 | 3 | `#details` | Section(mist, h2), `dl` | **H2:** Other ways to reach us<br>Email: `mailto:` link (omit row if null) · Phone: `tel:` (omit if null) · Location: Columbus, Ohio (+ mailing address if set) · Social media: ExternalLinks (omit row if none) | U · O labels · O |
 
 - **CTAs:** the form ("Send message"). `?interest=` prefill (R-CON-3) makes deep links like `/contact/?interest=programs` land preselected.
-- **Placeholders:** each missing detail row is omitted. With email null, the error copy drops the "email us at" clause (§3.2). Under STRICT, a null email fails the build (launch-required).
+- **Placeholders:** each missing detail row is omitted. With email null, the error copy drops the "email us at" clause (§3.2). Tracked as OWNER-02. It never fails a production build.
 - **SEO:** title "Contact Us | Steady Strides". Description = the intro (96 chars, O). H1 "Contact Us". JSON-LD: `ContactPage`. NGO `contactPoint` gets the email once it's set.
 - **Acceptance:** R-CON-1…4, X-FORM-1…9. The dropdown has the five owner options plus a "Choose one" empty first option, and it is required.
 - **Verify:** `V-PAGE`. Open `/contact/?interest=partnership` → "Partnership" preselected. Submit empty → the error summary gets focus.
@@ -691,7 +693,8 @@ Candidate source URLs come from plan §3. Status checked 2026-12-18: KFF, Americ
 | Build | Claim not `verified` | Claim with no sources | Source with `url: null` cited by a verified claim |
 |---|---|---|---|
 | `npm run dev` / deploy preview | visible `<mark>` + "Unsourced claim" badge; listed in PreviewNotice | same | badge "Source link missing" |
-| STRICT (`build:strict`, Netlify production) | **throws** `Unverified claim <id>` | **throws** | **throws** |
+| Production (`CONTEXT=production`) | **sentence left out**, no badge | left out | source omitted from the list; claim kept only if another source is valid |
+| STRICT report (`build:strict`) | **throws** `Unverified claim <id>` (aggregated) | **throws** | **throws** |
 | Unit test | asserts every claim ID in `why.ts` exists in the registry; every `sourceId` exists; no claim text differs from the brief unless `approved()` | | |
 
 Additions that need an owner decision (agents don't add them): the endocrinologist statistic (only 9 of 32 Appalachian counties have one; plan §3, DN-21), and citations for "The good news" and the Columbus sentence (DN-22).
@@ -823,7 +826,7 @@ Each item has an ID, a pass condition, and how to check it. **A** = automated in
 | ID | Must be true | Check |
 |---|---|---|
 | AV-25 | No invented impact numbers ("100+ served"), no fake testimonials or quotes, no partner logo wall | M + A (digits in owner/ui copy reviewed) |
-| AV-26 | Every statistic has a working source link (STRICT build passes) | A |
+| AV-26 | Every statistic **shown on the live site** has a working source link (unverified ones are hidden by design) | A |
 | AV-27 | No banned imagery (§4.3) | M |
 | AV-28 | No 501(c)(3), tax-deductible, or EIN text while `irsApproved` is false | A |
 | AV-29 | No dead links or dead anchors. Every `#hash` exists on its page. | A: linkinator + anchor check in `verify:dist` |
@@ -1007,11 +1010,11 @@ Repo: https://github.com/zaidkan/Steady-Strides  Integration branch: swarm/p<N>
 | DN | Question | Blocks | Decides | Meantime (default) |
 |---|---|---|---|---|
 | **DN-01** | Logo as SVG (full, S-mark only, and a reversed version for navy) | P3-CNT-01; final OG, favicon, footer logo, path geometry | Owner | Header uses the cropped PNG. Footer shows the text "Steady Strides" in League Spartan, white on navy (§8 C-6). PNG favicons. OG on a white field. |
-| **DN-02** | Sources for every statistic, or approval of the plan §3 replacements | **G3 (STRICT build)**; Why It Matters launch | Owner | Claims render with the "Unsourced claim" badge on previews. Production build fails. |
+| **DN-02** (OWNER-01) | Sources for every statistic, or approval of the plan §3 replacements | Full Why It Matters text | Owner | Previews show the badge. Production leaves the unproven sentences out. |
 | DN-03 | Home hero CTA labels and targets | — | Owner (Dispatcher can approve) | Primary "Get in touch" → `/contact/?interest=programs`. Secondary "Get Involved" → `/get-involved/`. |
-| **DN-04** | Contact email (ideally a domain address) | **G3**; form notifications | Owner | Email rows omitted. Contact error copy drops the "email us" clause. STRICT fails. |
-| **DN-05** | Domain name and ownership | **G3** (`SITE_URL`, canonical, OG, Search Console) | Owner | Netlify preview URL. `SITE_URL` env unset → STRICT fails. |
-| DN-06 | Founder story (2–4 sentences); team names, titles, bios, photos | — (sections are conditional) | Owner | Our Story and Our Team omitted. Listed in PreviewNotice. |
+| **DN-04** (OWNER-02) | Contact email (ideally a domain address) | Form notifications | Owner | Email rows hidden. Contact error copy drops the "email us" clause. Submissions are still saved in Netlify. |
+| DN-05 (OWNER-05, ⏸ parked) | Domain name and ownership | Nothing; parked for later | Owner | Launch on the free Netlify address. `SITE_URL` defaults to it. Switching later is a settings change plus a redirect. |
+| DN-06 (OWNER-06/07) | Founder story (2–4 sentences); team names, titles, bios, photos | — | Owner | Story card and team grid are built. Previews show the slots, and production hides them. |
 | DN-07 | Real photos (with consent), or approval of the P2-IMG-01 shortlist | — | Owner | Photo-free layouts. The path is the hero visual. |
 | DN-08 | Volunteer and partner form fields (§3.2 proposal); volunteer roles with "Good fit if…" | — | Owner | Ship the §3.2 fields (U). No role cards. |
 | DN-09 | Social links | — | Owner | Social rows and icons omitted. |
@@ -1060,10 +1063,10 @@ Repo: https://github.com/zaidkan/Steady-Strides  Integration branch: swarm/p<N>
 ### 8.2 Top risks
 | ID | Risk | Likelihood / impact | Mitigation |
 |---|---|---|---|
-| R-01 | **Statistics accuracy:** a funder finds a wrong number | High / high | STRICT build guard (§3.5). Agents can't mark claims verified. DN-02 sits first on the owner checklist. AUD-05 re-opens every source URL in a browser before launch. |
+| R-01 | **Statistics accuracy:** a funder finds a wrong number | High / high | Unverified claims never render on production (§3.5). `build:strict` report lists them. Agents can't mark claims verified. DN-02 sits first on the owner checklist. AUD-05 re-opens every source URL in a browser before launch. |
 | R-02 | **Gold contrast** regressions in P2 (gold text on white, gold focus on mist) | Medium / high | Semantic tokens only (`--accent-text` for text). AV-34 audit table. axe on every PR. Gold rules in `design-rules.md` steering, loaded by every agent. |
 | R-03 | **Rural mobile performance:** fonts and photos blow the budget | Medium / high | Self-hosted subset fonts with only the body font preloaded. AVIF/WebP with `sizes`. Lighthouse CI budgets in P2 and P3. Zero-JS default. Photo-free layouts as the baseline. |
-| R-04 | **Owner content arrives late** (email, domain, sources, story) | High / medium | Every missing item renders gracefully. PreviewNotice lists what's missing. STRICT blocks only production. P3 content swaps are small, isolated tasks that can land any time. |
+| R-04 | **Owner content arrives late** (email, domain, sources, story) | High / medium | Every missing item renders gracefully. PreviewNotice and `docs/flags-register.md` list what's missing. Nothing blocks launch (§9). P3 content swaps are small, isolated tasks that can land any time. |
 | R-05 | **Swarm collisions:** two agents edit one file, or an agent invents its own component | Medium / medium | `verify:ownership` in CI. Frozen contracts. Linked chains. "New component = DN". One Integrator merges everything. |
 | R-06 | **Copy drift:** an agent "improves" owner copy | High / high | `owner()` + `tests/copy.test.ts` fails on any change. Copy edits only through `approved(…, DN)`. |
 | R-07 | Donate shows everywhere but leads to "coming soon", which can read as unfinished | Medium / low | Honest copy with an immediate signup. DN-25 lets the owner hide it until donations are on. |
@@ -1074,3 +1077,53 @@ Repo: https://github.com/zaidkan/Steady-Strides  Integration branch: swarm/p<N>
 | R-12 | Scroll-driven animation support differs across browsers | Low / low | Progressive enhancement. The static drawn path is the baseline (§4.1). |
 | R-13 | Spam on Netlify forms | Medium / low | Honeypot plus Akismet. The reCAPTCHA escalation needs an owner decision. |
 | R-14 | Health or legal exposure: a resident sends medical details, or reads content as advice | Low / medium | Message hint "Please don't include medical details." Disclaimers (§3.4). The privacy page claims no compliance. |
+
+---
+
+## 9. Flags and content slots (launch-with-flags policy)
+
+Steady Strides is brand new, so **we launch before every owner item exists.** This section overrides any earlier line that says a missing item "fails the build" or makes a section "omitted entirely".
+
+**The master list** is `docs/flags-register.md` (human-readable, kept by the Integrator). `OWNER-xx` items are the owner's to supply, and `AGENT-xx` items are problems found during planning. The design §7 DN table maps onto these IDs.
+
+### 9.1 Rules
+1. **Build the slot now.** Every owner-dependent element gets its final layout space, component, and styling in P1/P2, empty or not.
+2. **Previews show the gap, live hides it.** On dev and deploy previews, an empty slot renders `ContentSlot` (a dashed box: "Photo needed · OWNER-08 · Hero photo…"), and `PreviewNotice` lists every open flag. On production (`CONTEXT=production`), an empty slot renders nothing, the layout closes up, and no placeholder text ever appears.
+3. **Production never fails on owner content.** Only config mistakes fail a build: `donations:true` without a URL, `irsApproved:true` without a valid EIN, an unknown flag ID, or a slot with a flag missing from the registry.
+4. **Statistics:** an unverified claim is **left out** on production and badged on previews (§3.5).
+5. **Track everything.** Each slot names its flag. `src/content/flags.ts` is the code registry. `tests/flags-register.test.ts` fails if a flag ID appears in code but not in the register, or the reverse.
+6. `npm run build:strict` is a **report**, not a gate. It fails and prints every open flag, and the result goes into the G3 evidence.
+
+### 9.2 Code contract (added to `contracts-v1`)
+```ts
+// FlagId lives in src/content/types.ts (FND-03): export type FlagId = `OWNER-${string}` | `AGENT-${string}`;
+// src/content/flags.ts  (created by P1-FND-04; in P3 the Integrator flips statuses when content PRs merge)
+export const flags: Record<FlagId, { title: string; status: 'open' | 'owner' | 'resolved' | 'parked'; affects: string[] }>;
+export function isOpen(id: FlagId): boolean;
+```
+`ContentSlot` Props are in the §1.4 table. `requireAtLaunch(value, flag)` (§1.3) records the flag instead of throwing.
+
+### 9.3 Where the slots go
+| Page / place | Slot | Flag | Kind | Built in | Preview shows | Live shows while empty |
+|---|---|---|---|---|---|---|
+| Home hero | `homeHero` photo | OWNER-08 | photo 3/2 | P1-PG-HOME (place), P2-PG-HOME (layout) | dashed 3:2 box beside or below the headline | single-column hero with the path artwork as the visual |
+| Home Join us | `homeJoin` photo | OWNER-08 | photo 4/3 | same | dashed box | links + signup only |
+| About `#our-story` | story card: text, founder name/title, `aboutStory` photo | OWNER-06 | card | P1-PG-ABOUT + `StoryCard` composition from Section + Img + ContentSlot | full card with dashed text and photo boxes | section hidden |
+| About `#our-team` | team grid of TeamMember | OWNER-07 | card ×3 | P1-PG-ABOUT | 3 dashed sample cards | section hidden |
+| Approach intro | `approachHero` photo | OWNER-08 | photo 3/2 | P1-PG-APPR | dashed box | text only |
+| Approach `#upcoming` | event list | OWNER-12 | — | P1-PG-APPR | owner fallback line + signup (that's real owner copy, so no dashed box) | same |
+| Get Involved `#volunteer` | `involvedVolunteer` photo; role cards | OWNER-08, OWNER-15 | photo 4/3; card | P1-PG-INV | dashed boxes | form only |
+| Get Involved `#partner` | `involvedPartner` photo | OWNER-08 | photo 4/3 | P1-PG-INV | dashed box | form only |
+| Get Involved `#donate` | platform button; 501(c)(3)/EIN note | OWNER-09, OWNER-10 | text | P1-PG-INV | "coming soon" state + dashed note "Donation platform needed · OWNER-09" | "coming soon" state |
+| Contact `#details` | email, phone, address, socials | OWNER-02/03/04 | text | P1-PG-CON | dashed row per missing item | rows hidden |
+| Footer | email, socials, reversed logo | OWNER-02/04/11 | text / photo | P1-SHL-02 | dashed items | hidden; text wordmark |
+| Why It Matters | the 3 claims | OWNER-01 | — (Claim badge) | P1-PG-WHY | badge | sentences left out |
+
+### 9.4 Who changes what
+| Change | Task |
+|---|---|
+| `ContentSlot` component + fixture | P1-BLK-02 (P1), P2-CMP-05 (visual), P3-FIX-UI |
+| `flags.ts` registry | P1-FND-04 creates it. In P3, the Integrator flips statuses directly on `swarm/p3` when a content PR merges, and updates the register in the same commit. |
+| `flags-register.test.ts` | P1-QA-01 |
+| Slot placement on each page | the page's P1 task (see the table) and its P2 task (layout) |
+| `docs/flags-register.md` | Integrator only (`.swarm/requests/` to propose) |

@@ -14,8 +14,9 @@ Each requirement ID is referenced by tasks in `tasks.md` and by acceptance crite
 - **X-CONTENT-3** The site shall tag every content string with provenance: `owner()` (from the brief), `ui()` (interface microcopy), or `pending()` (non-owner prose that needs owner approval).
 - **X-CONTENT-4** If an `owner()` string does not appear verbatim in the brief, then `npm test` shall fail.
 - **X-CONTENT-5** While any `pending()` string remains, the Phase 3 gate shall not pass.
-- **X-CONTENT-6** If owner content is missing (story, team, events, EIN, phone, address, socials, email, photos), then the site shall omit that element and its heading. It shall never render bracketed placeholders, "TBD", "Coming soon" (except the two strings allowed by design.md §5 AV-16: the brief's Approach fallback and the Donate coming-soon line), or lorem ipsum.
-- **X-CONTENT-7** If a production build (`STRICT`) finds a missing launch-required value (contact email, site URL, or a source for any rendered claim), then the build shall fail and name the missing value.
+- **X-CONTENT-6** If owner content is missing (story, team, events, EIN, phone, address, socials, email, photos), then the site shall still contain its finished slot (design.md §9). On dev/preview, the slot shows a `ContentSlot` box naming its flag. On production, the element and its heading are hidden. It shall never render bracketed placeholders, "TBD", "Coming soon" (except the two strings allowed by design.md §5 AV-16: the brief's Approach fallback and the Donate coming-soon line), or lorem ipsum.
+- **X-CONTENT-7** Production builds shall never fail because owner content is missing. When `npm run build:strict` (report mode) runs with open flags, it shall fail and list every open flag ID.
+- **X-CONTENT-9** Every slot and every launch-tracked value shall reference a flag ID that exists in both `src/content/flags.ts` and `docs/flags-register.md`. If any ID is in one but not the other, then `npm test` shall fail.
 - **X-CONTENT-8** While the build is not production, the site shall show a dev/preview-only `PreviewNotice` listing missing owner content. It shall never appear in a production build.
 
 ### X-NAV: Navigation and layout shell
@@ -50,7 +51,7 @@ Each requirement ID is referenced by tasks in `tasks.md` and by acceptance crite
 
 ### X-CITE: Statistics and citations
 - **X-CITE-1** The site shall render statistics and comparative epidemiological claims (rates, rankings, counts, trends) only through the `Claim` component. Each claim carries at least one `sourceId` from `src/content/sources.ts`. Only an owner decision (`verifiedBy: DN-xx`) can mark a claim `verified`.
-- **X-CITE-2** If a rendered claim has no source, or a source with `status !== 'verified'`, then a STRICT build shall fail. A non-strict build shall show a visible red "Unsourced claim" flag in place of the citation marker.
+- **X-CITE-2** If a rendered claim has no source, or a source with `status !== 'verified'`, then a production build shall leave that sentence out, and a dev/preview build shall show a visible "Unsourced claim · OWNER-01" badge in place of the citation marker. `build:strict` (report) shall fail and list the claim IDs.
 - **X-CITE-3** The site shall render each citation as a numbered footnote link to the Sources list on the same page. Each source entry shall link to the original URL and show the publisher, title, and year.
 - **X-CITE-4** The two unverified claims from plan §3 (`ohio-mortality-rank-18pct`, `nine-of-ten-appalachia`) shall be registered with `status: 'blocked'` until the owner supplies a source or approves a replacement.
 
@@ -100,8 +101,8 @@ Each requirement ID is referenced by tasks in `tasks.md` and by acceptance crite
 
 ## ABOUT (`/about/`)
 - **R-ABOUT-1** The page shall render the `h1` "About Steady Strides" and the owner Mission, Vision, Purpose, and Who We Serve sections verbatim.
-- **R-ABOUT-2** Where the owner has supplied a story, the page shall render "Our Story". Otherwise the section is omitted.
-- **R-ABOUT-3** Where team members exist in `about.ts`, the page shall render "Our Team" with `TeamMember` (name, title, bio, optional photo). Otherwise the section is omitted.
+- **R-ABOUT-2** The page shall contain a finished "Our Story" card (text, founder name/title, photo). While `story` is null, previews show it with ContentSlot boxes (OWNER-06), and production hides it.
+- **R-ABOUT-3** The page shall contain a finished "Our Team" grid of `TeamMember` cards. While `team` is empty, previews show 3 dashed sample cards (OWNER-07), and production hides the section.
 - **R-ABOUT-4** The page shall end with CTAs to `/get-involved/#partner` and `/why-it-matters/`.
 
 ## OUR APPROACH (`/approach/`)
@@ -117,7 +118,7 @@ Each requirement ID is referenced by tasks in `tasks.md` and by acceptance crite
 - **R-WHY-2** The page shall render each factual sentence in the owner opening paragraph as a `Claim` with citations.
 - **R-WHY-3** The page shall render the owner sections "Health is shaped by everyday life", "Who is hit hardest", "The good news", and the call-out, verbatim.
 - **R-WHY-4** The page shall render `#sources`, an ordered list of every source cited on the page.
-- **R-WHY-5** If any claim on the page is blocked or unsourced, then a STRICT build shall fail (X-CITE-2).
+- **R-WHY-5** If any claim on the page is blocked or unsourced, then production shall leave it out, and previews shall badge it (X-CITE-2).
 - **R-WHY-6** The page shall end with CTAs to `/get-involved/` and the Donate target (`donateHref()`).
 
 ## GET INVOLVED (`/get-involved/`)
