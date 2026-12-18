@@ -1,8 +1,108 @@
 ---
-import { why } from '../content/pages/why';
+import Button from '../components/Button.astro';
+import CalloutBanner from '../components/CalloutBanner.astro';
+import Claim from '../components/Claim.astro';
+import ContentSlot from '../components/ContentSlot.astro';
+import Section from '../components/Section.astro';
+import SourceList from '../components/SourceList.astro';
+import { why, whyCitations, whySlots } from '../content/pages/why';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { sourceLink } from '../lib/citations';
+import { IS_PRODUCTION, SITE_URL } from '../lib/env';
+import { donateIsExternal } from '../lib/links';
+import { pageSchema } from '../lib/seo';
+
+const { claims, everydayLife, hitHardest, goodNews, nextSteps } = why;
+const [getInvolved, donate] = nextSteps;
+// Numbers only claims that may render with links (verified, linked sources).
+const index = whyCitations;
+const hasSources = index.sourceIds.length > 0;
+// Production drops every unverified claim; skip the paragraph if none remain.
+const showClaims = !IS_PRODUCTION || hasSources;
+const showSources = !IS_PRODUCTION || hasSources;
+
+const citations = index.sourceIds.flatMap((id) => {
+  const url = sourceLink(id);
+  return url ? [url] : [];
+});
+const jsonLd = [
+  pageSchema('WebPage', {
+    name: why.h1,
+    url: new URL('/why-it-matters/', SITE_URL).href,
+    ...(citations.length > 0 ? { citation: citations } : {}),
+  }),
+];
 ---
 
-<BaseLayout routeId="why" seo={why.seo}>
-  <h1>{why.h1}</h1>
+<BaseLayout routeId="why" seo={why.seo} jsonLd={jsonLd}>
+  <Section width="prose">
+    <div class="stack">
+      <h1>{why.h1}</h1>
+      <p>{why.intro}</p>
+      {showClaims && (
+        <p>
+          {claims.map((claim, i) => (
+            <>
+              {i > 0 && ' '}
+              <Claim claim={claim} index={index} />
+            </>
+          ))}
+        </p>
+      )}
+      <p>{why.beyondAppalachia}</p>
+    </div>
+  </Section>
+
+  <Section id="everyday-life" heading={everydayLife.heading} width="prose">
+    <p>{everydayLife.body}</p>
+    <ul>
+      {everydayLife.items.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section
+    id="hit-hardest"
+    tone="mist"
+    heading={hitHardest.heading}
+    width="prose"
+  >
+    <ul>
+      {hitHardest.items.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section id="good-news" heading={goodNews.heading} width="prose">
+    <p>{goodNews.body}</p>
+  </Section>
+
+  <CalloutBanner text={why.callout} />
+
+  <Section width="prose">
+    <div class="cluster">
+      <Button variant="primary" href={getInvolved.href}>
+        {getInvolved.label}
+      </Button>
+      <Button
+        variant="secondary"
+        href={donate.href}
+        external={donateIsExternal()}
+      >
+        {donate.label}
+      </Button>
+    </div>
+  </Section>
+
+  {showSources && (
+    <Section id="sources" heading={why.sourcesHeading} width="prose">
+      {hasSources ? (
+        <SourceList index={index} headingId="sources-heading" />
+      ) : (
+        <ContentSlot flag="OWNER-01" kind="text" label={whySlots.sources} />
+      )}
+    </Section>
+  )}
 </BaseLayout>
