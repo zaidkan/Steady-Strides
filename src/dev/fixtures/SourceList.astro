@@ -1,14 +1,20 @@
 ---
 import SourceList from '../../components/SourceList.astro';
+import { citationCopy } from '../../content/sources';
 import type { CitationIndex } from '../../content/types';
 
 const index: CitationIndex = {
-  numbers: new Map([['cdc-appalachia', 1]]),
-  sourceIds: ['cdc-appalachia'],
+  numbers: new Map([
+    ['cdc-appalachia', 1],
+    ['ohio-u-diabetes-belt', 2],
+  ]),
+  sourceIds: ['cdc-appalachia', 'ohio-u-diabetes-belt'],
   claimIdsBySource: new Map([
     ['cdc-appalachia', ['appalachia-rates-mortality']],
+    ['ohio-u-diabetes-belt', ['appalachia-rates-mortality']],
   ]),
 };
 ---
 
-<SourceList index={index} headingId="SourceList" />
+<h3 id="citation-gallery-sources">{citationCopy.heading}</h3>
+<SourceList index={index} headingId="citation-gallery-sources" />

@@ -1,5 +1,7 @@
 ---
+import { citationCopy, sources } from '../content/sources';
 import type { CitationIndex, ClaimId, SourceId } from '../content/types';
+import { indexedSourceIds } from '../lib/citations';
 
 export interface Props {
   sourceIds: SourceId[];
@@ -8,15 +10,33 @@ export interface Props {
 }
 
 const { sourceIds, index, claimId } = Astro.props;
+const references = indexedSourceIds(sourceIds, index, claimId).flatMap((id) => {
+  const number = index.numbers.get(id);
+  return number === undefined ? [] : [{ id, number }];
+});
 ---
 
-<sup>
-  {sourceIds.map((sourceId) => {
-    const number = index.numbers.get(sourceId);
-    return number === undefined ? null : (
-      <a id={`cite-${claimId}-${number}`} href={`#source-${sourceId}`}>
-        [{number}]
-      </a>
-    );
-  })}
-</sup>
+{references.length > 0 && (
+  <sup>
+    {'['}
+    {references.map(({ id, number }, position) => (
+      <>
+        {position > 0 && ', '}
+        <a
+          id={`cite-${claimId}-${number}`}
+          href={`#source-${id}`}
+          aria-label={citationCopy.reference(number, sources[id].publisher)}
+        >
+          {number}
+        </a>
+      </>
+    ))}
+    {']'}
+  </sup>
+)}
+
+<style>
+  sup {
+    font-size: var(--step--1);
+  }
+</style>
