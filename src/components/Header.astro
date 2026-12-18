@@ -20,8 +20,9 @@ const menuId = `header-menu-${current}`;
       <Image
         src={logoFull}
         alt={site.a11y.logoHome}
-        width={128}
+        width={192}
         format="webp"
+        loading="eager"
       />
     </a>
     <button
@@ -35,10 +36,11 @@ const menuId = `header-menu-${current}`;
       <span class="close-label">{site.a11y.close}</span>
     </button>
     <nav id={menuId} class="js-menu" aria-label={site.a11y.mainNav}>
-      <ul>
+      <ul class="nav-list">
         {navRoutes.map(({ id, navLabel }) => (
           <li>
             <a
+              class="primary-nav-link"
               href={href(id)}
               aria-current={id === current ? 'page' : undefined}
             >
@@ -46,7 +48,7 @@ const menuId = `header-menu-${current}`;
             </a>
           </li>
         ))}
-        <li>
+        <li class="header-donate-item">
           <Button
             href={donateHref()}
             variant="donate"
@@ -74,6 +76,7 @@ const menuId = `header-menu-${current}`;
     const setOpen = (open: boolean) => {
       button.setAttribute('aria-expanded', String(open));
       nav.hidden = !desktop.matches && !open;
+      nav.inert = nav.hidden;
     };
     const isOpen = () => button.getAttribute('aria-expanded') === 'true';
 
@@ -122,12 +125,13 @@ const menuId = `header-menu-${current}`;
     z-index: var(--z-header);
     inset-block-start: 0;
     background: var(--bg);
+    border-block-end: 1px solid var(--bg-alt);
   }
 
   .header-inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: minmax(var(--header-h), auto) auto;
+    grid-template-rows: minmax(calc(var(--header-h) - 1px), auto) auto;
     align-items: center;
     column-gap: var(--space-s);
   }
@@ -146,10 +150,8 @@ const menuId = `header-menu-${current}`;
   }
 
   .home-link img {
-    inline-size: auto;
+    inline-size: var(--space-3xl);
     block-size: auto;
-    max-inline-size: var(--space-3xl);
-    max-block-size: calc(var(--header-h) - var(--space-xs));
   }
 
   .menu-toggle:not([hidden]) {
@@ -173,6 +175,7 @@ const menuId = `header-menu-${current}`;
     max-block-size: calc(100dvh - var(--header-h));
     overflow-y: auto;
     padding: var(--space-2xs);
+    font-size: var(--step-0);
   }
 
   ul {
@@ -183,8 +186,58 @@ const menuId = `header-menu-${current}`;
     list-style: none;
   }
 
-  nav a[aria-current='page'] {
-    font-weight: var(--weight-bold);
+  nav .primary-nav-link {
+    min-block-size: var(--space-xl);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .primary-nav-link:is(:hover, [aria-current='page']) {
+    text-decoration: underline solid var(--text) 2px;
+    text-underline-offset: 6px;
+  }
+
+  @media (width < 48em) {
+    :global(
+        body:has(> [data-mobile-cta-bar]):not(
+            :has(:is(input, select, textarea):focus)
+          )
+      )
+      .header-donate-item {
+      display: none;
+    }
+  }
+
+  @media (width < 64em) {
+    .menu-toggle:not([hidden]) + nav {
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline: 0;
+      padding-inline: var(--container-pad);
+      background: var(--bg);
+      border-block-end: 1px solid var(--bg-alt);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .menu-toggle:not([hidden]) + nav {
+        transition:
+          opacity var(--dur-fast) var(--ease-out),
+          transform var(--dur-fast) var(--ease-out),
+          display var(--dur-fast) allow-discrete;
+      }
+
+      .menu-toggle:not([hidden]) + nav[hidden] {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+
+      @starting-style {
+        .menu-toggle:not([hidden]) + nav:not([hidden]) {
+          opacity: 0;
+          transform: translateY(-4px);
+        }
+      }
+    }
   }
 
   @media (min-width: 64em) {

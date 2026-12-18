@@ -1,7 +1,65 @@
 ---
-import type { RouteId } from '../config/routes';
+import { href, type RouteId } from '../config/routes';
+import { site } from '../content/site';
+import { donateHref, donateIsExternal } from '../lib/links';
+import Button from './Button.astro';
 
 export interface Props {
   current: RouteId;
 }
+
+const { current } = Astro.props;
+const hiddenRoutes: readonly RouteId[] = ['involved', 'contact', 'thanks'];
 ---
+
+{!hiddenRoutes.includes(current) && (
+  <div data-mobile-cta-bar>
+    <nav aria-label={site.a11y.quickActions}>
+      <Button href={href('involved')} variant="secondary">
+        {site.cta.getInvolved}
+      </Button>
+      <Button
+        href={donateHref()}
+        variant="donate"
+        external={donateIsExternal()}
+      >
+        {site.cta.donate}
+      </Button>
+    </nav>
+  </div>
+)}
+
+<style>
+  [data-mobile-cta-bar] {
+    --cta-inset: env(safe-area-inset-bottom, 0px);
+    --cta-block-size: calc(var(--cta-bar-h) + var(--cta-inset));
+
+    /* A fixed bar needs real space after the footer at maximum scroll. */
+    min-block-size: var(--cta-block-size);
+  }
+
+  nav {
+    position: fixed;
+    z-index: var(--z-ctabar);
+    inset-inline: 0;
+    inset-block-end: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xs);
+    block-size: var(--cta-block-size);
+    padding: calc(var(--space-xs) - 1px) var(--space-xs)
+      calc(var(--space-xs) + var(--cta-inset));
+    border-block-start: 1px solid var(--bg-alt);
+    background: var(--bg);
+  }
+
+  :global(body:has(:is(input, select, textarea):focus)) nav {
+    display: none;
+  }
+
+  @media (min-width: 48em) {
+    [data-mobile-cta-bar] {
+      display: none;
+    }
+  }
+</style>
