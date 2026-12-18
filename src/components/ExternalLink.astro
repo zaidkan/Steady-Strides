@@ -6,9 +6,15 @@ export interface Props {
   href: string;
   newTab?: boolean;
   class?: string;
+  'aria-describedby'?: string;
 }
 
-const { href, newTab = true, class: className } = Astro.props;
+const {
+  href,
+  newTab = true,
+  class: className,
+  'aria-describedby': ariaDescribedBy,
+} = Astro.props;
 const url = URL.parse(href);
 
 if (
@@ -30,6 +36,7 @@ const openInNewTab = newTab && url.protocol === 'https:';
   target={openInNewTab ? '_blank' : undefined}
   rel={openInNewTab ? 'noopener' : undefined}
   class={className}
+  aria-describedby={ariaDescribedBy}
 >
   <slot />
   {openInNewTab && (
