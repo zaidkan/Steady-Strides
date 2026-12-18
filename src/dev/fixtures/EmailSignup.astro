@@ -1,5 +1,15 @@
 ---
 import EmailSignup from '../../components/EmailSignup.astro';
+import { owner } from '../../content/helpers';
+
+const body = owner('Get updates on programs and events.');
 ---
 
-<EmailSignup idPrefix="signup-example" />
+<EmailSignup
+  idPrefix="signup-inline-example"
+  heading={owner('Stay connected.')}
+  headingLevel={3}
+  body={body}
+  layout="inline"
+/>
+<EmailSignup idPrefix="signup-stacked-example" body={body} layout="stacked" />
