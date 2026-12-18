@@ -1,5 +1,6 @@
 ---
 import Citation from '../../components/Citation.astro';
+import { ui } from '../../content/helpers';
 import type { CitationIndex } from '../../content/types';
 
 // A footnote link fixture can exercise navigation without verifying any claim.
@@ -14,10 +15,17 @@ const index: CitationIndex = {
     ['ohio-u-diabetes-belt', ['appalachia-rates-mortality']],
   ]),
 };
+const sentence = ui(
+  'Citation example in running text, long enough to wrap, so the footnote can be checked against the line gap above and below it.',
+);
 ---
 
-<Citation
-  sourceIds={['cdc-appalachia', 'ohio-u-diabetes-belt']}
-  index={index}
-  claimId="appalachia-rates-mortality"
-/>
+<p class="cite-in-text">
+  {sentence}
+  <Citation
+    sourceIds={['cdc-appalachia', 'ohio-u-diabetes-belt']}
+    index={index}
+    claimId="appalachia-rates-mortality"
+  />
+  {` ${sentence}`}
+</p>
