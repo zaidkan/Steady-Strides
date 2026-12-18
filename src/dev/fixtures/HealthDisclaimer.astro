@@ -1,6 +1,8 @@
 ---
+import Button from '../../components/Button.astro';
 import HealthDisclaimer from '../../components/HealthDisclaimer.astro';
-import { pending } from '../../content/helpers';
+import Section from '../../components/Section.astro';
+import { pending, ui } from '../../content/helpers';
 
 const inlineText = pending(
   "This isn't a diagnosis. Talk with your doctor about your results.",
@@ -8,5 +10,15 @@ const inlineText = pending(
 );
 ---
 
-<HealthDisclaimer variant="full" />
-<HealthDisclaimer variant="inline" text={inlineText} />
+<Section width="prose">
+  <HealthDisclaimer variant="full" />
+  <div>
+    <Button href="https://www.cdc.gov/" variant="primary" external>
+      {ui('Take the risk test')}
+    </Button>
+    <HealthDisclaimer variant="inline" text={inlineText} />
+  </div>
+</Section>
+<Section tone="navy" width="prose">
+  <HealthDisclaimer variant="full" />
+</Section>
