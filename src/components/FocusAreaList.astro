@@ -10,8 +10,16 @@ export interface Props {
 const { items, class: className } = Astro.props;
 ---
 
-<ul role="list" class={className}>
+<!-- [html-validate-disable-next no-redundant-role: Required by the accessible list contract.] -->
+<ul role="list" class:list={['stack', className]}>
   {items.map((item) => (
     <FocusAreaItem {...item} />
   ))}
 </ul>
+
+<style>
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+</style>

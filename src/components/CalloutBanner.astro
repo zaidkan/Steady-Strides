@@ -5,10 +5,39 @@ export interface Props {
   cta?: { label: string; href: string };
 }
 
-const { text, cta } = Astro.props;
+const { text, tone = 'navy', cta } = Astro.props;
 ---
 
-<div class="callout">
+<div class="callout" data-tone={tone}>
   <p>{text}</p>
   {cta && <a href={cta.href}>{cta.label}</a>}
 </div>
+
+<style>
+  .callout {
+    --bg: var(--bg-inverse);
+    --text: var(--text-inverse);
+    --focus-dark: var(--accent);
+
+    padding: var(--space-l) var(--container-pad);
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    max-inline-size: var(--measure);
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-heading);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--tap-min);
+    min-inline-size: var(--tap-min);
+    margin-block-start: var(--space-s);
+  }
+</style>
