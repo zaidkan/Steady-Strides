@@ -28,92 +28,120 @@ const jsonLd = [
 ---
 
 <BaseLayout routeId="contact" seo={contact.seo} jsonLd={jsonLd}>
-  <Section width="prose">
+  <Section class="contact-head">
     <div class="stack">
       <h1>{contact.h1}</h1>
-      <p>{contact.intro}</p>
+      <p class="lead">{contact.intro}</p>
     </div>
   </Section>
 
-  <Section id="message" heading={contact.messageHeading} width="prose">
-    <Form
-      schema={forms.contact}
-      idPrefix="contact"
-      headingId="message-heading"
-    />
-  </Section>
+  <div class="contact-split">
+    <Section
+      id="message"
+      heading={contact.messageHeading}
+      width="prose"
+      class="message-col"
+    >
+      <Form
+        schema={forms.contact}
+        idPrefix="contact"
+        headingId="message-heading"
+      />
+    </Section>
 
-  <Section
-    id="details"
-    tone="mist"
-    heading={contact.detailsHeading}
-    width="prose"
-  >
-    <dl class="details stack">
-      {(email || preview) && (
+    <Section
+      id="details"
+      tone="mist"
+      heading={contact.detailsHeading}
+      width="prose"
+      class="details-col"
+    >
+      <dl class="details">
+        {(email || preview) && (
+          <div>
+            <dt>{labels.email}</dt>
+            <dd>
+              {email ? (
+                <a href={`mailto:${email}`}>{email}</a>
+              ) : (
+                <ContentSlot flag="OWNER-02" kind="text" label={labels.email} />
+              )}
+            </dd>
+          </div>
+        )}
+        {(phone || preview) && (
+          <div>
+            <dt>{labels.phone}</dt>
+            <dd>
+              {phone ? (
+                <a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a>
+              ) : (
+                <ContentSlot flag="OWNER-03" kind="text" label={labels.phone} />
+              )}
+            </dd>
+          </div>
+        )}
         <div>
-          <dt>{labels.email}</dt>
+          <dt>{labels.location}</dt>
           <dd>
-            {email ? (
-              <a href={`mailto:${email}`}>{email}</a>
+            {location}
+            {mailingAddress ? (
+              <address>{mailingAddress}</address>
             ) : (
-              <ContentSlot flag="OWNER-02" kind="text" label={labels.email} />
+              preview && (
+                <ContentSlot
+                  flag="OWNER-03"
+                  kind="text"
+                  label={contactSlots.mailingAddress}
+                />
+              )
             )}
           </dd>
         </div>
-      )}
-      {(phone || preview) && (
-        <div>
-          <dt>{labels.phone}</dt>
-          <dd>
-            {phone ? (
-              <a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a>
-            ) : (
-              <ContentSlot flag="OWNER-03" kind="text" label={labels.phone} />
-            )}
-          </dd>
-        </div>
-      )}
-      <div>
-        <dt>{labels.location}</dt>
-        <dd>
-          {location}
-          {mailingAddress ? (
-            <address>{mailingAddress}</address>
-          ) : (
-            preview && (
-              <ContentSlot
-                flag="OWNER-03"
-                kind="text"
-                label={contactSlots.mailingAddress}
-              />
-            )
-          )}
-        </dd>
-      </div>
-      {(socials.length > 0 || preview) && (
-        <div>
-          <dt>{labels.social}</dt>
-          <dd>
-            {socials.length > 0 ? (
-              <ul class="cluster">
-                {socials.map(({ url, label }) => (
-                  <li>
-                    <ExternalLink href={url}>{label}</ExternalLink>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <ContentSlot flag="OWNER-04" kind="text" label={labels.social} />
-            )}
-          </dd>
-        </div>
-      )}
-    </dl>
-  </Section>
+        {(socials.length > 0 || preview) && (
+          <div>
+            <dt>{labels.social}</dt>
+            <dd>
+              {socials.length > 0 ? (
+                <ul class="cluster">
+                  {socials.map(({ url, label }) => (
+                    <li>
+                      <ExternalLink href={url}>{label}</ExternalLink>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <ContentSlot
+                  flag="OWNER-04"
+                  kind="text"
+                  label={labels.social}
+                />
+              )}
+            </dd>
+          </div>
+        )}
+      </dl>
+    </Section>
+  </div>
 </BaseLayout>
 
 <style>
+  /* Visual spec §2.6 + design §2.6 P2. Layout only.
+     Below lg: header, #message (paper), #details (mist band), stacked.
+     At >= 64em: #message (3fr, wider) and #details (2fr) side by side in
+     one 72rem row; #details becomes a mist card. Ids and order kept. */
+
+  /* Details: dt bold with dd below it; at md dt 10rem | dd 1fr. */
+  .details {
+    display: grid;
+    gap: var(--space-s);
+  }
+
+  .details > div {
+    display: grid;
+    gap: var(--space-3xs);
+  }
+
   .details dt {
     font-weight: var(--weight-bold);
   }
@@ -122,8 +150,52 @@ const jsonLd = [
     margin: 0;
   }
 
-  .details ul {
-    padding: 0;
-    list-style: none;
+  @media (min-width: 48em) {
+    .details > div {
+      grid-template-columns: 10rem minmax(0, 1fr);
+      column-gap: var(--space-s);
+    }
+  }
+
+  @media (min-width: 64em) {
+    /* The header joins the row's left edge (h1 30ch, lead 60ch). */
+    .contact-split {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      column-gap: var(--space-xl);
+      align-items: start;
+      max-inline-size: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--container-pad);
+      padding-block-end: var(--section-pad);
+    }
+
+    :global(.section.contact-head[data-tone]) {
+      padding-block-end: var(--space-xl);
+    }
+
+    :global(.section.message-col[data-tone]),
+    :global(.section.details-col[data-tone]) {
+      padding-block: 0;
+    }
+
+    :global(
+      :is(.section.message-col, .section.details-col)[data-tone] > .container
+    ) {
+      max-inline-size: none;
+      padding-inline: 0;
+    }
+
+    /* The mist card: tone fill, inner padding, soft corners. No border or
+       shadow (visual spec Don'ts 1 and 4). */
+    :global(.section.details-col[data-tone]) {
+      padding: var(--space-l);
+      border-radius: var(--radius-m);
+    }
+
+    /* At lg the card is ~26rem: stack dt over dd again. */
+    .details > div {
+      grid-template-columns: none;
+    }
   }
 </style>
