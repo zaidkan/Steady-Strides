@@ -12,16 +12,38 @@ export interface Props {
 const { icon, title, body } = Astro.props;
 ---
 
-<li class="stack">
-  <Icon name={icon} />
-  <h3>{title}</h3>
+<li class="focus-area">
+  <div class="focus-head">
+    <Icon name={icon} />
+    <h3>{title}</h3>
+  </div>
   <p>{body}</p>
 </li>
 
 <style>
-  li {
+  /* Visual spec §3: 4px gold left rule (decorative), --space-m inset; icon
+     m on the same line as the h3, 8px gap; body below. */
+  .focus-area {
+    display: grid;
+    align-content: start;
     gap: var(--space-2xs);
     min-inline-size: 0;
+    padding-inline-start: var(--space-m);
+    border-inline-start: var(--rule-w) solid var(--accent);
     overflow-wrap: anywhere;
+  }
+
+  .focus-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+  }
+
+  .focus-head :global(svg) {
+    flex: none;
+  }
+
+  h3 {
+    font-size: var(--step-1);
   }
 </style>

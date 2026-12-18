@@ -13,35 +13,57 @@ export interface Props {
 const { name, title, bio, photo, photoAlt } = Astro.props;
 ---
 
-<li class="team-member">
+<li class="team-member" data-photo={photo ? 'yes' : undefined}>
   {photo && (
     <div class="photo">
       <Img
         src={photo}
         alt={photoAlt ?? name}
-        sizes="min(100vw, 240px)"
-        widths={[240, 480]}
+        sizes="160px"
+        widths={[160, 320]}
         aspect="1/1"
       />
     </div>
   )}
-  <h3>{name}</h3>
-  <p class="title">{title}</p>
-  <p>{bio}</p>
+  <div class="team-text">
+    <h3>{name}</h3>
+    <p class="title">{title}</p>
+    <p>{bio}</p>
+  </div>
 </li>
 
 <style>
+  /* Visual spec §3: square 160px photo beside the text (stacked below
+     30em); no photo = no box. Name h3 --step-1, title --text-soft. */
   .team-member {
     display: grid;
-    gap: var(--space-2xs);
+    gap: var(--space-m);
+    align-items: start;
     max-inline-size: var(--measure);
+    overflow-wrap: anywhere;
   }
 
   .photo {
-    max-inline-size: 15rem;
+    inline-size: 10rem;
+  }
+
+  .team-text {
+    display: grid;
+    gap: var(--space-2xs);
+    min-inline-size: 0;
+  }
+
+  h3 {
+    font-size: var(--step-1);
   }
 
   .title {
-    font-weight: var(--weight-bold);
+    color: var(--text-soft);
+  }
+
+  @media (min-width: 30em) {
+    .team-member[data-photo] {
+      grid-template-columns: 10rem minmax(0, 1fr);
+    }
   }
 </style>
