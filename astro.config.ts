@@ -8,5 +8,12 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   build: { format: 'directory' },
+  vite: {
+    build: {
+      // Keep small page scripts compatible with the same-origin CSP.
+      assetsInlineLimit: (filePath) =>
+        filePath.endsWith('.js') ? false : undefined,
+    },
+  },
   integrations: [featureRoutes(), sitemap({ filter: sitemapFilter })],
 });
