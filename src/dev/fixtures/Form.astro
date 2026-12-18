@@ -1,6 +1,22 @@
 ---
 import Form from '../../components/Form.astro';
 import { forms } from '../../content/forms';
+
+const schemas = [
+  forms.contact,
+  forms.volunteer,
+  forms.partner,
+  forms.newsletter,
+];
 ---
 
-<Form schema={forms.contact} idPrefix="form-example" />
+{schemas.map((schema) => (
+  <div class="stack">
+    <h3 id={`example-heading-${schema.name}`}>{schema.name}</h3>
+    <Form
+      schema={schema}
+      idPrefix={`example-${schema.name}`}
+      headingId={`example-heading-${schema.name}`}
+    />
+  </div>
+))}
