@@ -2,6 +2,8 @@
 /**
  * Lucide outlines from https://github.com/lucide-icons/lucide/tree/800d7ece06c5849706e449a2de95437cdc769bf8/icons
  * The alert outline uses triangle-alert from f12b0de177fbc2a6795e99be065887e72b237123 (Lucide 0.468.0).
+ * education, literacy: Lucide book-open and chart-line. prevention-first
+ * (path sign) and community (three heads) are hand-drawn on the same grid.
  * Social outlines from https://github.com/tabler/tabler-icons/tree/d5ada11c41d462689b8f203bdd0f87ba8286b891/icons/outline
  *
  * ISC License
@@ -59,14 +61,13 @@ type Shape = [
 
 const glyphs = {
   education: [
+    ['path', { d: 'M12 7v14' }],
     [
       'path',
       {
-        d: 'M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z',
+        d: 'M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z',
       },
     ],
-    ['path', { d: 'M22 10v6' }],
-    ['path', { d: 'M6 12.5V16a6 3 0 0 0 12 0v-3.5' }],
   ],
   prevention: [
     [
@@ -94,23 +95,13 @@ const glyphs = {
     ['path', { d: 'M4 13h4' }],
   ],
   'prevention-first': [
-    [
-      'path',
-      {
-        d: 'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
-      },
-    ],
-    ['path', { d: 'M9 12h6' }],
-    ['path', { d: 'M12 9v6' }],
+    ['path', { d: 'M12 3v2' }],
+    ['path', { d: 'M12 11v10' }],
+    ['path', { d: 'M5 5h11l3 3-3 3H5z' }],
   ],
   literacy: [
-    ['path', { d: 'M12 5v16' }],
-    [
-      'path',
-      {
-        d: 'M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z',
-      },
-    ],
+    ['path', { d: 'M3 3v16a2 2 0 0 0 2 2h16' }],
+    ['path', { d: 'm19 9-5 5-4-4-3 3' }],
   ],
   nutrition: [
     ['path', { d: 'M12 6.528V3a1 1 0 0 1 1-1' }],
@@ -131,10 +122,12 @@ const glyphs = {
     ['path', { d: 'M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27' }],
   ],
   community: [
-    ['path', { d: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2' }],
-    ['path', { d: 'M16 3.128a4 4 0 0 1 0 7.744' }],
-    ['path', { d: 'M22 21v-2a4 4 0 0 0-3-3.87' }],
-    ['circle', { cx: '9', cy: '7', r: '4' }],
+    ['circle', { cx: '12', cy: '7', r: '3' }],
+    ['circle', { cx: '5', cy: '9', r: '2' }],
+    ['circle', { cx: '19', cy: '9', r: '2' }],
+    ['path', { d: 'M7 20v-1a5 5 0 0 1 10 0v1' }],
+    ['path', { d: 'M2 19v-.5A2.5 2.5 0 0 1 4.5 16h1' }],
+    ['path', { d: 'M22 19v-.5a2.5 2.5 0 0 0-2.5-2.5h-1' }],
   ],
   culture: [
     [
@@ -247,7 +240,9 @@ const glyphs = {
   ],
 } satisfies Record<IconName, Shape[]>;
 
-const sizes = { s: 16, m: 24, l: 32 };
+// Visual spec §4: s inline with text, m lists and buttons, l HighlightTile.
+// The 1.5 stroke scales with the box (2px at l); no vector-effect.
+const sizes = { s: 20, m: 24, l: 32 };
 const { name, size = 'm', label } = Astro.props;
 ---
 
