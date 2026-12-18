@@ -1,5 +1,15 @@
 ---
 import MobileCTABar from '../../components/MobileCTABar.astro';
+import EmailSignup from '../../components/EmailSignup.astro';
 ---
 
-<MobileCTABar current="home" />
+<div class="mobile-cta-fixture stack">
+  <MobileCTABar current="home" />
+  <EmailSignup idPrefix="fixture-mobile-cta" />
+</div>
+
+<style>
+  .mobile-cta-fixture :global([data-mobile-cta-bar] > nav) {
+    position: static;
+  }
+</style>
