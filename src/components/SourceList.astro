@@ -28,10 +28,10 @@ const entries = index.sourceIds.flatMap((id) => {
 ---
 
 {entries.length > 0 && (
-  <ol aria-labelledby={headingId}>
+  <ol class="source-list" aria-labelledby={headingId}>
     {entries.map(({ id, url, number, source, refs }) => (
-      <li id={`source-${id}`} tabindex="-1">
-        <p>
+      <li id={`source-${id}`} class="source" tabindex="-1">
+        <p class="source-line">
           {source.title && `${source.publisher} · `}
           <ExternalLink href={url}>
             {source.title ?? source.publisher}
@@ -41,7 +41,9 @@ const entries = index.sourceIds.flatMap((id) => {
         {refs.length > 0 && (
           <div class="backlinks">
             {refs.map((claimId) => (
-              <a href={`#cite-${claimId}-${number}`}>{citationCopy.back}</a>
+              <a class="backlink" href={`#cite-${claimId}-${number}`}>
+                {citationCopy.back}
+              </a>
             ))}
           </div>
         )}
@@ -51,13 +53,48 @@ const entries = index.sourceIds.flatMap((id) => {
 )}
 
 <style>
-  li + li {
-    margin-block-start: var(--space-s);
+  /* Visual spec §3 SourceList: numbered, --step--1, items --space-s apart;
+     publisher · title link · year, then "Back to text". */
+  .source-list {
+    display: grid;
+    gap: var(--space-s);
+    margin: 0;
+    /* base.css strips classed lists; the numbers are the point here. */
+    padding-inline-start: var(--space-l);
+    list-style: decimal;
+    font-size: var(--step--1);
+  }
+
+  .source {
+    /* The :target rule and its inset are reserved up front: no shift. */
+    padding: var(--space-2xs) var(--space-s);
+    border-inline-start: var(--rule-w) solid transparent;
+    border-radius: 0 var(--radius-s) var(--radius-s) 0;
+    overflow-wrap: anywhere;
+  }
+
+  .source::marker {
+    font-weight: var(--weight-bold);
+  }
+
+  /* The jumped-to source is easy to find: mist band + navy rule. */
+  .source:target {
+    border-inline-start-color: var(--color-navy);
+    background-color: var(--color-mist);
   }
 
   .backlinks {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-xs);
+    margin-block-start: var(--space-3xs);
+  }
+
+  /* ≥ 24px target (WCAG 2.5.8). */
+  .backlink {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 1.5rem;
+    min-inline-size: 1.5rem;
   }
 </style>
