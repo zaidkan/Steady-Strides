@@ -48,7 +48,7 @@ const joinSplit = Boolean(joinPhoto) || !IS_PRODUCTION;
         />
       ) : (
         <div class="stack hero-visual">
-          <PathSegment variant="hero" />
+          {IS_PRODUCTION && <PathSegment variant="hero" />}
           <ContentSlot
             flag="OWNER-08"
             kind="photo"
@@ -58,7 +58,12 @@ const joinSplit = Boolean(joinPhoto) || !IS_PRODUCTION;
         </div>
       )}
     </div>
-    {heroPhoto && <PathSegment variant="hero" class="hero-path-bottom" />}
+    {/* REV-09: preview shows the photo slot where the photo will go, with the
+        path along the bottom as in the with-photo layout. Production keeps
+        the path alone in the right column. */}
+    {(heroPhoto || !IS_PRODUCTION) && (
+      <PathSegment variant="hero" class="hero-path-bottom" />
+    )}
   </Section>
 
   <Section id="who-we-are" heading={whoWeAre.heading} class="path-host">
