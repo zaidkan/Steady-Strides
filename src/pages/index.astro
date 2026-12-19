@@ -94,7 +94,7 @@ const joinSplit = Boolean(joinPhoto) || !IS_PRODUCTION;
     <Button variant="primary" href={joinUs.cta.href}>
       {joinUs.cta.label}
     </Button>
-    <ul class="cluster">
+    <ul class="cluster join-links">
       {joinUs.links.map((link) => (
         <li>
           <a href={link.href}>{link.label}</a>
@@ -181,6 +181,12 @@ const joinSplit = Boolean(joinPhoto) || !IS_PRODUCTION;
   :global(.section > .container > .path-end > svg.path) {
     inline-size: auto;
     block-size: var(--section-pad);
+  }
+
+  .join-links a {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--tap-min);
   }
 
   /* Join us: two columns at md. Left = body, button, links, signup;
