@@ -120,10 +120,10 @@ const jsonLd = features.donations
       </Button>
     ) : (
       <>
-        <p>
-          {donate.comingSoon}{' '}
-          <a href={donate.signupLink.href}>{donate.signupLink.label}</a>
-        </p>
+        <p>{donate.comingSoon}</p>
+        <a class="donate-signup-link" href={donate.signupLink.href}>
+          {donate.signupLink.label}
+        </a>
         <ContentSlot
           flag="OWNER-09"
           kind="text"
@@ -150,6 +150,13 @@ const jsonLd = features.donations
 </BaseLayout>
 
 <style>
+  .jump-nav a,
+  .donate-signup-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--tap-min);
+  }
+
   /* Visual spec §2.5 + design §2.5 P2. Layout only.
      Volunteer and Partner: one column (text, form, photo last) below lg;
      at >= 64em copy (h2, body, photo) on the left and the form on the
