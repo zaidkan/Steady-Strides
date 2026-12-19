@@ -64,10 +64,21 @@ const headingId = heading
     --focus-dark: var(--accent);
   }
 
+  /* REV-05: prose sections share the wide container's left edge, so every
+     section's text starts at one line; only the content keeps the measure. */
   .section-prose {
-    max-inline-size: min(
-      var(--container-max),
-      calc(var(--measure) + 2 * var(--container-pad))
-    );
+    --prose-max: var(--measure);
+  }
+
+  .section-prose > :global(*) {
+    max-inline-size: var(--prose-max);
+  }
+
+  /* Registered as a length so 68ch resolves once, in the section's body
+     font, and headings inherit that width instead of 68 of their own ch. */
+  @property --prose-max {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
   }
 </style>
