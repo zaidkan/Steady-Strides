@@ -6,6 +6,7 @@ import type {
   SourceId,
 } from '../content/types';
 import { STRICT } from './env';
+import { missingAtLaunch } from './launch';
 
 const knownClaims: Record<ClaimId, true> = {
   'appalachia-rates-mortality': true,
@@ -50,6 +51,14 @@ function inspectClaim(claim: ClaimEntry): CitationCheck {
   };
 }
 
+// G3-07: a strict citation failure stops the build before the launch-flag
+// summary prints, so the same error carries the open flags as well.
+function strictError(issues: string[]): Error {
+  const open = [...missingAtLaunch].sort();
+  const flags = open.length ? `\nOpen launch flags: ${open.join(', ')}` : '';
+  return new Error(issues.join('\n') + flags);
+}
+
 function issueMessage(claim: ClaimEntry, issue: Issue): string {
   const reason = {
     unverified: claim.status,
@@ -62,7 +71,7 @@ function issueMessage(claim: ClaimEntry, issue: Issue): string {
 export function requireCited(claim: ClaimEntry): CitationCheck {
   const check = inspectClaim(claim);
   if (STRICT && check.issue) {
-    throw new Error(issueMessage(claim, check.issue));
+    throw strictError([issueMessage(claim, check.issue)]);
   }
   return check;
 }
@@ -88,7 +97,7 @@ export function buildCitationIndex(claims: ClaimEntry[]): CitationIndex {
   }
 
   if (STRICT && issues.size > 0) {
-    throw new Error([...issues].join('\n'));
+    throw strictError([...issues]);
   }
 
   return { numbers, sourceIds: [...numbers.keys()], claimIdsBySource };
