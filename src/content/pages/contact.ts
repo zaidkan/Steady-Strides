@@ -1,3 +1,4 @@
+import { href } from '../../config/routes';
 import { owner, ui } from '../helpers';
 import type { ContactContent } from '../types';
 
@@ -12,6 +13,12 @@ export const contact = {
   intro,
   messageHeading: ui('Send us a message'),
   detailsHeading: ui('Other ways to reach us'),
+  // Routes volunteers and partners to their own forms (Get Involved vs
+  // Contact onboarding split); the select keeps every interest option.
+  involvedHint: {
+    text: ui('Want to volunteer or partner with us?'),
+    link: { label: ui('Use the Get Involved forms'), href: href('involved') },
+  },
 } satisfies ContactContent;
 
 // Labels for the preview-only detail slots (OWNER-03 mailing address).

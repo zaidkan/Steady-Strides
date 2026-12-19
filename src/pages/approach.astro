@@ -111,6 +111,7 @@ const formatDate = new Intl.DateTimeFormat('en-US', {
   </Section>
 
   <Section width="prose" class="next-step">
+    <p class="next-step-lead">{approach.nextStepLead}</p>
     <Button variant="primary" href={nextStep.href}>
       {nextStep.label}
     </Button>
@@ -139,6 +140,15 @@ const formatDate = new Intl.DateTimeFormat('en-US', {
   /* One section-pad (not two) between the disclaimer and the next step. */
   :global(.section.next-step[data-tone]) {
     padding-block-start: 0;
+  }
+
+  /* The lead and its button read as one unit. */
+  .next-step-lead {
+    font-weight: 600;
+  }
+
+  :global(.next-step .next-step-lead + *) {
+    margin-block-start: var(--space-s);
   }
 
   .disclaimer-rule {

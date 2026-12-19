@@ -2,9 +2,9 @@
 import FormField from '../../components/FormField.astro';
 import { forms } from '../../content/forms';
 import { ui } from '../../content/helpers';
-import type { FormFieldDef } from '../../content/types';
+import type { FieldSchema } from '../../content/types';
 
-const phone: FormFieldDef = {
+const phone: FieldSchema = {
   name: 'phone',
   label: ui('Phone'),
   type: 'tel',

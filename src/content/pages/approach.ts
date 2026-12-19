@@ -96,6 +96,7 @@ export const approach = {
       ),
     },
   },
+  nextStepLead: ui('Want a program in your community?'),
   nextStep: {
     label: owner('Contact'),
     href: `${href('contact')}?interest=programs`,
