@@ -19,40 +19,68 @@ if (!/^https:\/\//i.test(href)) {
 ---
 
 <div id={id} class="health-action">
+  {description && <p>{description}</p>}
   <ExternalLink
     href={href}
     newTab
     aria-describedby={disclaimerId}
     class="health-action-link"
   >
-    {label} <span>({provider})</span>
+    {/* A literal space: Astro drops plain whitespace before the span. */}
+    {`${label} `}
+    <span>({provider})</span>
   </ExternalLink>
   <p id={disclaimerId} class="inline-disclaimer">
     {disclaimer}
   </p>
-  {description && <p>{description}</p>}
 </div>
 
 <style>
+  /* Visual spec §3: description above, a secondary-button link with the
+     external icon, inline disclaimer right below. Block max --measure. */
   .health-action {
     display: grid;
     justify-items: start;
-    gap: var(--space-2xs);
+    gap: var(--space-s);
     max-inline-size: var(--measure);
   }
 
+  /* Matches Button variant="secondary" (it needs aria-describedby, which
+     Button does not take). Color-only hover. */
   .health-action :global(.health-action-link) {
     display: inline-block;
     min-inline-size: var(--tap-min);
-    min-block-size: var(--tap-min);
-    padding: var(--space-2xs) var(--space-s);
-    border: 2px solid currentColor;
+    min-block-size: var(--space-xl);
+    padding: var(--space-xs) var(--space-m);
+    border: 2px solid var(--color-navy);
     border-radius: var(--radius-s);
+    color: var(--color-navy);
     font-weight: var(--weight-bold);
+    line-height: 1.2;
     text-decoration: none;
+    transition: background-color var(--dur-fast) linear;
+  }
+
+  .health-action :global(.health-action-link:hover) {
+    background-color: var(--color-mist);
+    color: var(--color-navy);
+  }
+
+  :global(.section[data-tone='mist'])
+    .health-action
+    :global(.health-action-link:hover) {
+    background-color: var(--color-paper);
   }
 
   .inline-disclaimer {
+    margin-block-start: calc(var(--space-2xs) - var(--space-s));
+    color: var(--text-soft);
     font-size: var(--step--1);
+  }
+
+  @media (width < 22.5em) {
+    .health-action :global(.health-action-link) {
+      padding-inline: var(--space-xs);
+    }
   }
 </style>

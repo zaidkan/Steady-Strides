@@ -11,15 +11,37 @@ const { items, class: className } = Astro.props;
 ---
 
 <!-- [html-validate-disable-next no-redundant-role: Required by the accessible list contract.] -->
-<ul role="list" class:list={['stack', className]}>
+<ul role="list" class:list={['highlight-list', className]}>
   {items.map((item) => (
     <HighlightTile {...item} />
   ))}
 </ul>
 
 <style>
-  ul {
+  /* 1 col below md; 3 cols at md with an xl gap, top-aligned (F-3). */
+  .highlight-list {
+    display: grid;
+    gap: var(--space-l);
+    align-items: start;
+    margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  /* More room above than the section rhythm (--space-m) gives:
+     the row of three reads as its own group. */
+  .highlight-list:not(:first-child) {
+    margin-block-start: var(--space-l);
+  }
+
+  @media (min-width: 48em) {
+    .highlight-list:not(:first-child) {
+      margin-block-start: var(--space-xl);
+    }
+
+    .highlight-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xl);
+    }
   }
 </style>

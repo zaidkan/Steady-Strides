@@ -18,7 +18,7 @@ const updated = new Intl.DateTimeFormat('en-US', {
 
 <BaseLayout routeId="privacy" seo={privacy.seo}>
   <Section width="prose">
-    <div class="stack">
+    <div class="privacy stack stack-xl">
       <h1>{privacy.h1}</h1>
       <div>
         <h2>{privacy.collection.heading}</h2>
@@ -63,7 +63,7 @@ const updated = new Intl.DateTimeFormat('en-US', {
           </Button>
         </div>
       </div>
-      <p>
+      <p class="updated">
         {privacyLabels.updated}{' '}
         <time datetime={privacy.updated}>{updated}</time>
       </p>
@@ -72,6 +72,22 @@ const updated = new Intl.DateTimeFormat('en-US', {
 </BaseLayout>
 
 <style>
+  /* Visual spec §2.7: one paper prose Section; --space-xl above each h2
+     (stack-xl), h2s at --step-2, a quiet "last updated" line. Layout only. */
+  .privacy h2 {
+    font-size: var(--step-2);
+  }
+
+  /* Same h2 → content gap as layout.css gives direct container children. */
+  .privacy h2 + * {
+    margin-block-start: var(--space-s);
+  }
+
+  .updated {
+    font-size: var(--step--1);
+    color: var(--text-soft);
+  }
+
   .form-details {
     margin-block-start: var(--space-s);
   }

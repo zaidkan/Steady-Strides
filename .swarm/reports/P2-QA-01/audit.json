@@ -1,0 +1,3415 @@
+{
+  "revision": "67ade8c",
+  "browser": "160.0.8195.19",
+  "variants": [
+    {
+      "id": "320",
+      "width": 320
+    },
+    {
+      "id": "375",
+      "width": 375
+    },
+    {
+      "id": "768",
+      "width": 768
+    },
+    {
+      "id": "1024",
+      "width": 1024
+    },
+    {
+      "id": "1440",
+      "width": 1440
+    },
+    {
+      "id": "375-reduced-motion",
+      "width": 375,
+      "reducedMotion": "reduce"
+    },
+    {
+      "id": "375-no-js",
+      "width": 375,
+      "javaScriptEnabled": false
+    }
+  ],
+  "motion": [
+    {
+      "source": "src/components/Button.astro",
+      "line": 102,
+      "text": "transition:",
+      "owner": "P2-CMP-03",
+      "review": false
+    },
+    {
+      "source": "src/components/Form.astro",
+      "line": 173,
+      "text": "animation: form-fade-in var(--dur-fast) linear both;",
+      "owner": "P2-CMP-06",
+      "review": false
+    },
+    {
+      "source": "src/components/Form.astro",
+      "line": 178,
+      "text": "animation: check-draw 300ms var(--ease-out) both;",
+      "owner": "P2-CMP-06",
+      "review": false
+    },
+    {
+      "source": "src/components/Form.astro",
+      "line": 182,
+      "text": "@keyframes form-fade-in {",
+      "owner": "P2-CMP-06",
+      "review": false
+    },
+    {
+      "source": "src/components/Form.astro",
+      "line": 188,
+      "text": "@keyframes check-draw {",
+      "owner": "P2-CMP-06",
+      "review": false
+    },
+    {
+      "source": "src/components/Header.astro",
+      "line": 223,
+      "text": "transition:",
+      "owner": "P2-CMP-01",
+      "review": false
+    },
+    {
+      "source": "src/components/HealthAction.astro",
+      "line": 61,
+      "text": "transition: background-color var(--dur-fast) linear;",
+      "owner": "P2-CMP-05",
+      "review": false
+    },
+    {
+      "source": "src/components/PathSegment.astro",
+      "line": 61,
+      "text": "/* Base state is fully drawn: no-animation, reduced-motion, print, and",
+      "owner": "P2-PTH-01",
+      "review": false
+    },
+    {
+      "source": "src/components/PathSegment.astro",
+      "line": 111,
+      "text": "@keyframes path-draw {",
+      "owner": "P2-PTH-01",
+      "review": false
+    },
+    {
+      "source": "src/components/PathSegment.astro",
+      "line": 124,
+      "text": "animation: path-draw var(--dur-path) var(--ease-out) both;",
+      "owner": "P2-PTH-01",
+      "review": false
+    },
+    {
+      "source": "src/components/PathSegment.astro",
+      "line": 128,
+      "text": "animation-delay: 150ms;",
+      "owner": "P2-PTH-01",
+      "review": false
+    },
+    {
+      "source": "src/components/PathSegment.astro",
+      "line": 134,
+      "text": "@supports (animation-timeline: view()) {",
+      "owner": "P2-PTH-01",
+      "review": false
+    },
+    {
+      "source": "src/components/PathSegment.astro",
+      "line": 141,
+      "text": "/* Longhands only: a minifier folds animation + animation-timeline",
+      "owner": "P2-PTH-01",
+      "review": false
+    },
+    {
+      "source": "src/components/PathSegment.astro",
+      "line": 143,
+      "text": "animation-name: path-draw;",
+      "owner": "P2-PTH-01",
+      "review": false
+    },
+    {
+      "source": "src/components/PathSegment.astro",
+      "line": 144,
+      "text": "animation-timing-function: linear;",
+      "owner": "P2-PTH-01",
+      "review": false
+    },
+    {
+      "source": "src/components/PathSegment.astro",
+      "line": 145,
+      "text": "animation-fill-mode: both;",
+      "owner": "P2-PTH-01",
+      "review": false
+    },
+    {
+      "source": "src/components/PathSegment.astro",
+      "line": 146,
+      "text": "animation-timeline: --path-segment;",
+      "owner": "P2-PTH-01",
+      "review": false
+    },
+    {
+      "source": "src/components/PathSegment.astro",
+      "line": 147,
+      "text": "animation-range: entry 10% cover 45%;",
+      "owner": "P2-PTH-01",
+      "review": false
+    },
+    {
+      "source": "src/components/PathSegment.astro",
+      "line": 154,
+      "text": "animation: none !important;",
+      "owner": "P2-PTH-01",
+      "review": false
+    },
+    {
+      "source": "src/components/PathSegment.astro",
+      "line": 161,
+      "text": "animation: none !important;",
+      "owner": "P2-PTH-01",
+      "review": false
+    },
+    {
+      "source": "src/dev/fixtures/PathSegment.astro",
+      "line": 69,
+      "text": "animation: none !important;",
+      "owner": "P2-PTH-01",
+      "review": false
+    },
+    {
+      "source": "src/styles/base.css",
+      "line": 21,
+      "text": "scroll-behavior: smooth;",
+      "owner": "P2-DS-01",
+      "review": false
+    },
+    {
+      "source": "src/styles/base.css",
+      "line": 72,
+      "text": "transition: color var(--dur-fast) linear;",
+      "owner": "P2-DS-01",
+      "review": false
+    },
+    {
+      "source": "src/styles/base.css",
+      "line": 167,
+      "text": "animation: none !important;",
+      "owner": "P2-DS-01",
+      "review": false
+    },
+    {
+      "source": "src/styles/base.css",
+      "line": 168,
+      "text": "scroll-behavior: auto !important;",
+      "owner": "P2-DS-01",
+      "review": false
+    },
+    {
+      "source": "src/styles/base.css",
+      "line": 169,
+      "text": "transition: none !important;",
+      "owner": "P2-DS-01",
+      "review": false
+    }
+  ],
+  "captures": [
+    {
+      "page": "home",
+      "path": "/",
+      "owner": "P2-PG-HOME",
+      "variant": "320",
+      "screenshot": "home/320.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 320,
+        "content": 320,
+        "height": 5690,
+        "previewNoticeHeight": 913.78125,
+        "headerTop": 913.78125,
+        "mainTop": 977.78125
+      },
+      "tapTargets": {
+        "scanned": 20,
+        "failures": [
+          {
+            "owner": "P2-PG-HOME",
+            "target": "Volunteer",
+            "element": "a",
+            "href": "/get-involved/#volunteer",
+            "width": 75.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-HOME",
+            "target": "Partner with us",
+            "element": "a",
+            "href": "/get-involved/#partner",
+            "width": 119.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": {
+          "hidden": true,
+          "restored": true
+        },
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw"
+        ],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "home",
+      "path": "/",
+      "owner": "P2-PG-HOME",
+      "variant": "375",
+      "screenshot": "home/375.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 5261,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 849.8125
+      },
+      "tapTargets": {
+        "scanned": 20,
+        "failures": [
+          {
+            "owner": "P2-PG-HOME",
+            "target": "Volunteer",
+            "element": "a",
+            "href": "/get-involved/#volunteer",
+            "width": 75.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-HOME",
+            "target": "Partner with us",
+            "element": "a",
+            "href": "/get-involved/#partner",
+            "width": 119.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": {
+          "hidden": true,
+          "restored": true
+        },
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw"
+        ],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "home",
+      "path": "/",
+      "owner": "P2-PG-HOME",
+      "variant": "768",
+      "screenshot": "home/768.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 768,
+        "content": 768,
+        "height": 3433,
+        "previewNoticeHeight": 376.3125,
+        "headerTop": 376.3125,
+        "mainTop": 440.3125
+      },
+      "tapTargets": {
+        "scanned": 18,
+        "failures": [
+          {
+            "owner": "P2-PG-HOME",
+            "target": "Volunteer",
+            "element": "a",
+            "href": "/get-involved/#volunteer",
+            "width": 75.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-HOME",
+            "target": "Partner with us",
+            "element": "a",
+            "href": "/get-involved/#partner",
+            "width": 119.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw"
+        ],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "home",
+      "path": "/",
+      "owner": "P2-PG-HOME",
+      "variant": "1024",
+      "screenshot": "home/1024.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 1024,
+        "content": 1024,
+        "height": 3325,
+        "previewNoticeHeight": 299.53125,
+        "headerTop": 299.53125,
+        "mainTop": 363.53125
+      },
+      "tapTargets": {
+        "scanned": 24,
+        "failures": [
+          {
+            "owner": "P2-PG-HOME",
+            "target": "Volunteer",
+            "element": "a",
+            "href": "/get-involved/#volunteer",
+            "width": 75.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-HOME",
+            "target": "Partner with us",
+            "element": "a",
+            "href": "/get-involved/#partner",
+            "width": 119.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw"
+        ],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "home",
+      "path": "/",
+      "owner": "P2-PG-HOME",
+      "variant": "1440",
+      "screenshot": "home/1440.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 1440,
+        "content": 1440,
+        "height": 3512,
+        "previewNoticeHeight": 222.75,
+        "headerTop": 222.75,
+        "mainTop": 286.75
+      },
+      "tapTargets": {
+        "scanned": 24,
+        "failures": [
+          {
+            "owner": "P2-PG-HOME",
+            "target": "Volunteer",
+            "element": "a",
+            "href": "/get-involved/#volunteer",
+            "width": 75.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-HOME",
+            "target": "Partner with us",
+            "element": "a",
+            "href": "/get-involved/#partner",
+            "width": 119.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw"
+        ],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "home",
+      "path": "/",
+      "owner": "P2-PG-HOME",
+      "variant": "375-reduced-motion",
+      "screenshot": "home/375-reduced-motion.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 5261,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 849.8125
+      },
+      "tapTargets": {
+        "scanned": 20,
+        "failures": [
+          {
+            "owner": "P2-PG-HOME",
+            "target": "Volunteer",
+            "element": "a",
+            "href": "/get-involved/#volunteer",
+            "width": 75.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-HOME",
+            "target": "Partner with us",
+            "element": "a",
+            "href": "/get-involved/#partner",
+            "width": 119.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": {
+          "hidden": true,
+          "restored": true
+        },
+        "pass": true
+      },
+      "motion": {
+        "reduced": true,
+        "activeNames": [],
+        "nonzeroTransitions": 0,
+        "scrollBehavior": "auto",
+        "reducedPaths": {
+          "count": 8,
+          "allDrawn": true
+        }
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "home",
+      "path": "/",
+      "owner": "P2-PG-HOME",
+      "variant": "375-no-js",
+      "screenshot": "home/375-no-js.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 5565,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 1153.8125
+      },
+      "tapTargets": {
+        "scanned": 25,
+        "failures": [
+          {
+            "owner": "P2-PG-HOME",
+            "target": "Volunteer",
+            "element": "a",
+            "href": "/get-involved/#volunteer",
+            "width": 75.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-HOME",
+            "target": "Partner with us",
+            "element": "a",
+            "href": "/get-involved/#partner",
+            "width": 119.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": {
+          "hidden": true,
+          "restored": true
+        },
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw",
+          "path-draw"
+        ],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "about",
+      "path": "/about/",
+      "owner": "P2-PG-ABOUT",
+      "variant": "320",
+      "screenshot": "about/320.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 320,
+        "content": 320,
+        "height": 4830,
+        "previewNoticeHeight": 913.78125,
+        "headerTop": 913.78125,
+        "mainTop": 977.78125
+      },
+      "tapTargets": {
+        "scanned": 13,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "about",
+      "path": "/about/",
+      "owner": "P2-PG-ABOUT",
+      "variant": "375",
+      "screenshot": "about/375.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 4381,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 849.8125
+      },
+      "tapTargets": {
+        "scanned": 13,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "about",
+      "path": "/about/",
+      "owner": "P2-PG-ABOUT",
+      "variant": "768",
+      "screenshot": "about/768.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 768,
+        "content": 768,
+        "height": 3074,
+        "previewNoticeHeight": 376.3125,
+        "headerTop": 376.3125,
+        "mainTop": 440.3125
+      },
+      "tapTargets": {
+        "scanned": 11,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "about",
+      "path": "/about/",
+      "owner": "P2-PG-ABOUT",
+      "variant": "1024",
+      "screenshot": "about/1024.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 1024,
+        "content": 1024,
+        "height": 2917,
+        "previewNoticeHeight": 299.53125,
+        "headerTop": 299.53125,
+        "mainTop": 363.53125
+      },
+      "tapTargets": {
+        "scanned": 17,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "about",
+      "path": "/about/",
+      "owner": "P2-PG-ABOUT",
+      "variant": "1440",
+      "screenshot": "about/1440.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 1440,
+        "content": 1440,
+        "height": 3083,
+        "previewNoticeHeight": 222.75,
+        "headerTop": 222.75,
+        "mainTop": 286.75
+      },
+      "tapTargets": {
+        "scanned": 17,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "about",
+      "path": "/about/",
+      "owner": "P2-PG-ABOUT",
+      "variant": "375-reduced-motion",
+      "screenshot": "about/375-reduced-motion.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 4381,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 849.8125
+      },
+      "tapTargets": {
+        "scanned": 13,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": true,
+        "activeNames": [],
+        "nonzeroTransitions": 0,
+        "scrollBehavior": "auto",
+        "reducedPaths": {
+          "count": 0,
+          "allDrawn": true
+        }
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "about",
+      "path": "/about/",
+      "owner": "P2-PG-ABOUT",
+      "variant": "375-no-js",
+      "screenshot": "about/375-no-js.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 4685,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 1153.8125
+      },
+      "tapTargets": {
+        "scanned": 18,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "approach",
+      "path": "/approach/",
+      "owner": "P2-PG-APPR",
+      "variant": "320",
+      "screenshot": "approach/320.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 320,
+        "content": 320,
+        "height": 5243,
+        "previewNoticeHeight": 913.78125,
+        "headerTop": 913.78125,
+        "mainTop": 977.78125
+      },
+      "tapTargets": {
+        "scanned": 17,
+        "failures": [
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": {
+          "hidden": true,
+          "restored": true
+        },
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "approach",
+      "path": "/approach/",
+      "owner": "P2-PG-APPR",
+      "variant": "375",
+      "screenshot": "approach/375.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 4775,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 849.8125
+      },
+      "tapTargets": {
+        "scanned": 17,
+        "failures": [
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": {
+          "hidden": true,
+          "restored": true
+        },
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "approach",
+      "path": "/approach/",
+      "owner": "P2-PG-APPR",
+      "variant": "768",
+      "screenshot": "approach/768.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 768,
+        "content": 768,
+        "height": 3710,
+        "previewNoticeHeight": 376.3125,
+        "headerTop": 376.3125,
+        "mainTop": 440.3125
+      },
+      "tapTargets": {
+        "scanned": 15,
+        "failures": [
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "approach",
+      "path": "/approach/",
+      "owner": "P2-PG-APPR",
+      "variant": "1024",
+      "screenshot": "approach/1024.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 1024,
+        "content": 1024,
+        "height": 3464,
+        "previewNoticeHeight": 299.53125,
+        "headerTop": 299.53125,
+        "mainTop": 363.53125
+      },
+      "tapTargets": {
+        "scanned": 21,
+        "failures": [
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "approach",
+      "path": "/approach/",
+      "owner": "P2-PG-APPR",
+      "variant": "1440",
+      "screenshot": "approach/1440.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 1440,
+        "content": 1440,
+        "height": 3526,
+        "previewNoticeHeight": 222.75,
+        "headerTop": 222.75,
+        "mainTop": 286.75
+      },
+      "tapTargets": {
+        "scanned": 21,
+        "failures": [
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "approach",
+      "path": "/approach/",
+      "owner": "P2-PG-APPR",
+      "variant": "375-reduced-motion",
+      "screenshot": "approach/375-reduced-motion.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 4775,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 849.8125
+      },
+      "tapTargets": {
+        "scanned": 17,
+        "failures": [
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": {
+          "hidden": true,
+          "restored": true
+        },
+        "pass": true
+      },
+      "motion": {
+        "reduced": true,
+        "activeNames": [],
+        "nonzeroTransitions": 0,
+        "scrollBehavior": "auto",
+        "reducedPaths": {
+          "count": 0,
+          "allDrawn": true
+        }
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "approach",
+      "path": "/approach/",
+      "owner": "P2-PG-APPR",
+      "variant": "375-no-js",
+      "screenshot": "approach/375-no-js.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 5079,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 1153.8125
+      },
+      "tapTargets": {
+        "scanned": 22,
+        "failures": [
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": {
+          "hidden": true,
+          "restored": true
+        },
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "why",
+      "path": "/why-it-matters/",
+      "owner": "P2-PG-WHY",
+      "variant": "320",
+      "screenshot": "why/320.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 320,
+        "content": 320,
+        "height": 5190,
+        "previewNoticeHeight": 913.78125,
+        "headerTop": 913.78125,
+        "mainTop": 977.78125
+      },
+      "tapTargets": {
+        "scanned": 13,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "why",
+      "path": "/why-it-matters/",
+      "owner": "P2-PG-WHY",
+      "variant": "375",
+      "screenshot": "why/375.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 4693,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 849.8125
+      },
+      "tapTargets": {
+        "scanned": 13,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "why",
+      "path": "/why-it-matters/",
+      "owner": "P2-PG-WHY",
+      "variant": "768",
+      "screenshot": "why/768.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 768,
+        "content": 768,
+        "height": 3329,
+        "previewNoticeHeight": 376.3125,
+        "headerTop": 376.3125,
+        "mainTop": 440.3125
+      },
+      "tapTargets": {
+        "scanned": 11,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "why",
+      "path": "/why-it-matters/",
+      "owner": "P2-PG-WHY",
+      "variant": "1024",
+      "screenshot": "why/1024.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 1024,
+        "content": 1024,
+        "height": 3243,
+        "previewNoticeHeight": 299.53125,
+        "headerTop": 299.53125,
+        "mainTop": 363.53125
+      },
+      "tapTargets": {
+        "scanned": 17,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "why",
+      "path": "/why-it-matters/",
+      "owner": "P2-PG-WHY",
+      "variant": "1440",
+      "screenshot": "why/1440.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 1440,
+        "content": 1440,
+        "height": 3411,
+        "previewNoticeHeight": 222.75,
+        "headerTop": 222.75,
+        "mainTop": 286.75
+      },
+      "tapTargets": {
+        "scanned": 17,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "why",
+      "path": "/why-it-matters/",
+      "owner": "P2-PG-WHY",
+      "variant": "375-reduced-motion",
+      "screenshot": "why/375-reduced-motion.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 4693,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 849.8125
+      },
+      "tapTargets": {
+        "scanned": 13,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": true,
+        "activeNames": [],
+        "nonzeroTransitions": 0,
+        "scrollBehavior": "auto",
+        "reducedPaths": {
+          "count": 0,
+          "allDrawn": true
+        }
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "why",
+      "path": "/why-it-matters/",
+      "owner": "P2-PG-WHY",
+      "variant": "375-no-js",
+      "screenshot": "why/375-no-js.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 4997,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 1153.8125
+      },
+      "tapTargets": {
+        "scanned": 18,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "involved",
+      "path": "/get-involved/",
+      "owner": "P2-PG-INV",
+      "variant": "320",
+      "screenshot": "involved/320.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 320,
+        "content": 320,
+        "height": 6013,
+        "previewNoticeHeight": 913.78125,
+        "headerTop": 913.78125,
+        "mainTop": 977.78125
+      },
+      "tapTargets": {
+        "scanned": 33,
+        "failures": [
+          {
+            "owner": "P2-PG-INV",
+            "target": "Volunteer",
+            "element": "a",
+            "href": "#volunteer",
+            "width": 75.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Partner with us",
+            "element": "a",
+            "href": "#partner",
+            "width": 119.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Donate",
+            "element": "a",
+            "href": "#donate",
+            "width": 56.5,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Stay connected",
+            "element": "a",
+            "href": "#stay-connected",
+            "width": 120.8,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Join the email list",
+            "element": "a",
+            "href": "/get-involved/#stay-connected",
+            "width": 141.2,
+            "height": 24,
+            "inline": true
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "involved",
+      "path": "/get-involved/",
+      "owner": "P2-PG-INV",
+      "variant": "375",
+      "screenshot": "involved/375.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 5688,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 849.8125
+      },
+      "tapTargets": {
+        "scanned": 33,
+        "failures": [
+          {
+            "owner": "P2-PG-INV",
+            "target": "Volunteer",
+            "element": "a",
+            "href": "#volunteer",
+            "width": 75.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Partner with us",
+            "element": "a",
+            "href": "#partner",
+            "width": 119.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Donate",
+            "element": "a",
+            "href": "#donate",
+            "width": 56.5,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Stay connected",
+            "element": "a",
+            "href": "#stay-connected",
+            "width": 120.8,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "involved",
+      "path": "/get-involved/",
+      "owner": "P2-PG-INV",
+      "variant": "768",
+      "screenshot": "involved/768.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 768,
+        "content": 768,
+        "height": 5410,
+        "previewNoticeHeight": 376.3125,
+        "headerTop": 376.3125,
+        "mainTop": 440.3125
+      },
+      "tapTargets": {
+        "scanned": 33,
+        "failures": [
+          {
+            "owner": "P2-PG-INV",
+            "target": "Volunteer",
+            "element": "a",
+            "href": "#volunteer",
+            "width": 75.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Partner with us",
+            "element": "a",
+            "href": "#partner",
+            "width": 119.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Donate",
+            "element": "a",
+            "href": "#donate",
+            "width": 56.5,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Stay connected",
+            "element": "a",
+            "href": "#stay-connected",
+            "width": 120.8,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Join the email list",
+            "element": "a",
+            "href": "/get-involved/#stay-connected",
+            "width": 141.2,
+            "height": 24,
+            "inline": true
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "involved",
+      "path": "/get-involved/",
+      "owner": "P2-PG-INV",
+      "variant": "1024",
+      "screenshot": "involved/1024.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 1024,
+        "content": 1024,
+        "height": 3882,
+        "previewNoticeHeight": 299.53125,
+        "headerTop": 299.53125,
+        "mainTop": 363.53125
+      },
+      "tapTargets": {
+        "scanned": 39,
+        "failures": [
+          {
+            "owner": "P2-PG-INV",
+            "target": "Volunteer",
+            "element": "a",
+            "href": "#volunteer",
+            "width": 75.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Partner with us",
+            "element": "a",
+            "href": "#partner",
+            "width": 119.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Donate",
+            "element": "a",
+            "href": "#donate",
+            "width": 56.5,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Stay connected",
+            "element": "a",
+            "href": "#stay-connected",
+            "width": 120.8,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Join the email list",
+            "element": "a",
+            "href": "/get-involved/#stay-connected",
+            "width": 141.2,
+            "height": 24,
+            "inline": true
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "involved",
+      "path": "/get-involved/",
+      "owner": "P2-PG-INV",
+      "variant": "1440",
+      "screenshot": "involved/1440.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 1440,
+        "content": 1440,
+        "height": 3981,
+        "previewNoticeHeight": 222.75,
+        "headerTop": 222.75,
+        "mainTop": 286.75
+      },
+      "tapTargets": {
+        "scanned": 39,
+        "failures": [
+          {
+            "owner": "P2-PG-INV",
+            "target": "Volunteer",
+            "element": "a",
+            "href": "#volunteer",
+            "width": 75.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Partner with us",
+            "element": "a",
+            "href": "#partner",
+            "width": 119.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Donate",
+            "element": "a",
+            "href": "#donate",
+            "width": 56.5,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Stay connected",
+            "element": "a",
+            "href": "#stay-connected",
+            "width": 120.8,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Join the email list",
+            "element": "a",
+            "href": "/get-involved/#stay-connected",
+            "width": 141.2,
+            "height": 24,
+            "inline": true
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "involved",
+      "path": "/get-involved/",
+      "owner": "P2-PG-INV",
+      "variant": "375-reduced-motion",
+      "screenshot": "involved/375-reduced-motion.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 5688,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 849.8125
+      },
+      "tapTargets": {
+        "scanned": 33,
+        "failures": [
+          {
+            "owner": "P2-PG-INV",
+            "target": "Volunteer",
+            "element": "a",
+            "href": "#volunteer",
+            "width": 75.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Partner with us",
+            "element": "a",
+            "href": "#partner",
+            "width": 119.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Donate",
+            "element": "a",
+            "href": "#donate",
+            "width": 56.5,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Stay connected",
+            "element": "a",
+            "href": "#stay-connected",
+            "width": 120.8,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": true,
+        "activeNames": [],
+        "nonzeroTransitions": 0,
+        "scrollBehavior": "auto",
+        "reducedPaths": {
+          "count": 0,
+          "allDrawn": true
+        }
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "involved",
+      "path": "/get-involved/",
+      "owner": "P2-PG-INV",
+      "variant": "375-no-js",
+      "screenshot": "involved/375-no-js.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 6042,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 1203.40625
+      },
+      "tapTargets": {
+        "scanned": 39,
+        "failures": [
+          {
+            "owner": "P2-PG-INV",
+            "target": "Volunteer",
+            "element": "a",
+            "href": "#volunteer",
+            "width": 75.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Partner with us",
+            "element": "a",
+            "href": "#partner",
+            "width": 119.3,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Donate",
+            "element": "a",
+            "href": "#donate",
+            "width": 56.5,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-PG-INV",
+            "target": "Stay connected",
+            "element": "a",
+            "href": "#stay-connected",
+            "width": 120.8,
+            "height": 24,
+            "inline": false
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          },
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "contact",
+      "path": "/contact/",
+      "owner": "P2-PG-CON",
+      "variant": "320",
+      "screenshot": "contact/320.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 320,
+        "content": 320,
+        "height": 3829,
+        "previewNoticeHeight": 913.78125,
+        "headerTop": 913.78125,
+        "mainTop": 977.78125
+      },
+      "tapTargets": {
+        "scanned": 16,
+        "failures": [
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "contact",
+      "path": "/contact/",
+      "owner": "P2-PG-CON",
+      "variant": "375",
+      "screenshot": "contact/375.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 3540,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 849.8125
+      },
+      "tapTargets": {
+        "scanned": 16,
+        "failures": [
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "contact",
+      "path": "/contact/",
+      "owner": "P2-PG-CON",
+      "variant": "768",
+      "screenshot": "contact/768.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 768,
+        "content": 768,
+        "height": 2795,
+        "previewNoticeHeight": 376.3125,
+        "headerTop": 376.3125,
+        "mainTop": 440.3125
+      },
+      "tapTargets": {
+        "scanned": 16,
+        "failures": [
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "contact",
+      "path": "/contact/",
+      "owner": "P2-PG-CON",
+      "variant": "1024",
+      "screenshot": "contact/1024.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 1024,
+        "content": 1024,
+        "height": 2011,
+        "previewNoticeHeight": 299.53125,
+        "headerTop": 299.53125,
+        "mainTop": 363.53125
+      },
+      "tapTargets": {
+        "scanned": 22,
+        "failures": [
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "contact",
+      "path": "/contact/",
+      "owner": "P2-PG-CON",
+      "variant": "1440",
+      "screenshot": "contact/1440.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 1440,
+        "content": 1440,
+        "height": 1978,
+        "previewNoticeHeight": 222.75,
+        "headerTop": 222.75,
+        "mainTop": 286.75
+      },
+      "tapTargets": {
+        "scanned": 22,
+        "failures": [
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "contact",
+      "path": "/contact/",
+      "owner": "P2-PG-CON",
+      "variant": "375-reduced-motion",
+      "screenshot": "contact/375-reduced-motion.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 3540,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 849.8125
+      },
+      "tapTargets": {
+        "scanned": 16,
+        "failures": [
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": true,
+        "activeNames": [],
+        "nonzeroTransitions": 0,
+        "scrollBehavior": "auto",
+        "reducedPaths": {
+          "count": 0,
+          "allDrawn": true
+        }
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "contact",
+      "path": "/contact/",
+      "owner": "P2-PG-CON",
+      "variant": "375-no-js",
+      "screenshot": "contact/375-no-js.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 3894,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 1203.40625
+      },
+      "tapTargets": {
+        "scanned": 22,
+        "failures": [
+          {
+            "owner": "P2-CMP-06",
+            "target": "Privacy",
+            "element": "a",
+            "href": "/privacy/",
+            "width": 50.1,
+            "height": 21,
+            "inline": true
+          }
+        ]
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "privacy",
+      "path": "/privacy/",
+      "owner": "P2-PG-LEGAL",
+      "variant": "320",
+      "screenshot": "privacy/320.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 320,
+        "content": 320,
+        "height": 4092,
+        "previewNoticeHeight": 913.78125,
+        "headerTop": 913.78125,
+        "mainTop": 977.78125
+      },
+      "tapTargets": {
+        "scanned": 12,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "privacy",
+      "path": "/privacy/",
+      "owner": "P2-PG-LEGAL",
+      "variant": "375",
+      "screenshot": "privacy/375.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 3798,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 849.8125
+      },
+      "tapTargets": {
+        "scanned": 12,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "privacy",
+      "path": "/privacy/",
+      "owner": "P2-PG-LEGAL",
+      "variant": "768",
+      "screenshot": "privacy/768.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 768,
+        "content": 768,
+        "height": 2986,
+        "previewNoticeHeight": 376.3125,
+        "headerTop": 376.3125,
+        "mainTop": 440.3125
+      },
+      "tapTargets": {
+        "scanned": 10,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "privacy",
+      "path": "/privacy/",
+      "owner": "P2-PG-LEGAL",
+      "variant": "1024",
+      "screenshot": "privacy/1024.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 1024,
+        "content": 1024,
+        "height": 2751,
+        "previewNoticeHeight": 299.53125,
+        "headerTop": 299.53125,
+        "mainTop": 363.53125
+      },
+      "tapTargets": {
+        "scanned": 16,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "privacy",
+      "path": "/privacy/",
+      "owner": "P2-PG-LEGAL",
+      "variant": "1440",
+      "screenshot": "privacy/1440.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 1440,
+        "content": 1440,
+        "height": 2729,
+        "previewNoticeHeight": 222.75,
+        "headerTop": 222.75,
+        "mainTop": 286.75
+      },
+      "tapTargets": {
+        "scanned": 16,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "privacy",
+      "path": "/privacy/",
+      "owner": "P2-PG-LEGAL",
+      "variant": "375-reduced-motion",
+      "screenshot": "privacy/375-reduced-motion.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 3798,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 849.8125
+      },
+      "tapTargets": {
+        "scanned": 12,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": true,
+        "activeNames": [],
+        "nonzeroTransitions": 0,
+        "scrollBehavior": "auto",
+        "reducedPaths": {
+          "count": 0,
+          "allDrawn": true
+        }
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "privacy",
+      "path": "/privacy/",
+      "owner": "P2-PG-LEGAL",
+      "variant": "375-no-js",
+      "screenshot": "privacy/375-no-js.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 4102,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 1153.8125
+      },
+      "tapTargets": {
+        "scanned": 17,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "thanks",
+      "path": "/thanks/",
+      "owner": "P2-PG-LEGAL",
+      "variant": "320",
+      "screenshot": "thanks/320.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 320,
+        "content": 320,
+        "height": 2383,
+        "previewNoticeHeight": 913.78125,
+        "headerTop": 913.78125,
+        "mainTop": 977.78125
+      },
+      "tapTargets": {
+        "scanned": 11,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "thanks",
+      "path": "/thanks/",
+      "owner": "P2-PG-LEGAL",
+      "variant": "375",
+      "screenshot": "thanks/375.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 2175,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 849.8125
+      },
+      "tapTargets": {
+        "scanned": 11,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "thanks",
+      "path": "/thanks/",
+      "owner": "P2-PG-LEGAL",
+      "variant": "768",
+      "screenshot": "thanks/768.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 768,
+        "content": 768,
+        "height": 1501,
+        "previewNoticeHeight": 376.3125,
+        "headerTop": 376.3125,
+        "mainTop": 440.3125
+      },
+      "tapTargets": {
+        "scanned": 11,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "thanks",
+      "path": "/thanks/",
+      "owner": "P2-PG-LEGAL",
+      "variant": "1024",
+      "screenshot": "thanks/1024.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 1024,
+        "content": 1024,
+        "height": 1312,
+        "previewNoticeHeight": 299.53125,
+        "headerTop": 299.53125,
+        "mainTop": 363.53125
+      },
+      "tapTargets": {
+        "scanned": 17,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "thanks",
+      "path": "/thanks/",
+      "owner": "P2-PG-LEGAL",
+      "variant": "1440",
+      "screenshot": "thanks/1440.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 1440,
+        "content": 1440,
+        "height": 1289,
+        "previewNoticeHeight": 222.75,
+        "headerTop": 222.75,
+        "mainTop": 286.75
+      },
+      "tapTargets": {
+        "scanned": 17,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "thanks",
+      "path": "/thanks/",
+      "owner": "P2-PG-LEGAL",
+      "variant": "375-reduced-motion",
+      "screenshot": "thanks/375-reduced-motion.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 2175,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 849.8125
+      },
+      "tapTargets": {
+        "scanned": 11,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": true,
+        "activeNames": [],
+        "nonzeroTransitions": 0,
+        "scrollBehavior": "auto",
+        "reducedPaths": {
+          "count": 2,
+          "allDrawn": true
+        }
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "thanks",
+      "path": "/thanks/",
+      "owner": "P2-PG-LEGAL",
+      "variant": "375-no-js",
+      "screenshot": "thanks/375-no-js.png",
+      "status": 200,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 2529,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 1203.40625
+      },
+      "tapTargets": {
+        "scanned": 17,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "404",
+      "path": "/404",
+      "owner": "P2-PG-LEGAL",
+      "variant": "320",
+      "screenshot": "404/320.png",
+      "status": 404,
+      "dimensions": {
+        "viewport": 320,
+        "content": 320,
+        "height": 2549,
+        "previewNoticeHeight": 913.78125,
+        "headerTop": 913.78125,
+        "mainTop": 977.78125
+      },
+      "tapTargets": {
+        "scanned": 14,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "404",
+      "path": "/404",
+      "owner": "P2-PG-LEGAL",
+      "variant": "375",
+      "screenshot": "404/375.png",
+      "status": 404,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 2308,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 849.8125
+      },
+      "tapTargets": {
+        "scanned": 14,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "404",
+      "path": "/404",
+      "owner": "P2-PG-LEGAL",
+      "variant": "768",
+      "screenshot": "404/768.png",
+      "status": 404,
+      "dimensions": {
+        "viewport": 768,
+        "content": 768,
+        "height": 1501,
+        "previewNoticeHeight": 376.3125,
+        "headerTop": 376.3125,
+        "mainTop": 440.3125
+      },
+      "tapTargets": {
+        "scanned": 12,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "404",
+      "path": "/404",
+      "owner": "P2-PG-LEGAL",
+      "variant": "1024",
+      "screenshot": "404/1024.png",
+      "status": 404,
+      "dimensions": {
+        "viewport": 1024,
+        "content": 1024,
+        "height": 1312,
+        "previewNoticeHeight": 299.53125,
+        "headerTop": 299.53125,
+        "mainTop": 363.53125
+      },
+      "tapTargets": {
+        "scanned": 18,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "404",
+      "path": "/404",
+      "owner": "P2-PG-LEGAL",
+      "variant": "1440",
+      "screenshot": "404/1440.png",
+      "status": 404,
+      "dimensions": {
+        "viewport": 1440,
+        "content": 1440,
+        "height": 1289,
+        "previewNoticeHeight": 222.75,
+        "headerTop": 222.75,
+        "mainTop": 286.75
+      },
+      "tapTargets": {
+        "scanned": 18,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": false,
+        "visible": false,
+        "links": 0,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "404",
+      "path": "/404",
+      "owner": "P2-PG-LEGAL",
+      "variant": "375-reduced-motion",
+      "screenshot": "404/375-reduced-motion.png",
+      "status": 404,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 2308,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 849.8125
+      },
+      "tapTargets": {
+        "scanned": 14,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": true,
+        "activeNames": [],
+        "nonzeroTransitions": 0,
+        "scrollBehavior": "auto",
+        "reducedPaths": {
+          "count": 2,
+          "allDrawn": true
+        }
+      },
+      "requestFailures": []
+    },
+    {
+      "page": "404",
+      "path": "/404",
+      "owner": "P2-PG-LEGAL",
+      "variant": "375-no-js",
+      "screenshot": "404/375-no-js.png",
+      "status": 404,
+      "dimensions": {
+        "viewport": 375,
+        "content": 375,
+        "height": 2612,
+        "previewNoticeHeight": 785.8125,
+        "headerTop": 785.8125,
+        "mainTop": 1153.8125
+      },
+      "tapTargets": {
+        "scanned": 19,
+        "failures": []
+      },
+      "cta": {
+        "owner": "P2-CMP-01",
+        "expected": true,
+        "visible": true,
+        "links": 2,
+        "fieldFocus": null,
+        "pass": true
+      },
+      "motion": {
+        "reduced": false,
+        "activeNames": [],
+        "nonzeroTransitions": null,
+        "scrollBehavior": "smooth",
+        "reducedPaths": null
+      },
+      "requestFailures": []
+    }
+  ]
+}

@@ -30,15 +30,41 @@ const names = [
 ] satisfies IconName[];
 ---
 
-<ul>
+<ul class="icon-grid">
   {names.map((name) => (
     <li>
-      <Icon
-        name={name}
-        size={name === 'calendar' ? 'l' : name === 'external' ? 's' : 'm'}
-        label={name === 'calendar' ? ui('Calendar') : undefined}
-      />
+      <span class="icon-sizes">
+        <Icon name={name} size="l" />
+        <Icon name={name} />
+        <Icon
+          name={name}
+          size="s"
+          label={name === 'calendar' ? ui('Calendar') : undefined}
+        />
+      </span>
       <code>{name}</code>
     </li>
   ))}
 </ul>
+
+<style>
+  /* Every name at l (32), m (24), and s (20) on one baseline. */
+  .icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: var(--space-s);
+    padding: 0;
+    list-style: none;
+  }
+
+  .icon-grid li {
+    display: grid;
+    gap: var(--space-3xs);
+  }
+
+  .icon-sizes {
+    display: flex;
+    align-items: end;
+    gap: var(--space-s);
+  }
+</style>

@@ -14,3 +14,15 @@ import { ui } from '../../content/helpers';
   {ui('Example email link')}
 </ExternalLink>
 <ExternalLink href="tel:+12025550100">{ui('Example phone link')}</ExternalLink>
+<p class="external-narrow">
+  <ExternalLink href={integrations.dppLocator.url}>
+    {ui('Find a CDC-recognized program near you')}
+  </ExternalLink>
+</p>
+
+<style>
+  /* Narrow column: the icon must stay with "you", never on a line alone. */
+  .external-narrow {
+    max-inline-size: 14ch;
+  }
+</style>

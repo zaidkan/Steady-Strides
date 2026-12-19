@@ -50,7 +50,7 @@ const config = {
       </label>
     </p>
     <div class="form-error" data-form-summary role="alert" tabindex="-1" hidden>
-      <p>
+      <p class="error-heading">
         <Icon name="alert" size="s" /> <strong>{forms.ui.errorSummary}</strong>
       </p>
       <ul></ul>
@@ -59,7 +59,7 @@ const config = {
       <FormField field={field} idPrefix={idPrefix} />
     ))}
     <div class="form-error" data-form-failure role="alert" tabindex="-1" hidden>
-      <p>
+      <p class="error-heading">
         <Icon name="alert" size="s" /> <strong>{schema.error.heading}</strong>
       </p>
       <p>{schema.error.body}</p>
@@ -69,7 +69,7 @@ const config = {
       <Button variant="primary" type="submit">
         {schema.submit}
       </Button>
-      <p>
+      <p class="privacy-note">
         {forms.ui.privacy.text}{' '}
         <a href={href('privacy')}>{forms.ui.privacy.label}</a>
       </p>
@@ -81,8 +81,11 @@ const config = {
       class="visually-hidden"
     ></div>
   </form>
-  <div data-form-success hidden>
-    <h3 tabindex="-1">{schema.success.heading}</h3>
+  <div class="form-success" data-form-success hidden>
+    <div class="success-head">
+      <Icon name="check" />
+      <h3 tabindex="-1">{schema.success.heading}</h3>
+    </div>
     <p>{schema.success.body}</p>
   </div>
 </div>
@@ -93,6 +96,8 @@ const config = {
 </script>
 
 <style>
+  /* Visual spec §3 Form: fields in a .stack (24), submit left-aligned (full
+     width below 30em), summary and failure with a 2px error left rule. */
   .netlify-form {
     max-inline-size: var(--measure);
   }
@@ -102,14 +107,90 @@ const config = {
   }
 
   .form-error {
-    padding: var(--space-s);
-    border: 2px solid var(--error);
+    display: grid;
+    gap: var(--space-2xs);
+    padding: var(--space-m);
+    border-inline-start: 2px solid var(--error);
+  }
+
+  .form-error[hidden] {
+    display: none;
+  }
+
+  .error-heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
     color: var(--error);
+    font-size: var(--step-1);
+  }
+
+  .error-heading :global(svg) {
+    flex: none;
+  }
+
+  .form-error ul {
+    margin: 0;
+    padding-inline-start: var(--space-m);
   }
 
   .form-actions {
     display: grid;
     justify-items: start;
+    gap: var(--space-xs);
+  }
+
+  .privacy-note {
+    color: var(--text-soft);
+    font-size: var(--step--1);
+  }
+
+  @media (width < 30em) {
+    .form-actions :global(.button) {
+      inline-size: 100%;
+    }
+  }
+
+  .success-head {
+    display: flex;
+    align-items: center;
     gap: var(--space-2xs);
+  }
+
+  .success-head :global(svg) {
+    flex: none;
+    color: var(--success);
+  }
+
+  .form-success p {
+    margin-block-start: var(--space-2xs);
+  }
+
+  /* Design §4.2 item 5: the success block fades in (≤ 150ms) and the check
+     draws once (≤ 300ms). Base state is drawn; reduced motion = instant. */
+  @media (prefers-reduced-motion: no-preference) {
+    .form-success:not([hidden]) {
+      animation: form-fade-in var(--dur-fast) linear both;
+    }
+
+    .form-success:not([hidden]) :global(svg path) {
+      stroke-dasharray: 24;
+      animation: check-draw 300ms var(--ease-out) both;
+    }
+  }
+
+  @keyframes form-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes check-draw {
+    from {
+      stroke-dashoffset: 24;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
   }
 </style>

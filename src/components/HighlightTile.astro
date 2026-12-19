@@ -12,16 +12,28 @@ export interface Props {
 const { icon, title, body } = Astro.props;
 ---
 
-<li class="stack">
-  <Icon name={icon} />
+<li class="highlight">
+  <Icon name={icon} size="l" />
   <h3>{title}</h3>
   <p>{body}</p>
 </li>
 
 <style>
-  li {
-    gap: var(--space-2xs);
+  /* Visual spec §3: icon l (32px) in navy, no circle; h3 --step-1; body
+     --step-0. No border, no background: the composition is icon-on-top. */
+  .highlight {
+    display: grid;
+    align-content: start;
+    gap: var(--space-xs);
     min-inline-size: 0;
     overflow-wrap: anywhere;
+  }
+
+  .highlight :global(svg) {
+    color: var(--text);
+  }
+
+  h3 {
+    font-size: var(--step-1);
   }
 </style>

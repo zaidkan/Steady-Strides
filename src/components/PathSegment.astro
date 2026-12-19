@@ -3,4 +3,163 @@ export interface Props {
   variant: 'hero' | 'to-left' | 'to-right' | 'end';
   class?: string;
 }
+
+const { variant, class: className } = Astro.props;
+
+// Design §4.1 scope: only Home animates (the dev gallery too, to review it).
+// Thanks and 404 use a static `end` mark.
+const path = Astro.url.pathname;
+const motion = path === '/' || path.startsWith('/dev/');
+
+// Two strands traced from the logo mark's S-curve (design §4.1): navy is
+// Steady Strides, gold is the community. Gold joins partway, as in the mark,
+// and runs 12–16 units outside the navy. Connectors stretch to the section
+// width (preserveAspectRatio="none"); their strands run mostly horizontally,
+// so the gap between them scales with the section padding, not the width.
+const geometry = {
+  hero: {
+    viewBox: '0 0 400 300',
+    fit: 'xMidYMid meet',
+    navy: 'M400 48C330 8 200 14 196 78C192 140 318 142 320 206C322 258 262 286 200 300',
+    gold: 'M236 112C270 140 334 150 336 206C338 266 272 292 214 300',
+  },
+  'to-left': {
+    viewBox: '0 0 1000 120',
+    fit: 'none',
+    navy: 'M700 0C700 44 650 60 540 60C400 60 330 44 200 52C100 58 40 76 40 120',
+    gold: 'M620 76C590 76 570 76 540 76C400 76 330 60 200 68C112 74 56 90 56 120',
+  },
+  'to-right': {
+    viewBox: '0 0 1000 120',
+    fit: 'none',
+    navy: 'M300 0C300 44 350 60 460 60C600 60 670 44 800 52C900 58 960 76 960 120',
+    gold: 'M380 76C410 76 430 76 460 76C600 76 670 60 800 68C888 74 944 90 944 120',
+  },
+  end: {
+    viewBox: '0 0 400 160',
+    fit: 'xMidYMid meet',
+    navy: 'M360 0C360 70 300 96 200 100C130 103 80 104 40 104',
+    gold: 'M372 30C368 92 304 114 204 116C140 118 100 118 72 118',
+  },
+}[variant];
 ---
+
+<svg
+  class:list={['path', className]}
+  data-variant={variant}
+  data-motion={motion ? 'on' : undefined}
+  viewBox={geometry.viewBox}
+  preserveAspectRatio={geometry.fit}
+  aria-hidden="true"
+  focusable="false"
+>
+  <path class="strand navy" d={geometry.navy} pathLength="1"></path>
+  <path class="strand gold" d={geometry.gold} pathLength="1"></path>
+</svg>
+
+<style>
+  /* Base state is fully drawn: no-animation, reduced-motion, print, and
+     screenshots all see the complete path. Undrawn exists only in keyframes. */
+  .path {
+    display: block;
+    overflow: visible;
+  }
+
+  .strand {
+    fill: none;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .navy {
+    stroke: var(--color-navy);
+    stroke-width: 3px;
+  }
+
+  .gold {
+    stroke: var(--accent);
+    stroke-width: 2px;
+  }
+
+  /* Sizes. Every box is sized before paint (CLS 0). */
+  .path[data-variant='hero'] {
+    inline-size: 100%;
+    max-inline-size: 12rem;
+    aspect-ratio: 4 / 3;
+    margin-inline-start: auto;
+  }
+
+  .path[data-variant='to-left'],
+  .path[data-variant='to-right'] {
+    inline-size: 100%;
+    block-size: var(--section-pad);
+  }
+
+  .path[data-variant='end'] {
+    inline-size: min(100%, 12rem);
+    aspect-ratio: 5 / 2;
+  }
+
+  @media (min-width: 48em) {
+    .path[data-variant='hero'] {
+      max-inline-size: 28rem;
+    }
+  }
+
+  @keyframes path-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* §4.2 item 1: the hero draws once on load. */
+  @media (prefers-reduced-motion: no-preference) {
+    .path[data-motion][data-variant='hero'] .strand {
+      animation: path-draw var(--dur-path) var(--ease-out) both;
+    }
+
+    .path[data-motion][data-variant='hero'] .gold {
+      animation-delay: 150ms;
+    }
+  }
+
+  /* §4.2 item 2: connectors draw with scroll. Unsupported browsers keep the
+     drawn base state. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .path[data-motion]:not([data-variant='hero']) {
+        view-timeline: --path-segment block;
+      }
+
+      .path[data-motion]:not([data-variant='hero']) .strand {
+        /* Longhands only: a minifier folds animation + animation-timeline
+           into one shorthand, which Chrome rejects. */
+        animation-name: path-draw;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --path-segment;
+        animation-range: entry 10% cover 45%;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .path * {
+      animation: none !important;
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @media print {
+    .path * {
+      animation: none !important;
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

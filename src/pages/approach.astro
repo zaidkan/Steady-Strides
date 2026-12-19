@@ -27,13 +27,13 @@ const formatDate = new Intl.DateTimeFormat('en-US', {
   <Section width="prose">
     <div class="stack">
       <h1>{approach.h1}</h1>
-      <p>{approach.intro}</p>
+      <p class="lead">{approach.intro}</p>
       {heroPhoto ? (
         <Img
           src={heroPhoto.src}
           alt={heroPhoto.alt}
           credit={heroPhoto.credit}
-          sizes="(min-width: 48em) 34rem, 100vw"
+          sizes="(min-width: 48em) 43rem, 100vw"
           aspect="3/2"
           loading="eager"
         />
@@ -63,11 +63,11 @@ const formatDate = new Intl.DateTimeFormat('en-US', {
         <EmailSignup idPrefix="upcoming-signup" />
       </>
     ) : (
-      <ul class="stack">
+      <ul class="stack stack-l">
         {events.map((event) => (
           <li>
             <h3>{event.title}</h3>
-            <p>
+            <p class="event-date">
               {[
                 <time datetime={event.date}>
                   {formatDate.format(new Date(event.date))}
@@ -92,20 +92,57 @@ const formatDate = new Intl.DateTimeFormat('en-US', {
     )}
   </Section>
 
-  <Section id="check-your-risk" heading={tools.heading} width="prose">
-    <div class="stack">
+  <Section
+    id="check-your-risk"
+    heading={tools.heading}
+    width="prose"
+    class="tools"
+  >
+    <div class="stack stack-l">
       <HealthAction id="approach-risk-test" {...tools.riskTest} />
       <HealthAction id="approach-dpp-locator" {...tools.dppLocator} />
     </div>
   </Section>
 
-  <Section id="health-information" width="prose">
-    <HealthDisclaimer variant="full" />
+  <Section id="health-information" width="prose" class="health-info">
+    <div class="disclaimer-rule">
+      <HealthDisclaimer variant="full" />
+    </div>
   </Section>
 
-  <Section width="prose">
+  <Section width="prose" class="next-step">
     <Button variant="primary" href={nextStep.href}>
       {nextStep.label}
     </Button>
   </Section>
 </BaseLayout>
+
+<style>
+  /* Visual spec §2.3 Our Approach. Layout only. */
+
+  /* Event date line, quieter than the title (events list, when present). */
+  .event-date {
+    color: var(--text-soft);
+  }
+
+  /* The tools and the disclaimer that qualifies them read as one unit:
+     the disclaimer is a quiet, legible block under a 1px rule, not a band
+     of its own. */
+  :global(.section.tools[data-tone]) {
+    padding-block-end: var(--space-xl);
+  }
+
+  :global(.section.health-info[data-tone]) {
+    padding-block-start: 0;
+  }
+
+  /* One section-pad (not two) between the disclaimer and the next step. */
+  :global(.section.next-step[data-tone]) {
+    padding-block-start: 0;
+  }
+
+  .disclaimer-rule {
+    padding-block-start: var(--space-l);
+    border-block-start: 1px solid var(--border);
+  }
+</style>

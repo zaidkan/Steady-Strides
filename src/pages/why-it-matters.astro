@@ -38,7 +38,7 @@ const jsonLd = [
   <Section width="prose">
     <div class="stack">
       <h1>{why.h1}</h1>
-      <p>{why.intro}</p>
+      <p class="lead">{why.intro}</p>
       {showClaims && (
         <p>
           {claims.map((claim, i) => (
@@ -68,7 +68,7 @@ const jsonLd = [
     heading={hitHardest.heading}
     width="prose"
   >
-    <ul>
+    <ul data-gap="s">
       {hitHardest.items.map((item) => (
         <li>{item}</li>
       ))}
@@ -97,7 +97,12 @@ const jsonLd = [
   </Section>
 
   {showSources && (
-    <Section id="sources" heading={why.sourcesHeading} width="prose">
+    <Section
+      id="sources"
+      heading={why.sourcesHeading}
+      width="prose"
+      class="sources"
+    >
       {hasSources ? (
         <SourceList index={index} headingId="sources-heading" />
       ) : (
@@ -106,3 +111,33 @@ const jsonLd = [
     </Section>
   )}
 </BaseLayout>
+
+<style>
+  /* Visual spec §2.4: a long-form reading page, prose width throughout
+     except the callout. Statistics are never decorated (AV-23/25): claims
+     stay plain body text. Layout only. */
+
+  /* Who is hit hardest: full sentences, so a calmer --space-s between
+     items. A data attribute, not a class, so the list keeps its bullets. */
+  ul[data-gap='s'] > li + li {
+    margin-block-start: var(--space-s);
+  }
+
+  /* Sources: a quieter reference block. The 1px rule spans the text
+     column (not the padded container) and is the divider from the next
+     steps, so the section needs no top padding of its own. */
+  :global(.section.sources[data-tone]) {
+    padding-block-start: 0;
+  }
+
+  :global(.section.sources[data-tone] > .container::before) {
+    content: '';
+    display: block;
+    margin-block-end: var(--space-l);
+    border-block-start: 1px solid var(--border);
+  }
+
+  :global(.section.sources[data-tone] h2) {
+    font-size: var(--step-1);
+  }
+</style>

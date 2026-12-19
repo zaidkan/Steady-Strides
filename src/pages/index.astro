@@ -7,53 +7,66 @@ import EmailSignup from '../components/EmailSignup.astro';
 import HealthAction from '../components/HealthAction.astro';
 import HighlightList from '../components/HighlightList.astro';
 import Img from '../components/Img.astro';
+import PathSegment from '../components/PathSegment.astro';
 import Section from '../components/Section.astro';
 import { home, homeSlots } from '../content/pages/home';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { IS_PRODUCTION } from '../lib/env';
 import { websiteSchema } from '../lib/seo';
 
 const { hero, whoWeAre, highlights, callout, riskCheck, joinUs } = home;
 const heroPhoto = hero.image ? photos[hero.image] : null;
 const joinPhoto = photos.homeJoin;
+// Two columns only when something fills the right one (photo or preview slot).
+const joinSplit = Boolean(joinPhoto) || !IS_PRODUCTION;
 ---
 
 <BaseLayout routeId="home" seo={home.seo} jsonLd={[websiteSchema()]}>
-  <Section>
-    <div class="stack">
-      <h1>{hero.headline}</h1>
-      <p>{hero.sub}</p>
-      <div class="cluster">
-        <Button variant="primary" href={hero.primary.href}>
-          {hero.primary.label}
-        </Button>
-        <Button variant="secondary" href={hero.secondary.href}>
-          {hero.secondary.label}
-        </Button>
+  <Section class="home-hero">
+    <div class="split split-wide-start hero-split">
+      <div class="stack hero-copy">
+        <h1>{hero.headline}</h1>
+        <p class="lead">{hero.sub}</p>
+        <div class="cluster hero-ctas">
+          <Button variant="primary" href={hero.primary.href}>
+            {hero.primary.label}
+          </Button>
+          <Button variant="secondary" href={hero.secondary.href}>
+            {hero.secondary.label}
+          </Button>
+        </div>
       </div>
       {heroPhoto ? (
         <Img
           src={heroPhoto.src}
           alt={heroPhoto.alt}
           credit={heroPhoto.credit}
-          sizes="(min-width: 72rem) 72rem, 100vw"
+          sizes="(min-width: 48em) 28rem, 100vw"
           aspect="3/2"
           loading="eager"
           fetchpriority="high"
         />
       ) : (
-        <ContentSlot
-          flag="OWNER-08"
-          kind="photo"
-          label={homeSlots.heroPhoto}
-          aspect="3/2"
-        />
+        <div class="stack hero-visual">
+          <PathSegment variant="hero" />
+          <ContentSlot
+            flag="OWNER-08"
+            kind="photo"
+            label={homeSlots.heroPhoto}
+            aspect="3/2"
+          />
+        </div>
       )}
     </div>
+    {heroPhoto && <PathSegment variant="hero" class="hero-path-bottom" />}
   </Section>
 
-  <Section id="who-we-are" heading={whoWeAre.heading} width="prose">
-    <p>{whoWeAre.body}</p>
+  <Section id="who-we-are" heading={whoWeAre.heading} class="path-host">
+    <p class="prose">{whoWeAre.body}</p>
     <HighlightList items={highlights} />
+    <div class="path-in">
+      <PathSegment variant="to-left" />
+    </div>
   </Section>
 
   <CalloutBanner text={callout} />
@@ -63,17 +76,25 @@ const joinPhoto = photos.homeJoin;
     tone="mist"
     heading={riskCheck.heading}
     width="prose"
+    class="path-host"
   >
     <p>{riskCheck.body}</p>
     <HealthAction id="home-risk-test" {...riskCheck.action} />
+    <div class="path-in">
+      <PathSegment variant="to-right" />
+    </div>
   </Section>
 
-  <Section id="join-us" heading={joinUs.heading} width="prose">
-    <p>{joinUs.body}</p>
+  <Section
+    id="join-us"
+    heading={joinUs.heading}
+    class={joinSplit ? 'path-host join-us' : 'path-host'}
+  >
+    <p class="prose">{joinUs.body}</p>
     <Button variant="primary" href={joinUs.cta.href}>
       {joinUs.cta.label}
     </Button>
-    <ul class="cluster">
+    <ul class="cluster join-links">
       {joinUs.links.map((link) => (
         <li>
           <a href={link.href}>{link.label}</a>
@@ -82,6 +103,7 @@ const joinPhoto = photos.homeJoin;
     </ul>
     {joinPhoto ? (
       <Img
+        class="join-photo"
         src={joinPhoto.src}
         alt={joinPhoto.alt}
         credit={joinPhoto.credit}
@@ -90,6 +112,7 @@ const joinPhoto = photos.homeJoin;
       />
     ) : (
       <ContentSlot
+        class="join-photo"
         flag="OWNER-08"
         kind="photo"
         label={homeSlots.joinPhoto}
@@ -103,5 +126,96 @@ const joinPhoto = photos.homeJoin;
       body={joinUs.signup.body}
       layout="inline"
     />
+    <div class="path-in path-end">
+      <PathSegment variant="end" />
+    </div>
   </Section>
 </BaseLayout>
+
+<style>
+  /* Visual spec §2.1 Home + §6/§9 path placement. Layout only. */
+  h1 {
+    font-size: var(--step-4);
+  }
+
+  /* Hero: text left (3fr), the path right (2fr) at md; 1 col below. */
+  .hero-split {
+    align-items: center;
+  }
+
+  @media (width < 30em) {
+    .hero-ctas > :global(*) {
+      flex: 1 1 100%;
+    }
+  }
+
+  .hero-visual {
+    align-items: stretch;
+  }
+
+  :global(.hero-path-bottom) {
+    margin-block-start: var(--space-l);
+  }
+
+  /* Connectors and end sit in the top padding of the section they enter
+     (§6: never touching text). They are the last child in the markup so
+     the heading rhythm is untouched, and are placed out of flow. */
+  :global(.path-host > .container) {
+    position: relative;
+  }
+
+  :global(.section > .container > .path-in) {
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline: var(--container-pad);
+    margin: 0;
+    pointer-events: none;
+  }
+
+  /* end: right side, as tall as the padding, width from its 5/2 box. */
+  :global(.section > .container > .path-end) {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  :global(.section > .container > .path-end > svg.path) {
+    inline-size: auto;
+    block-size: var(--section-pad);
+  }
+
+  .join-links a {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--tap-min);
+  }
+
+  /* Join us: two columns at md. Left = body, button, links, signup;
+     right = the photo, top-aligned with the heading. */
+  @media (min-width: 48em) {
+    :global(.join-us > .container) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-xl);
+      align-items: start;
+    }
+
+    :global(.join-us > .container > *) {
+      grid-column: 1;
+    }
+
+    :global(.join-us > .container > .join-photo) {
+      grid-column: 2;
+      grid-row: 1 / span 6;
+      margin-block-start: 0;
+    }
+
+    /* Out of flow: position against the whole container, not column 1. */
+    :global(.join-us > .container > .path-in) {
+      grid-column: auto;
+    }
+
+    :global(.join-us > .container > .button) {
+      justify-self: start;
+    }
+  }
+</style>

@@ -42,28 +42,38 @@ const Wrapper = credit ? 'figure' : 'div';
 </Wrapper>
 
 <style>
+  /* Visual spec §5 / design §4.3: radius-m, no border, shadow, or overlay. */
+  .responsive-image {
+    margin: 0;
+  }
+
   .responsive-image :global(img) {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: var(--image-aspect, auto);
+    border-radius: var(--radius-m);
     object-fit: cover;
   }
 
-  [data-aspect='3/2'] {
-    --image-aspect: 3 / 2;
+  /* Only override the ratio when one is asked for. Without it the browser
+     keeps the width/height attribute ratio, so the box is reserved before
+     the file loads (no layout shift). */
+  [data-aspect='3/2'] :global(img) {
+    aspect-ratio: 3 / 2;
   }
-  [data-aspect='4/3'] {
-    --image-aspect: 4 / 3;
+  [data-aspect='4/3'] :global(img) {
+    aspect-ratio: 4 / 3;
   }
-  [data-aspect='1/1'] {
-    --image-aspect: 1 / 1;
+  [data-aspect='1/1'] :global(img) {
+    aspect-ratio: 1 / 1;
   }
-  [data-aspect='16/9'] {
-    --image-aspect: 16 / 9;
+  [data-aspect='16/9'] :global(img) {
+    aspect-ratio: 16 / 9;
   }
 
   figcaption {
+    margin-block-start: var(--space-2xs);
+    color: var(--text-soft);
     font-size: var(--step--1);
   }
 </style>

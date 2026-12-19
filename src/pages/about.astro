@@ -18,6 +18,8 @@ const founder = aboutStoryCard.founder;
 const storyPhoto = photos.aboutStory;
 const showStory = story !== null || !IS_PRODUCTION;
 const showTeam = team.length > 0 || !IS_PRODUCTION;
+// Two columns only when something fills the photo column.
+const storySplit = Boolean(storyPhoto) || !IS_PRODUCTION;
 
 const org = new URL('/#organization', SITE_URL).href;
 const jsonLd = [
@@ -41,20 +43,30 @@ const jsonLd = [
 ---
 
 <BaseLayout routeId="about" seo={about.seo} jsonLd={jsonLd}>
-  <Section width="prose">
+  <Section width="prose" class="about-head">
     <h1>{about.h1}</h1>
   </Section>
 
-  <Section id="mission" heading={about.mission.heading} width="prose">
-    <p>{about.mission.body}</p>
+  <Section
+    id="mission"
+    heading={about.mission.heading}
+    width="prose"
+    class="mvp mvp-lead"
+  >
+    <p class="mission-body">{about.mission.body}</p>
   </Section>
 
-  <Section id="vision" heading={about.vision.heading} width="prose">
+  <Section id="vision" heading={about.vision.heading} width="prose" class="mvp">
     <p>{about.vision.body}</p>
   </Section>
 
-  <Section id="purpose" heading={about.purpose.heading} width="prose">
-    <p>{about.purpose.body}</p>
+  <Section
+    id="purpose"
+    heading={about.purpose.heading}
+    width="prose"
+    class="mvp"
+  >
+    <p class="purpose-body">{about.purpose.body}</p>
   </Section>
 
   <Section
@@ -71,34 +83,36 @@ const jsonLd = [
   </Section>
 
   {showStory && (
-    <Section id="our-story" heading={about.storyHeading} width="prose">
-      <div class="stack">
-        {story ? (
-          <p>{story}</p>
-        ) : (
-          <ContentSlot
-            flag="OWNER-06"
-            kind="text"
-            label={aboutSlots.storyText}
-          />
-        )}
-        {founder ? (
-          <p>
-            {founder.name}, {founder.title}
-          </p>
-        ) : (
-          <ContentSlot
-            flag="OWNER-06"
-            kind="text"
-            label={aboutSlots.founderLine}
-          />
-        )}
+    <Section id="our-story" heading={about.storyHeading}>
+      <div class:list={[{ split: storySplit, 'split-wide-start': storySplit }]}>
+        <div class="stack prose">
+          {story ? (
+            <p>{story}</p>
+          ) : (
+            <ContentSlot
+              flag="OWNER-06"
+              kind="text"
+              label={aboutSlots.storyText}
+            />
+          )}
+          {founder ? (
+            <p class="founder-line">
+              {founder.name}, {founder.title}
+            </p>
+          ) : (
+            <ContentSlot
+              flag="OWNER-06"
+              kind="text"
+              label={aboutSlots.founderLine}
+            />
+          )}
+        </div>
         {storyPhoto ? (
           <Img
             src={storyPhoto.src}
             alt={storyPhoto.alt}
             credit={storyPhoto.credit}
-            sizes="(min-width: 48em) 34rem, 100vw"
+            sizes="(min-width: 48em) 27rem, 100vw"
             aspect="4/3"
           />
         ) : (
@@ -115,7 +129,7 @@ const jsonLd = [
 
   {showTeam && (
     <Section id="our-team" heading={about.teamHeading}>
-      <ul class="team-grid">
+      <ul class="grid-auto">
         {team.length > 0
           ? team.map((member) => <TeamMember {...member} />)
           : [1, 2, 3].map(() => (
@@ -143,10 +157,57 @@ const jsonLd = [
 </BaseLayout>
 
 <style>
-  .team-grid {
-    display: grid;
-    gap: var(--space-l);
-    padding: 0;
-    list-style: none;
+  /* Visual spec §2.2 About. Layout only (plus the recipe's type cues). */
+
+  /* 68ch in Atkinson is about 44em. Keep the column stable through the font swap. */
+  :global(main:has(> .about-head)) {
+    --measure: 44em;
+  }
+
+  @media (width < 48em) {
+    /* Keep the summary on two lines through the font swap and reserve their space. */
+    :global(.preview-notice summary) {
+      min-block-size: calc(var(--tap-min) + 1lh);
+      padding-inline-end: max(0px, 100% - 30rem);
+    }
+  }
+
+  /* Mission, Vision, Purpose: one composed group, not three equal blocks
+     (AV-04). Mission leads (gold rule + larger body); Vision is plain;
+     Purpose is the quieter formal statement. --space-xl between them. */
+  /* The h1 needs no band of its own: one section-pad to the mission. */
+  :global(.section.about-head[data-tone]) {
+    padding-block-end: 0;
+  }
+
+  :global(.mvp:has(+ .mvp)) {
+    padding-block-end: 0;
+  }
+
+  :global(.mvp + .mvp) {
+    padding-block-start: var(--space-xl);
+  }
+
+  :global(.mvp-lead > .container::before) {
+    content: '';
+    display: block;
+    inline-size: var(--space-xl);
+    block-size: var(--rule-w);
+    margin-block-end: var(--space-s);
+    background-color: var(--accent);
+  }
+
+  .mission-body {
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+
+  .purpose-body,
+  .founder-line {
+    color: var(--text-soft);
+  }
+
+  .founder-line {
+    font-size: var(--step--1);
   }
 </style>

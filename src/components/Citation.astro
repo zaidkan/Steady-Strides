@@ -36,7 +36,25 @@ const references = indexedSourceIds(sourceIds, index, claimId).flatMap((id) => {
 )}
 
 <style>
+  /* Visual spec §3 Citation: 16px (never smaller), brackets kept, link
+     underlined. F-4: control the line gap here, never with a global
+     sup { line-height: 0 } (it broke axe color-contrast). */
   sup {
     font-size: var(--step--1);
+    line-height: 1;
+    vertical-align: super;
+  }
+
+  /* WCAG 2.5.8: a ≥ 24 × 24 hit area. The box never overlaps the brackets
+     or comma (axe then can't read their contrast), and the negative block
+     margin cancels the padding so the line gap does not change. */
+  a {
+    display: inline-block;
+    min-inline-size: 1.5rem;
+    padding-block: 0.25rem;
+    margin-block: -0.25rem;
+    text-align: center;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
   }
 </style>

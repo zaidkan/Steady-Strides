@@ -15,6 +15,13 @@ html {
   }
 }
 
+/* Motion §4.2: smooth in-page anchors only when motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -43,6 +50,11 @@ h2 {
   font-size: var(--step-2);
 }
 
+/* Keep display lines short enough to balance well (AV-19). */
+:where(h1, h2) {
+  max-inline-size: 30ch;
+}
+
 h3 {
   font-size: var(--step-1);
 }
@@ -54,7 +66,58 @@ h3 {
 a {
   color: var(--text);
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: 2px;
+  /* Motion §4.2 item 6: color only, no movement. */
+  transition: color var(--dur-fast) linear;
+}
+
+/* Hover is a color change: gold-ink on light (5.26:1), gold on navy (5.25:1). */
+a:hover {
+  color: var(--accent-text);
+}
+
+[data-tone='navy'] a:hover {
+  color: var(--accent);
+}
+
+/* Lead paragraph under a page h1. */
+.lead {
+  max-inline-size: 60ch;
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+/* Prose lists (no class, no role): real bullets, a little air between items. */
+:where(ul, ol):where(:not([class], [role])) {
+  padding-inline-start: 1.25em;
+}
+
+:where(ul, ol):where(:not([class], [role])) > li + li {
+  margin-block-start: var(--space-2xs);
+}
+
+/* Layout lists (classed) carry no bullets or indent. */
+:where(ul, ol)[class] {
+  padding: 0;
+  list-style: none;
+}
+
+:where(dd) {
+  margin: 0;
+}
+
+address {
+  font-style: normal;
+}
+
+:where(figcaption, small) {
+  color: var(--text-soft);
+  font-size: var(--step--1);
+}
+
+[data-tone='navy'] :where(figcaption, small) {
+  color: inherit;
 }
 
 :where(img, picture, svg) {

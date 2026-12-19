@@ -1,5 +1,6 @@
 ---
 import bodyFont from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
+import displayFont from '@fontsource-variable/league-spartan/files/league-spartan-latin-wght-normal.woff2?url';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import JsonLd from '../components/JsonLd.astro';
@@ -24,26 +25,34 @@ export interface Props {
 
 const { routeId, seo, noindex = false, jsonLd = [] } = Astro.props;
 const styles = [tokensCss, baseCss, layoutCss, fontsCss].join('\n');
+// Both faces paint above the fold on every page (h1 + body), so both are
+// preloaded; with the metric-matched fallbacks in fonts.css the swap is CLS 0.
+const fontPreloads = [displayFont, bodyFont];
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <SEO
       seo={seo}
       canonicalPath={href(routeId)}
       noindex={!IS_PRODUCTION || noindex}
     />
     <JsonLd data={jsonLd} />
-    <link
-      rel="preload"
-      href={bodyFont}
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
-    />
+    {fontPreloads.map((font) => (
+      <link
+        rel="preload"
+        href={font}
+        as="font"
+        type="font/woff2"
+        crossorigin="anonymous"
+      />
+    ))}
     <style is:inline set:html={styles}></style>
     <noscript>
       <style is:inline>
