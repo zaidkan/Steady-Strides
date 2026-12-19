@@ -20,25 +20,54 @@ const show = !IS_PRODUCTION && (missing.length > 0 || unsourced.length > 0);
 
 {show && (
   <aside class="preview-notice" role="note">
-    {missing.length > 0 && (
-      <p>
-        <strong>{previewNotice.heading}</strong> {missing.join(' · ')}
-      </p>
-    )}
-    {unsourced.length > 0 && (
-      <p>
-        <strong>{previewNotice.claims}</strong> {unsourced.join(' · ')}
-      </p>
-    )}
+    {/* REV-03: a native disclosure keeps the notice to one or two lines on
+        the first screen. The summary reuses the existing labels plus the
+        counts; the full lists are one click/Enter away. No JS. */}
+    <details>
+      <summary>
+        {missing.length > 0 && (
+          <>
+            <strong>{previewNotice.heading}</strong> {missing.length}
+          </>
+        )}
+        {missing.length > 0 && unsourced.length > 0 && ' · '}
+        {unsourced.length > 0 && (
+          <>
+            <strong>{previewNotice.claims}</strong> {unsourced.length}
+          </>
+        )}
+      </summary>
+      {missing.length > 0 && (
+        <p>
+          <strong>{previewNotice.heading}</strong> {missing.join(' · ')}
+        </p>
+      )}
+      {unsourced.length > 0 && (
+        <p>
+          <strong>{previewNotice.claims}</strong> {unsourced.join(' · ')}
+        </p>
+      )}
+    </details>
   </aside>
 )}
 
 <style>
   .preview-notice {
-    padding: var(--space-2xs) var(--container-pad);
+    padding: 0 var(--container-pad);
     border-block-end: 2px dashed var(--border);
     background-color: var(--bg-alt);
     color: var(--text);
     font-size: var(--step--1);
+  }
+
+  /* Native marker kept (display stays list-item); 44px tap target. */
+  summary {
+    min-block-size: var(--tap-min);
+    padding-block: calc((var(--tap-min) - 1lh) / 2);
+    cursor: pointer;
+  }
+
+  details > p {
+    margin-block: 0 var(--space-2xs);
   }
 </style>
