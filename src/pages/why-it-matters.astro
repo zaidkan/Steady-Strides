@@ -53,7 +53,12 @@ const jsonLd = [
     </div>
   </Section>
 
-  <Section id="everyday-life" heading={everydayLife.heading} width="prose">
+  <Section
+    id="everyday-life"
+    heading={everydayLife.heading}
+    width="prose"
+    class="everyday"
+  >
     <p>{everydayLife.body}</p>
     <ul>
       {everydayLife.items.map((item) => (
@@ -121,6 +126,13 @@ const jsonLd = [
      items. A data attribute, not a class, so the list keeps its bullets. */
   ul[data-gap='s'] > li + li {
     margin-block-start: var(--space-s);
+  }
+
+  /* REV-15: the page header and "everyday life" share one paper band and
+     one topic, so the second section takes a shorter top pad instead of
+     a second full --section-pad. */
+  :global(.section.everyday[data-tone]) {
+    padding-block-start: var(--space-xl);
   }
 
   /* Sources: a quieter reference block. The 1px rule spans the text
