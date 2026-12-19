@@ -159,11 +159,24 @@ const jsonLd = [
 <style>
   /* Visual spec §2.2 About. Layout only (plus the recipe's type cues). */
 
+  /* 68ch in Atkinson is about 44em. Keep the column stable through the font swap. */
+  :global(main:has(> .about-head)) {
+    --measure: 44em;
+  }
+
+  @media (width < 48em) {
+    /* Keep the summary on two lines through the font swap and reserve their space. */
+    :global(.preview-notice summary) {
+      min-block-size: calc(var(--tap-min) + 1lh);
+      padding-inline-end: max(0px, 100% - 30rem);
+    }
+  }
+
   /* Mission, Vision, Purpose: one composed group, not three equal blocks
      (AV-04). Mission leads (gold rule + larger body); Vision is plain;
      Purpose is the quieter formal statement. --space-xl between them. */
   /* The h1 needs no band of its own: one section-pad to the mission. */
-  :global(.section.about-head) {
+  :global(.section.about-head[data-tone]) {
     padding-block-end: 0;
   }
 
