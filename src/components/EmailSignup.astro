@@ -45,6 +45,7 @@ const [emailField] = forms.newsletter.fields;
       action={adapter.action}
       method={adapter.method}
       aria-labelledby={headingId}
+      aria-label={headingId ? undefined : forms.newsletter.submit}
     >
       {integrations.email.provider === 'buttondown' && (
         <input type="hidden" name="embed" value="1" />

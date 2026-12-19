@@ -42,6 +42,7 @@ const config = {
     netlify-honeypot="bot-field"
     data-form-config={JSON.stringify(config)}
     aria-labelledby={headingId}
+    aria-label={headingId ? undefined : schema.submit}
   >
     <input type="hidden" name="form-name" value={schema.name} />
     <p hidden>

@@ -91,6 +91,8 @@ function enhance(form: HTMLFormElement, params: URLSearchParams): void {
     if (
       attempted &&
       !sending &&
+      // Keep the submit target in place until an in-progress click can finish.
+      !submit.matches(':active') &&
       event.target instanceof HTMLElement &&
       event.target.matches('input:not([type="hidden"]), select, textarea') &&
       !summary.contains(event.relatedTarget as Node | null)
