@@ -63,6 +63,17 @@ const fontPreloads = [displayFont, bodyFont];
         header button[aria-controls][aria-expanded] {
           display: none !important;
         }
+
+        @media (width < 64em) {
+          /* The expanded fallback nav must scroll away at short viewports. */
+          body > header[data-site-header] {
+            position: static;
+          }
+
+          :root {
+            scroll-padding-top: var(--space-s);
+          }
+        }
       </style>
     </noscript>
     <slot name="head" />
