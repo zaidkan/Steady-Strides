@@ -15,6 +15,7 @@ export const defaultOgImage = {
   path: '/og-default.png',
   width: 1200,
   height: 630,
+  alt: `${site.name}. ${site.tagline}`,
 } as const;
 
 /** Global NGO schema (design §3.6). IRS fields only while `irsApproved`. */

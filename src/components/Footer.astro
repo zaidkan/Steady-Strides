@@ -2,6 +2,7 @@
 import { features } from '../config/features';
 import { footerRoutes, href } from '../config/routes';
 import { site } from '../content/site';
+import { IS_PRODUCTION } from '../lib/env';
 import { requireAtLaunch } from '../lib/launch';
 import ContentSlot from './ContentSlot.astro';
 import ExternalLink from './ExternalLink.astro';
@@ -13,6 +14,7 @@ export interface Props {}
 
 const email = requireAtLaunch(site.contact.email?.trim(), 'OWNER-02');
 const socials = requireAtLaunch(site.socials, 'OWNER-04');
+const showConnect = !IS_PRODUCTION || Boolean(email) || socials.length > 0;
 // Networks with a matching outline in Icon; others show text only.
 const socialIcons: Partial<Record<string, IconName>> = {
   facebook: 'facebook',
@@ -39,44 +41,46 @@ const socialIcons: Partial<Record<string, IconName>> = {
       </ul>
     </nav>
 
-    <div class="footer-connect">
-      {email ? (
-        <p>
-          <ExternalLink href={`mailto:${email}`} newTab={false}>
-            <Icon name="mail" />
-            {email}
-          </ExternalLink>
-        </p>
-      ) : (
-        <ContentSlot
-          flag="OWNER-02"
-          kind="text"
-          label={site.contact.labels.email}
-        />
-      )}
+    {showConnect && (
+      <div class="footer-connect">
+        {email ? (
+          <p>
+            <ExternalLink href={`mailto:${email}`} newTab={false}>
+              <Icon name="mail" />
+              {email}
+            </ExternalLink>
+          </p>
+        ) : (
+          <ContentSlot
+            flag="OWNER-02"
+            kind="text"
+            label={site.contact.labels.email}
+          />
+        )}
 
-      {socials.length ? (
-        <ul class="social-links" aria-label={site.contact.labels.social}>
-          {socials.map(({ network, url, label }) => {
-            const icon = socialIcons[network];
-            return (
-              <li>
-                <ExternalLink href={url}>
-                  {icon && <Icon name={icon} />}
-                  {label}
-                </ExternalLink>
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <ContentSlot
-          flag="OWNER-04"
-          kind="text"
-          label={site.contact.labels.social}
-        />
-      )}
-    </div>
+        {socials.length ? (
+          <ul class="social-links" aria-label={site.contact.labels.social}>
+            {socials.map(({ network, url, label }) => {
+              const icon = socialIcons[network];
+              return (
+                <li>
+                  <ExternalLink href={url}>
+                    {icon && <Icon name={icon} />}
+                    {label}
+                  </ExternalLink>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <ContentSlot
+            flag="OWNER-04"
+            kind="text"
+            label={site.contact.labels.social}
+          />
+        )}
+      </div>
+    )}
 
     <div class="footer-base">
       <p class="legal">
@@ -211,6 +215,14 @@ const socialIcons: Partial<Record<string, IconName>> = {
 
     .footer-base {
       grid-area: base;
+    }
+  }
+
+  @media (48em <= width < 64em) {
+    .footer-inner:not(:has(> .footer-connect)) {
+      grid-template-areas:
+        'brand nav'
+        'base base';
     }
   }
 
