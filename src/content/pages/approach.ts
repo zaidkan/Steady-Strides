@@ -98,7 +98,7 @@ export const approach = {
   },
   nextStepLead: ui('Want a program in your community?'),
   nextStep: {
-    label: owner('Contact'),
+    label: ui('Reach out to us'),
     href: `${href('contact')}?interest=programs`,
   },
 } satisfies ApproachContent;

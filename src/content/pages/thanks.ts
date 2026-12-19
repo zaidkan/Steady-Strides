@@ -4,8 +4,10 @@ import { owner, ui } from '../helpers';
 import { site } from '../site';
 import type { ThanksContent } from '../types';
 
-const h1 = ui('Thanks. We got your form.');
-const body = ui("We'll be in touch by email.");
+const h1 = ui('Thank you for reaching out.');
+const body = ui(
+  "We received your note and will reply by email soon. We're glad you connected with Steady Strides.",
+);
 
 export const thanks = {
   h1,
