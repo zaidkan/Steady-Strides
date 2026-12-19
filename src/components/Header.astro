@@ -25,6 +25,18 @@ const menuId = `header-menu-${current}`;
         loading="eager"
       />
     </a>
+    {/* REV-04: from 48 to 64em the nav sits behind Menu and MobileCTABar is
+        hidden, so this copy keeps one gold Donate in view beside Menu.
+        Only rendered visible in that range with the JS menu active; the
+        in-menu Donate is hidden there, so exactly one is ever shown. */}
+    <Button
+      href={donateHref()}
+      variant="donate"
+      external={donateIsExternal()}
+      class="header-donate header-donate-tablet"
+    >
+      {site.cta.donate}
+    </Button>
     <button
       type="button"
       class="menu-toggle"
@@ -138,7 +150,7 @@ const menuId = `header-menu-${current}`;
 
   .home-link,
   nav a,
-  nav :global(.header-donate) {
+  :global(.header-donate) {
     display: inline-flex;
     align-items: center;
     min-block-size: var(--tap-min);
@@ -204,6 +216,26 @@ const menuId = `header-menu-${current}`;
           )
       )
       .header-donate-item {
+      display: none;
+    }
+  }
+
+  .header-inner > :global(.header-donate-tablet) {
+    display: none;
+  }
+
+  /* Tablet (48–64em, JS menu active): Donate beside Menu, not in the menu. */
+  @media (48em <= width < 64em) {
+    .header-inner:has(> .menu-toggle:not([hidden])) {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+    }
+
+    .header-inner:has(> .menu-toggle:not([hidden]))
+      > :global(.header-donate-tablet) {
+      display: inline-flex;
+    }
+
+    .header-inner:has(> .menu-toggle:not([hidden])) .header-donate-item {
       display: none;
     }
   }
