@@ -19,10 +19,10 @@ export const home = {
     sub: owner(
       'Steady Strides brings diabetes prevention and management education directly to underserved communities across Ohio.',
     ),
-    // DN-03: residents get in touch about programs.
+    // DN-03: residents explore programs first; helpers go to Get Involved.
     primary: {
-      label: ui('Get in touch'),
-      href: `${href('contact')}?interest=programs`,
+      label: ui('Explore programs'),
+      href: href('approach'),
     },
     secondary: { label: owner('Get Involved'), href: href('involved') },
     image: 'homeHero',

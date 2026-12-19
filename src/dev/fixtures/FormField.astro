@@ -1,8 +1,16 @@
 ---
 import FormField from '../../components/FormField.astro';
 import { forms } from '../../content/forms';
+import { ui } from '../../content/helpers';
+import type { FormFieldDef } from '../../content/types';
 
-const phone = forms.volunteer.fields.find((field) => field.type === 'tel');
+const phone: FormFieldDef = {
+  name: 'phone',
+  label: ui('Phone'),
+  type: 'tel',
+  required: false,
+  autocomplete: 'tel',
+};
 ---
 
 {forms.contact.fields.map((field) => (

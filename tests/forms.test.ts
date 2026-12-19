@@ -108,9 +108,7 @@ it('keeps the frozen Netlify field names and order', () => {
       "volunteer": [
         "name",
         "email",
-        "phone",
         "area",
-        "availability",
         "message",
       ],
     }

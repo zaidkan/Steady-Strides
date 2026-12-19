@@ -86,31 +86,11 @@ export const forms = {
         autocomplete: 'email',
       },
       {
-        name: 'phone',
-        label: ui('Phone'),
-        type: 'tel',
-        required: false,
-        autocomplete: 'tel',
-      },
-      {
         name: 'area',
         label: ui('City or county'),
         type: 'text',
         required: false,
         autocomplete: 'address-level2',
-      },
-      {
-        name: 'availability',
-        label: ui('When are you usually free?'),
-        type: 'select',
-        required: false,
-        options: [
-          { value: '', label: ui('Choose one') },
-          { value: 'weekdays', label: ui('Weekdays') },
-          { value: 'evenings', label: ui('Evenings') },
-          { value: 'weekends', label: ui('Weekends') },
-          { value: 'not-sure', label: ui('Not sure yet') },
-        ],
       },
       {
         name: 'message',

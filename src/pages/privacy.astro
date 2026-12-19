@@ -23,16 +23,18 @@ const updated = new Intl.DateTimeFormat('en-US', {
       <div>
         <h2>{privacy.collection.heading}</h2>
         <p>{privacy.collection.body}</p>
-        {privacyForms.map(({ label, fields }) => (
-          <div class="form-details">
-            <h3>{label}</h3>
-            <ul>
-              {fields.map(({ label: field }) => (
-                <li>{field}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <div class="form-grid">
+          {privacyForms.map(({ label, fields }) => (
+            <div class="form-details">
+              <h3>{label}</h3>
+              <ul>
+                {fields.map(({ label: field }) => (
+                  <li>{field}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
       {[privacy.use, privacy.storage, privacy.sharing].map(
         ({ heading, body }) => (
@@ -88,7 +90,30 @@ const updated = new Intl.DateTimeFormat('en-US', {
     color: var(--text-soft);
   }
 
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: var(--space-m);
+    margin-block-start: var(--space-m);
+  }
+
   .form-details {
-    margin-block-start: var(--space-s);
+    padding: var(--space-m);
+    background: var(--surface-mist);
+    border-radius: var(--radius-m);
+  }
+
+  .form-details h3 {
+    font-size: var(--step-1);
+    margin-block-end: var(--space-xs);
+  }
+
+  .form-details ul {
+    list-style: disc;
+    padding-inline-start: 1.15rem;
+    margin: 0;
+    display: grid;
+    gap: var(--space-2xs);
+    color: var(--text-soft);
   }
 </style>
