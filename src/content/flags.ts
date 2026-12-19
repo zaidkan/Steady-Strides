@@ -211,6 +211,12 @@ export const flags: Record<
     status: 'open',
     affects: ['src/content/pages/approach.ts'],
   },
+  'AGENT-18': {
+    title:
+      'Hosting platform migration option (Netlify now; Cloudflare Pages + Formspree/Worker optional later)',
+    status: 'parked',
+    affects: ['netlify.toml', 'src/config/integrations.ts'],
+  },
 };
 
 export function isOpen(id: FlagId): boolean {

@@ -79,6 +79,7 @@ These came up while we were planning. Some need an owner answer. Others we've al
 | AGENT-15 | A gold Donate button everywhere that leads to "coming soon" can look unfinished | Kept (the plan's decision). The page is honest and offers the email list right away. | Optional: hide Donate until donations are live? | ☐ |
 | AGENT-16 | People may type medical details into the contact form, and Steady Strides isn't a medical provider | A note under the message box: "Please don't include medical details." | No | ☑ |
 | AGENT-17 | The "Upcoming programs" section has no events yet | The owner's own fallback line shows, with the email signup. | With OWNER-12 | ☐ |
+| AGENT-18 | Hosting is wired for Netlify (easy preview + built-in forms), while Cloudflare Pages offers unlimited static bandwidth for a growing org | Keep Netlify for testing/previews now; swap headers (`netlify.toml` -> `_headers`) and form adapter (Formspree/Worker) when buying the domain if desired. | Parked (switch on request) | ⏸ |
 
 ---
 
