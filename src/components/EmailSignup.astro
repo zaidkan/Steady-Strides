@@ -97,7 +97,9 @@ const [emailField] = forms.newsletter.fields;
     .email-signup[data-layout='inline']
       :global(:is(.netlify-form, .external-signup)) {
       display: grid;
-      grid-template-columns: minmax(16rem, 1fr) auto;
+      /* REV-01: the input gives way (min 10rem) so the button keeps its
+         one-line label in the 48-64em split column (~330px at 768). */
+      grid-template-columns: minmax(10rem, 1fr) max-content;
       column-gap: var(--space-s);
       align-items: start;
     }
@@ -121,6 +123,7 @@ const [emailField] = forms.newsletter.fields;
     .email-signup[data-layout='inline']
       :global(:is(.form-actions, .signup-actions) .button) {
       grid-column: 2;
+      white-space: nowrap;
       margin-block-start: calc(
         var(--step-0) * var(--leading-body) + var(--space-2xs)
       );
