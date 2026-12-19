@@ -18,7 +18,7 @@
 
 /*
  * Metric-matched fallbacks: they shrink the reflow if a font swaps in late.
- * (Both faces are also preloaded in BaseLayout, so normally no swap happens.)
+ * BaseLayout preloads Atkinson. The display face is discovered through CSS.
  * size-adjust = rendered width of the site's own copy in the web font divided
  * by the same copy in Arial at the weight the site uses, measured in Chrome
  * over every h1-h3 and body string on the 7 live pages (P2-DS-01).
