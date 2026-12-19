@@ -42,6 +42,12 @@ const jsonLd = [
       width="prose"
       class="message-col"
     >
+      <p class="involved-hint">
+        {contact.involvedHint.text}{' '}
+        <a href={contact.involvedHint.link.href}>
+          {contact.involvedHint.link.label}
+        </a>
+      </p>
       <Form
         schema={forms.contact}
         idPrefix="contact"

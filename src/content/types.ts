@@ -198,6 +198,7 @@ export interface ApproachContent extends PageContent {
     dppLocator: HealthActionContent;
   };
   nextStep: Cta;
+  nextStepLead: string;
 }
 
 export interface WhyContent extends PageContent {
@@ -224,6 +225,7 @@ export interface ContactContent extends PageContent {
   intro: string;
   messageHeading: string;
   detailsHeading: string;
+  involvedHint: { text: string; link: Cta };
 }
 
 export interface PrivacyContent extends PageContent {

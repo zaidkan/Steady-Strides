@@ -150,6 +150,12 @@ const jsonLd = features.donations
 </BaseLayout>
 
 <style>
+  /* Four jump links wrap to two rows at 375: keep each 44px target but
+     close the extra row gap so they read as one group. */
+  .jump-nav {
+    row-gap: var(--space-2xs);
+  }
+
   .jump-nav a,
   .donate-signup-link {
     display: inline-flex;

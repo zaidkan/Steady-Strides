@@ -64,6 +64,14 @@ const headingId = heading
     --focus-dark: var(--accent);
   }
 
+  /* Two paper sections in a row would stack two full section pads into
+     one white gap (166px at 1280). Same-tone neighbours share one pad plus
+     --space-xl, the rhythm REV-15 settled on. :where keeps this weaker
+     than any page's own .section.x[data-tone] override. */
+  :global(:where(.section[data-tone='paper']) + .section[data-tone='paper']) {
+    padding-block-start: var(--space-xl);
+  }
+
   /* REV-05: prose sections share the wide container's left edge, so every
      section's text starts at one line; only the content keeps the measure. */
   .section-prose {
