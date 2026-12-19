@@ -5,8 +5,12 @@
 }
 
 html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + var(--space-s));
-  scroll-padding-bottom: var(--cta-bar-h);
+  scroll-padding-bottom: calc(
+    var(--cta-bar-h) + env(safe-area-inset-bottom, 0px)
+  );
 }
 
 @media (min-width: 48em) {
@@ -72,13 +76,28 @@ a {
   transition: color var(--dur-fast) linear;
 }
 
-/* Hover is a color change: gold-ink on light (5.26:1), gold on navy (5.25:1). */
-a:hover {
-  color: var(--accent-text);
+/* Hover is a color change: gold-ink on light (5.26:1), gold on navy (5.25:1).
+   Gated to hover-capable fine pointers so iOS/iPad taps don't stick. */
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    color: var(--accent-text);
+  }
+
+  [data-tone='navy'] a:hover {
+    color: var(--accent);
+  }
 }
 
-[data-tone='navy'] a:hover {
-  color: var(--accent);
+:where(a, button, input, select, textarea, summary) {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(11, 42, 91, 0.12);
+}
+
+/* On touch devices (iPhone, iPad, Android), keep controls tap-friendly. */
+@media (pointer: coarse) {
+  :where(button, [role='button'], summary, select) {
+    min-block-size: var(--tap-min);
+  }
 }
 
 /* Lead paragraph under a page h1. */
