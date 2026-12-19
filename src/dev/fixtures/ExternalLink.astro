@@ -13,7 +13,9 @@ import { ui } from '../../content/helpers';
 <ExternalLink href="mailto:fixture@example.com">
   {ui('Example email link')}
 </ExternalLink>
-<ExternalLink href="tel:+12025550100">{ui('Example phone link')}</ExternalLink>
+<ExternalLink href="tel:+12025550100">
+  {ui('Example\u00a0phone\u00a0link')}
+</ExternalLink>
 <p class="external-narrow">
   <ExternalLink href={integrations.dppLocator.url}>
     {ui('Find a CDC-recognized program near you')}
