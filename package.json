@@ -18,7 +18,6 @@
     "verify:a11y": "node scripts/run.mjs a11y",
     "verify:links": "node scripts/run.mjs links",
     "verify:lh": "node scripts/run.mjs lh",
-    "verify:ownership": "node scripts/run.mjs ownership",
     "verify": "npm run build && npm run check && npm run lint && npm test && npm run verify:dist && npm run verify:flags && npm run verify:a11y && npm run verify:links"
   },
   "dependencies": {

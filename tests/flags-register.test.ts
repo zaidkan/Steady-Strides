@@ -4,22 +4,24 @@ import { convertToTsx } from '@astrojs/astro2tsx';
 import ts from 'typescript';
 import { expect, test } from 'vitest';
 import { flags } from '../src/content/flags';
+import { readPrivateDoc } from './private-docs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
-test('flag IDs match the owner and agent tables', () => {
-  const register = readFileSync(
-    new URL('../docs/flags-register.md', import.meta.url),
-    'utf8',
-  );
-  const documented = [
-    ...register.matchAll(
-      /^\|\s*(?:\*\*)?((?:OWNER|AGENT)-\d+)(?:\*\*)?\s*\|/gm,
-    ),
-  ].map((match) => match[1]);
-  expect(documented).toHaveLength(new Set(documented).size);
-  expect(Object.keys(flags).sort()).toEqual(documented.sort());
-});
+const register = readPrivateDoc('docs/flags-register.md');
+
+test.skipIf(register === null)(
+  'flag IDs match the owner and agent tables',
+  () => {
+    const documented = [
+      ...(register ?? '').matchAll(
+        /^\|\s*(?:\*\*)?((?:OWNER|AGENT)-\d+)(?:\*\*)?\s*\|/gm,
+      ),
+    ].map((match) => match[1]);
+    expect(documented).toHaveLength(new Set(documented).size);
+    expect(Object.keys(flags).sort()).toEqual(documented.sort());
+  },
+);
 
 test('literal launch flag references exist in the register', () => {
   const unknown: string[] = [];

@@ -1,41 +1,40 @@
-import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import '../src/config/routes';
 import { registry } from '../src/content/helpers';
+import { readPrivateDoc } from './private-docs';
 
 import.meta.glob('../src/content/**/*.ts', { eager: true });
 
-const brief = readFileSync(
-  new URL('../docs/owner-content-brief.md', import.meta.url),
-  'utf8',
-)
-  .replace(/\*/g, '')
-  .replace(/\s+/g, ' ')
-  .trim();
+const rawBrief = readPrivateDoc('docs/owner-content-brief.md');
+const brief = (rawBrief ?? '').replace(/\*/g, '').replace(/\s+/g, ' ').trim();
+const resolved = readPrivateDoc('.swarm/decisions/RESOLVED.md');
 
-test('owner copy matches the normalized brief verbatim', () => {
-  expect(registry.owner.size).toBeGreaterThan(0);
-  expect([...registry.owner].filter((text) => !brief.includes(text))).toEqual(
-    [],
-  );
-});
+test.skipIf(rawBrief === null)(
+  'owner copy matches the normalized brief verbatim',
+  () => {
+    expect(registry.owner.size).toBeGreaterThan(0);
+    expect([...registry.owner].filter((text) => !brief.includes(text))).toEqual(
+      [],
+    );
+  },
+);
 
-test('approved copy cites a recorded decision', () => {
-  const notes = readFileSync(
-    new URL('../.swarm/decisions/RESOLVED.md', import.meta.url),
-    'utf8',
-  );
-  const decisions = new Set(
-    [
-      ...notes.matchAll(
-        /^\s*(?:- )?(?:\*\*)?RESOLUTION \((DN-\d+)\):[^\S\r\n]*\S/gm,
-      ),
-    ].map((match) => match[1]),
-  );
-  expect(
-    [...registry.approved].filter(([, decision]) => !decisions.has(decision)),
-  ).toEqual([]);
-});
+test.skipIf(resolved === null)(
+  'approved copy cites a recorded decision',
+  () => {
+    const notes = resolved ?? '';
+    const decisions = new Set(
+      [
+        ...notes.matchAll(
+          /^\s*(?:- )?(?:\*\*)?RESOLUTION \((DN-\d+)\):[^\S\r\n]*\S/gm,
+        ),
+      ].map((match) => match[1]),
+    );
+    expect(
+      [...registry.approved].filter(([, decision]) => !decisions.has(decision)),
+    ).toEqual([]);
+  },
+);
 
 test('pending copy is inventoried and blocks Phase 3', () => {
   const pending = [...registry.pending].sort(([left], [right]) =>

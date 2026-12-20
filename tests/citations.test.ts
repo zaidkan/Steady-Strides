@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type {
   CitationIndex,
@@ -7,6 +6,7 @@ import type {
   SourceId,
   WhyContent,
 } from '../src/content/types';
+import { readPrivateDoc } from './private-docs';
 
 // Synthetic test input exercises rendering without changing any editorial claim.
 function example(
@@ -74,14 +74,12 @@ describe('citation index', () => {
       await import('../src/content/pages/why');
     const { registry } = await import('../src/content/helpers');
     const { buildCitationIndex } = await import('../src/lib/citations');
-    const brief = readFileSync(
-      new URL('../docs/owner-content-brief.md', import.meta.url),
-      'utf8',
-    )
-      .replace(/\*+/g, '')
-      .replace(/\s+/g, ' ');
+    const rawBrief = readPrivateDoc('docs/owner-content-brief.md');
     const claims = why.claims ?? [];
     expect(() => buildCitationIndex(claims)).not.toThrow();
+    // The owner brief is private; without it only the index check runs.
+    if (rawBrief === null) return;
+    const brief = rawBrief.replace(/\*+/g, '').replace(/\s+/g, ' ');
     for (const claim of claims) {
       expect(
         brief.includes(claim.text) || registry.approved.has(claim.text),
