@@ -230,6 +230,8 @@ export interface ContactContent extends PageContent {
 
 export interface PrivacyContent extends PageContent {
   collection: TextSection;
+  serverLogs: TextSection;
+  age: TextSection;
   use: TextSection;
   storage: TextSection;
   sharing: TextSection;
