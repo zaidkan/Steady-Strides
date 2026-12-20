@@ -30,7 +30,22 @@ export function ngoSchema(): Schema {
     logo: absolute(logoFull.src),
     description: site.seo.defaultDescription,
     slogan: site.tagline,
-    areaServed: { '@type': 'State', name: 'Ohio' },
+    knowsAbout: [
+      'diabetes education Ohio',
+      'diabetes prevention Columbus',
+      'Appalachian Ohio health',
+      'community health nonprofit',
+      'prediabetes',
+      'type 1 and type 2 diabetes management',
+      'blood sugar and nutrition education',
+      'preventive health outreach and screenings',
+    ],
+    areaServed: [
+      { '@type': 'State', name: 'Ohio' },
+      { '@type': 'City', name: 'Columbus' },
+      { '@type': 'AdministrativeArea', name: 'Franklin County, Ohio' },
+      { '@type': 'Place', name: 'Appalachian Ohio' },
+    ],
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Columbus',
@@ -71,9 +86,26 @@ export function pageSchema(type: string, extras: Schema = {}): Schema {
   };
 }
 
+const AI_AND_SEARCH_AGENTS = [
+  'Googlebot',
+  'Google-Extended',
+  'Bingbot',
+  'OAI-SearchBot',
+  'GPTBot',
+  'ChatGPT-User',
+  'ClaudeBot',
+  'Claude-Web',
+  'Anthropic-AI',
+  'PerplexityBot',
+  'Applebot-Extended',
+  'DuckAssistBot',
+];
+
 /** robots.txt body for the current context (design §3.6). */
 export function robotsTxt(production: boolean): string {
-  return production
-    ? `User-agent: *\nAllow: /\n\nSitemap: ${absolute('/sitemap-index.xml')}\n`
-    : 'User-agent: *\nDisallow: /\n';
+  if (!production) return 'User-agent: *\nDisallow: /\n';
+  const agentBlocks = AI_AND_SEARCH_AGENTS.map(
+    (agent) => `User-agent: ${agent}\nAllow: /`,
+  ).join('\n\n');
+  return `${agentBlocks}\n\nUser-agent: *\nAllow: /\n\nSitemap: ${absolute('/sitemap-index.xml')}\n# AI & LLM guide: ${absolute('/llms.txt')}\n`;
 }
