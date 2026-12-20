@@ -2,6 +2,12 @@ node_modules/
 dist/
 .astro/
 .dev/
+
+# Local agent worktrees (kept outside the public repo)
+/ajamal7/
+/BAGEL/
+/claude/
+/LXNK4386/
 .netlify/
 .lighthouseci/
 coverage/

@@ -21,7 +21,9 @@ const variants = [
   { id: '375-reduced-motion', width: 375, reducedMotion: 'reduce' },
   { id: '375-no-js', width: 375, javaScriptEnabled: false },
 ];
-const reportDir = resolve('.swarm/reports/P2-QA-01');
+const reportDir = resolve(
+  process.env.SCREENSHOT_DIR ?? 'test-results/screenshots',
+);
 const dist = resolve('dist');
 const mime = {
   '.html': 'text/html; charset=utf-8',
