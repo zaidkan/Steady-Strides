@@ -1,0 +1,28 @@
+---
+import Section from '../components/Section.astro';
+import { privacy } from '../content/pages/privacy';
+import { terms } from '../content/pages/terms';
+import { site } from '../content/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const sections = [
+  { id: 'education', heading: terms.education, body: site.disclaimer },
+  { id: 'ownership', ...terms.ownership },
+  { id: 'age', ...privacy.age },
+];
+---
+
+<BaseLayout routeId="terms" seo={terms.seo}>
+  <Section width="prose">
+    <h1>{terms.h1}</h1>
+    <p class="lead">{terms.seo.description}</p>
+    <div class="stack stack-l">
+      {sections.map(({ id, heading, body }) => (
+        <section class="stack stack-s" aria-labelledby={id}>
+          <h2 id={id}>{heading}</h2>
+          <p>{body}</p>
+        </section>
+      ))}
+    </div>
+  </Section>
+</BaseLayout>

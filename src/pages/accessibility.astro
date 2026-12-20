@@ -1,0 +1,26 @@
+---
+import Button from '../components/Button.astro';
+import Section from '../components/Section.astro';
+import { href } from '../config/routes';
+import { accessibility } from '../content/pages/accessibility';
+import { site } from '../content/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const email = site.contact.email?.trim();
+const contactHref = email ? `mailto:${email}` : href('contact');
+---
+
+<BaseLayout routeId="accessibility" seo={accessibility.seo}>
+  <Section width="prose">
+    <h1>{accessibility.h1}</h1>
+    <p class="lead">{accessibility.target}</p>
+    <section class="stack stack-s" aria-labelledby="accessibility-checks">
+      <h2 id="accessibility-checks">{accessibility.checks.heading}</h2>
+      <p>{accessibility.checks.body}</p>
+    </section>
+  </Section>
+  <Section width="prose" tone="mist" id="report-a-barrier" heading={accessibility.feedback.heading}>
+    <p>{accessibility.feedback.body}</p>
+    <Button variant="primary" href={contactHref}>{accessibility.feedback.contact}</Button>
+  </Section>
+</BaseLayout>

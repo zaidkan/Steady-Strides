@@ -27,6 +27,18 @@ export const privacy = {
     heading: draft('What we collect'),
     body: draft('Our forms ask for these details.'),
   },
+  serverLogs: {
+    heading: draft('Server logs'),
+    body: draft(
+      'Our web host may log your IP address and browser type. This helps keep the site running.',
+    ),
+  },
+  age: {
+    heading: draft('Who can use our forms'),
+    body: draft(
+      'You must be 13 or older to use our forms. If you are 13 to 17, get a parent or guardian’s permission before you sign up to volunteer. If you are under 13, ask a parent or guardian to contact us for you.',
+    ),
+  },
   use: {
     heading: draft('How we use it'),
     body: draft(

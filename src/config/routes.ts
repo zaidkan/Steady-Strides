@@ -10,6 +10,8 @@ export type RouteId =
   | 'involved'
   | 'contact'
   | 'privacy'
+  | 'accessibility'
+  | 'terms'
   | 'thanks'
   | 'notfound'
   | PageFlag;
@@ -78,6 +80,22 @@ export const routes: readonly RouteDef[] = [
     id: 'privacy',
     path: '/privacy/',
     navLabel: ui('Privacy'),
+    inNav: false,
+    inFooter: true,
+    indexable: true,
+  },
+  {
+    id: 'accessibility',
+    path: '/accessibility/',
+    navLabel: ui('Accessibility'),
+    inNav: false,
+    inFooter: true,
+    indexable: true,
+  },
+  {
+    id: 'terms',
+    path: '/terms/',
+    navLabel: ui('Terms of Use'),
     inNav: false,
     inFooter: true,
     indexable: true,

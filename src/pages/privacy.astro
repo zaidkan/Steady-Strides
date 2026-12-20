@@ -16,6 +16,7 @@ const updated = formatCalendarDate(privacy.updated);
 
 const formIcons = ['mail', 'community', 'culture', 'mail'] as const;
 const policySections = [
+  { id: 'server-logs', ...privacy.serverLogs },
   { id: 'how-we-use-it', ...privacy.use },
   { id: 'where-it-goes', ...privacy.storage },
   { id: 'how-we-share-it', ...privacy.sharing },
@@ -24,6 +25,7 @@ const policySections = [
     heading: privacyLabels.health,
     body: privacy.healthInformation,
   },
+  { id: 'age', ...privacy.age },
 ];
 if (integrations.analytics.provider) {
   policySections.push({
