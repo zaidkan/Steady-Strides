@@ -1,11 +1,9 @@
-import { integrations } from '../config/integrations';
-import { forms } from '../content/forms';
+import type { integrations } from '../config/integrations';
+import { parseExternalUrl } from './links';
 
 interface EmailAdapter {
   action: string;
-  method: 'POST';
   fieldName: 'email' | 'EMAIL';
-  netlify: boolean;
 }
 
 export function emailAdapter({
@@ -14,18 +12,11 @@ export function emailAdapter({
 }: {
   provider: typeof integrations.email.provider;
   actionUrl: string;
-}): EmailAdapter {
-  if (provider === 'netlify') {
-    return {
-      action: `${integrations.forms.successPath}?form=${forms.newsletter.name}`,
-      method: 'POST',
-      fieldName: 'email',
-      netlify: true,
-    };
-  }
+}): EmailAdapter | null {
+  if (provider === 'netlify') return null;
 
-  const url = URL.parse(actionUrl);
-  if (url?.protocol !== 'https:' || !/^https:\/\/[^/\\?#\s]/i.test(actionUrl)) {
+  const url = parseExternalUrl(actionUrl);
+  if (url?.protocol !== 'https:') {
     throw new Error(
       `integrations.email.actionUrl must be an absolute HTTPS URL for ${provider}.`,
     );
@@ -33,8 +24,6 @@ export function emailAdapter({
 
   return {
     action: url.href,
-    method: 'POST',
     fieldName: provider === 'mailchimp' ? 'EMAIL' : 'email',
-    netlify: false,
   };
 }

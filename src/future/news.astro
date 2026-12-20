@@ -2,13 +2,7 @@
 import ExternalLink from '../components/ExternalLink.astro';
 import { news } from '../content/future/news';
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-const formatDate = new Intl.DateTimeFormat('en-US', {
-  month: 'long',
-  day: 'numeric',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
+import { formatCalendarDate } from '../lib/dates';
 ---
 
 <BaseLayout routeId="news" seo={news.seo}>
@@ -27,7 +21,7 @@ const formatDate = new Intl.DateTimeFormat('en-US', {
             </h2>
             <p>
               <time datetime={post.date}>
-                {formatDate.format(new Date(post.date))}
+                {formatCalendarDate(post.date)}
               </time>
             </p>
             <p>{post.summary}</p>

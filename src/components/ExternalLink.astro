@@ -1,5 +1,6 @@
 ---
 import { site } from '../content/site';
+import { parseExternalUrl } from '../lib/links';
 import Icon from './Icon.astro';
 
 export interface Props {
@@ -15,14 +16,9 @@ const {
   class: className,
   'aria-describedby': ariaDescribedBy,
 } = Astro.props;
-const url = URL.parse(href);
+const url = parseExternalUrl(href);
 
-if (
-  !url ||
-  (url.protocol !== 'mailto:' &&
-    url.protocol !== 'tel:' &&
-    !(url.protocol === 'https:' && /^https:\/\/[^/\\?#\s]/i.test(href)))
-) {
+if (!url) {
   throw new Error(
     'ExternalLink requires an absolute https:, mailto:, or tel: URL.',
   );

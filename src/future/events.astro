@@ -3,13 +3,7 @@ import EmailSignup from '../components/EmailSignup.astro';
 import ExternalLink from '../components/ExternalLink.astro';
 import { events } from '../content/future/events';
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-const formatDate = new Intl.DateTimeFormat('en-US', {
-  weekday: 'long',
-  month: 'long',
-  day: 'numeric',
-  timeZone: 'UTC',
-});
+import { formatEventDate } from '../lib/dates';
 ---
 
 <BaseLayout routeId="events" seo={events.seo}>
@@ -27,7 +21,7 @@ const formatDate = new Intl.DateTimeFormat('en-US', {
             <h2>{item.title}</h2>
             <p>
               <time datetime={item.date}>
-                {formatDate.format(new Date(item.date))}
+                {formatEventDate(item.date)}
               </time>
               , {item.venue}, {item.town}
             </p>

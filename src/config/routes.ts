@@ -14,7 +14,7 @@ export type RouteId =
   | 'notfound'
   | PageFlag;
 
-export interface RouteDef {
+interface RouteDef {
   id: RouteId;
   path: string;
   navLabel?: string;
@@ -144,23 +144,26 @@ function getRoute(id: RouteId): RouteDef {
   return route;
 }
 
-export function isEnabled(id: RouteId): boolean {
-  const { flag } = getRoute(id);
+function routeEnabled({ flag }: RouteDef): boolean {
   return flag === undefined || features[flag];
 }
 
+export function isEnabled(id: RouteId): boolean {
+  return routeEnabled(getRoute(id));
+}
+
 export function href(id: RouteId, hash?: string): string {
-  const { path, flag } = getRoute(id);
-  if (flag && !features[flag])
-    throw new Error(`Route "${id}" is disabled by features.${flag}`);
-  return hash ? `${path}#${hash.replace(/^#/, '')}` : path;
+  const route = getRoute(id);
+  if (!routeEnabled(route))
+    throw new Error(`Route "${id}" is disabled by features.${route.flag}`);
+  return hash ? `${route.path}#${hash.replace(/^#/, '')}` : route.path;
 }
 
 export const navRoutes = routes.filter(
-  (route) => route.inNav && isEnabled(route.id),
+  (route) => route.inNav && routeEnabled(route),
 );
 export const footerRoutes = routes.filter(
-  (route) => route.inFooter && isEnabled(route.id),
+  (route) => route.inFooter && routeEnabled(route),
 );
 
 export function sitemapFilter(url: string): boolean {
@@ -169,6 +172,6 @@ export function sitemapFilter(url: string): boolean {
     (route) =>
       route.indexable &&
       route.path.replace(/\/$/, '') === pathname &&
-      isEnabled(route.id),
+      routeEnabled(route),
   );
 }

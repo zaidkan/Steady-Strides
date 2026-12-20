@@ -12,15 +12,10 @@ import Section from '../components/Section.astro';
 import { href, isEnabled } from '../config/routes';
 import { approach, approachLabels } from '../content/pages/approach';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatEventDate } from '../lib/dates';
 
 const { upcoming, events, tools, nextStep } = approach;
 const heroPhoto = photos.approachHero;
-const formatDate = new Intl.DateTimeFormat('en-US', {
-  weekday: 'long',
-  month: 'long',
-  day: 'numeric',
-  timeZone: 'UTC',
-});
 ---
 
 <BaseLayout routeId="approach" seo={approach.seo}>
@@ -70,7 +65,7 @@ const formatDate = new Intl.DateTimeFormat('en-US', {
             <p class="event-date">
               {[
                 <time datetime={event.date}>
-                  {formatDate.format(new Date(event.date))}
+                  {formatEventDate(event.date)}
                 </time>,
                 `, ${event.venue}, ${event.town}`,
               ]}

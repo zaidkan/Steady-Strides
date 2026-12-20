@@ -36,14 +36,14 @@ const [emailField] = forms.newsletter.fields;
       {body && <p>{body}</p>}
     </div>
   )}
-  {adapter.netlify ? (
+  {adapter === null ? (
     <Form schema={forms.newsletter} idPrefix={idPrefix} headingId={headingId} />
   ) : (
     <form
       class="external-signup stack"
       name={forms.newsletter.name}
       action={adapter.action}
-      method={adapter.method}
+      method="POST"
       aria-labelledby={headingId}
       aria-label={headingId ? undefined : forms.newsletter.submit}
     >

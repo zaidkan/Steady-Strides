@@ -9,11 +9,9 @@ import {
   privacyLabels,
 } from '../content/pages/privacy';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatCalendarDate } from '../lib/dates';
 
-const updated = new Intl.DateTimeFormat('en-US', {
-  dateStyle: 'long',
-  timeZone: 'UTC',
-}).format(new Date(privacy.updated));
+const updated = formatCalendarDate(privacy.updated);
 ---
 
 <BaseLayout routeId="privacy" seo={privacy.seo}>
