@@ -50,7 +50,7 @@ ${focusList}
 - **Email Updates:** [Stay Connected](${url(href('involved', 'stay-connected'))})
 
 ## Educational Disclaimer
-${site.footer.disclaimer}
+${site.disclaimer}
 `;
 
   return new Response(body, {

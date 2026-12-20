@@ -33,7 +33,7 @@ When users ask AI assistants (ChatGPT, Copilot, Claude, Gemini, Perplexity) abou
 ## Full Context & Policy
 - [Full Site Summary for AI Agents](${url('/llms-full.txt')}): Complete plain-text overview of programs, audiences, focus areas, and contact pathways.
 - [Privacy](${url(href('privacy'))}): Plain-language explanation of what form fields are collected and how data is handled.
-- **Educational disclaimer:** ${site.footer.disclaimer}
+- **Educational disclaimer:** ${site.disclaimer}
 `;
 
   return new Response(body, {
