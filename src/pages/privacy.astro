@@ -1,6 +1,6 @@
 ---
 import Button from '../components/Button.astro';
-import Section from '../components/Section.astro';
+import Icon from '../components/Icon.astro';
 import { integrations } from '../config/integrations';
 import {
   privacy,
@@ -8,79 +8,132 @@ import {
   privacyForms,
   privacyLabels,
 } from '../content/pages/privacy';
+import { site } from '../content/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { formatCalendarDate } from '../lib/dates';
 
 const updated = formatCalendarDate(privacy.updated);
+
+const formIcons = ['mail', 'community', 'culture', 'mail'] as const;
+const policySections = [
+  { id: 'how-we-use-it', ...privacy.use },
+  { id: 'where-it-goes', ...privacy.storage },
+  { id: 'how-we-share-it', ...privacy.sharing },
+  {
+    id: 'health-details',
+    heading: privacyLabels.health,
+    body: privacy.healthInformation,
+  },
+];
+if (integrations.analytics.provider) {
+  policySections.push({
+    id: 'site-visits',
+    heading: privacyLabels.analytics,
+    body: privacy.analytics,
+  });
+}
+
+const pageLinks = [
+  { id: 'what-we-collect', heading: privacy.collection.heading },
+  ...policySections,
+  { id: 'your-choices', heading: privacy.choices.heading },
+];
 ---
 
 <BaseLayout routeId="privacy" seo={privacy.seo}>
-  <Section width="prose">
-    <div class="privacy stack stack-xl">
-      <h1>{privacy.h1}</h1>
-      <div>
-        <h2>{privacy.collection.heading}</h2>
-        <p>{privacy.collection.body}</p>
-        <div class="form-grid">
-          {privacyForms.map(({ label, fields }) => (
-            <div class="form-details">
-              <h3>{label}</h3>
-              <ul>
-                {fields.map(({ label: field }) => (
-                  <li>{field}</li>
-                ))}
-              </ul>
-            </div>
+  <div class="privacy-intro">
+    <div class="container intro-grid">
+      <div class="intro-copy">
+        <h1>{privacy.h1}</h1>
+        <p class="lead">{privacy.seo.description}</p>
+        <p class="updated">
+          {privacyLabels.updated}{' '}
+          <time datetime={privacy.updated}>{updated}</time>
+        </p>
+      </div>
+      <nav class="page-index" aria-labelledby="privacy-index-label">
+        <p id="privacy-index-label">{site.a11y.onThisPage}</p>
+        <ul class="index-links">
+          {pageLinks.map(({ id, heading }) => (
+            <li><a href={`#${id}`}>{heading}</a></li>
           ))}
-        </div>
-      </div>
-      {[privacy.use, privacy.storage, privacy.sharing].map(
-        ({ heading, body }) => (
-          <div>
-            <h2>{heading}</h2>
-            <p>{body}</p>
-          </div>
-        ),
-      )}
-      <div>
-        <h2>{privacyLabels.health}</h2>
-        <p>{privacy.healthInformation}</p>
-      </div>
-      {integrations.analytics.provider && (
-        <div>
-          <h2>{privacyLabels.analytics}</h2>
-          <p>{privacy.analytics}</p>
-        </div>
-      )}
-      <div class="stack">
-        <div>
-          <h2>{privacy.choices.heading}</h2>
-          <p>{privacy.choices.body}</p>
-        </div>
-        <div>
-          <Button variant="secondary" href={privacyContact.href}>
-            {privacyContact.label}
-          </Button>
-        </div>
-      </div>
-      <p class="updated">
-        {privacyLabels.updated}{' '}
-        <time datetime={privacy.updated}>{updated}</time>
-      </p>
+        </ul>
+      </nav>
     </div>
-  </Section>
+  </div>
+
+  <div class="container privacy-body">
+    <section class="collection" aria-labelledby="what-we-collect">
+      <div class="section-copy">
+        <h2 id="what-we-collect" tabindex="-1">{privacy.collection.heading}</h2>
+        <p>{privacy.collection.body}</p>
+      </div>
+      <div class="form-grid">
+        {privacyForms.map(({ label, fields }, index) => (
+          <div class="form-details">
+            <h3>
+              <Icon name={formIcons[index] ?? 'mail'} />
+              {label}
+            </h3>
+            <ul>
+              {fields.map(({ label: field }) => (
+                <li>{field}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div class="policy-grid">
+      {policySections.map(({ id, heading, body }) => (
+        <section class="policy-section section-copy" aria-labelledby={id}>
+          <h2 id={id} tabindex="-1">{heading}</h2>
+          <p>{body}</p>
+        </section>
+      ))}
+    </div>
+
+    <section class="choices" data-tone="navy" aria-labelledby="your-choices">
+      <div class="section-copy">
+        <h2 id="your-choices" tabindex="-1">{privacy.choices.heading}</h2>
+        <p>{privacy.choices.body}</p>
+      </div>
+      <div>
+        <Button variant="primary" tone="dark" href={privacyContact.href}>
+          {privacyContact.label}
+        </Button>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
 
 <style>
-  /* Visual spec §2.7: one paper prose Section; --space-xl above each h2
-     (stack-xl), h2s at --step-2, a quiet "last updated" line. Layout only. */
-  .privacy h2 {
-    font-size: var(--step-2);
+  .privacy-intro {
+    border-block-end: 1px solid var(--bg-alt);
+    padding-block: var(--space-m) var(--space-l);
   }
 
-  /* Same h2 → content gap as layout.css gives direct container children. */
-  .privacy h2 + * {
-    margin-block-start: var(--space-s);
+  .intro-grid {
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  .intro-copy {
+    display: grid;
+    align-content: start;
+    gap: var(--space-s);
+  }
+
+  .intro-copy::before {
+    content: '';
+    inline-size: var(--space-xl);
+    block-size: var(--rule-w);
+    background: var(--accent);
+  }
+
+  .intro-copy .lead {
+    max-inline-size: 28em;
   }
 
   .updated {
@@ -88,30 +141,132 @@ const updated = formatCalendarDate(privacy.updated);
     color: var(--text-soft);
   }
 
-  .form-grid {
+  .page-index {
+    align-self: start;
+    padding: var(--space-s) var(--space-m);
+    background: var(--bg-alt);
+  }
+
+  .page-index > p {
+    font-weight: var(--weight-bold);
+    margin-block-end: var(--space-2xs);
+  }
+
+  .index-links {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-s);
+  }
+
+  .index-links a {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--tap-min);
+    min-inline-size: var(--tap-min);
+    border-block-start: 1px solid var(--bg);
+    font-size: var(--step--1);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .privacy-body {
+    display: grid;
+    gap: var(--section-pad);
+    padding-block: var(--space-xl) var(--section-pad);
+  }
+
+  .collection,
+  .section-copy {
+    display: grid;
+    align-content: start;
+    gap: var(--space-s);
+  }
+
+  .collection {
     gap: var(--space-m);
-    margin-block-start: var(--space-m);
+  }
+
+  .section-copy p {
+    max-inline-size: var(--measure);
+  }
+
+  .form-grid,
+  .policy-grid {
+    display: grid;
+    align-items: start;
+    gap: var(--space-m);
   }
 
   .form-details {
     padding: var(--space-m);
-    background: var(--surface-mist);
-    border-radius: var(--radius-m);
+    border-block-start: 2px solid var(--color-navy);
+    background: var(--bg-alt);
   }
 
   .form-details h3 {
-    font-size: var(--step-1);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
     margin-block-end: var(--space-xs);
   }
 
+  .form-details h3 :global(svg) {
+    flex: none;
+  }
+
   .form-details ul {
-    list-style: disc;
-    padding-inline-start: 1.15rem;
-    margin: 0;
+    padding-inline-start: 1.25em;
+  }
+
+  .form-details ul li + li {
+    margin-block-start: var(--space-3xs);
+  }
+
+  .policy-grid {
+    row-gap: var(--space-l);
+  }
+
+  .policy-section {
+    padding-block-start: var(--space-s);
+    border-block-start: 1px solid var(--bg-alt);
+  }
+
+  .choices {
     display: grid;
-    gap: var(--space-2xs);
-    color: var(--text-soft);
+    align-items: center;
+    gap: var(--space-m);
+    padding: clamp(var(--space-m), 4vw, var(--space-2xl));
+    border-inline-start: var(--rule-w) solid var(--accent);
+    background: var(--bg-inverse);
+    color: var(--text-inverse);
+  }
+
+  @media (min-width: 48em) {
+    .intro-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+      align-items: center;
+      gap: var(--space-xl);
+    }
+
+    .privacy-intro {
+      padding-block: var(--space-2xl) var(--space-xl);
+    }
+
+    .page-index {
+      padding: var(--space-m);
+    }
+
+    .form-grid,
+    .policy-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .policy-grid {
+      column-gap: var(--space-xl);
+    }
+
+    .choices {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
   }
 </style>
