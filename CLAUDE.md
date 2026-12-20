@@ -55,6 +55,7 @@ Every dispatched prompt must include:
 
 ## 4. Source of Truth Order
 1. `docs/owner-content-brief.md` (verbatim owner copy — never paraphrase)
-2. `docs/planning.md` (architecture, tokens, feature flags, unverified stats warnings)
-3. `.kiro/specs/steady-strides-site/` (once Kiro generates `requirements.md`, `design.md`, `tasks.md`)
-4. `.dev/agents/AGENTS.md` & this `CLAUDE.md`
+2. `docs/remaining-tasks.md` (single source of truth for **remaining** code, legal, admin/owner dashboard, and content tasks — check this whenever asked "what do we have to do?")
+3. `docs/planning.md` (architecture, tokens, feature flags, unverified stats warnings)
+4. `.kiro/specs/steady-strides-site/` (once Kiro generates `requirements.md`, `design.md`, `tasks.md`)
+5. `.dev/agents/AGENTS.md` & this `CLAUDE.md`
