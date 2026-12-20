@@ -5,7 +5,8 @@
  * data-input ("touch" | "pointer") on <html> so CSS can adapt
  * cleanly to iPhone/iOS, iPad/tablet, and desktop/large screens.
  */
-export function applyDeviceAttributes(root: HTMLElement = document.documentElement): void {
+function applyDeviceAttributes(): void {
+  const root = document.documentElement;
   const ua = navigator.userAgent || '';
   const touchPoints = navigator.maxTouchPoints || 0;
   const isIOS =
@@ -35,13 +36,11 @@ export function applyDeviceAttributes(root: HTMLElement = document.documentEleme
 
 if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   applyDeviceAttributes();
-  window.addEventListener('resize', () => applyDeviceAttributes(), {
-    passive: true,
-  });
-  window.addEventListener('orientationchange', () => applyDeviceAttributes(), {
+  window.addEventListener('resize', applyDeviceAttributes, { passive: true });
+  window.addEventListener('orientationchange', applyDeviceAttributes, {
     passive: true,
   });
   window
     .matchMedia('(pointer: coarse)')
-    .addEventListener('change', () => applyDeviceAttributes());
+    .addEventListener('change', applyDeviceAttributes);
 }

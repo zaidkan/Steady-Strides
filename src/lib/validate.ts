@@ -4,7 +4,7 @@ export type ValidationField = Pick<
   FieldSchema,
   'name' | 'type' | 'required' | 'maxLength'
 >;
-export type ValidationError = 'required' | 'invalidEmail' | 'tooLong';
+type ValidationError = 'required' | 'invalidEmail' | 'tooLong';
 
 // Match the HTML email input rule so the browser and enhanced form agree.
 const domainLabel = '[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?';

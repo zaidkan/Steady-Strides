@@ -1,0 +1,35 @@
+---
+import Button from './Button.astro';
+import PathSegment from './PathSegment.astro';
+import Section from './Section.astro';
+
+interface Props {
+  links: readonly { label: string; href: string }[];
+}
+
+const { links } = Astro.props;
+---
+
+<Section width="prose" class="end-page">
+  <div class="stack">
+    <slot />
+    <div class="cluster">
+      {links.map(({ label, href }) => (
+        <Button variant="secondary" href={href}>{label}</Button>
+      ))}
+    </div>
+    <PathSegment variant="end" class="end-mark" />
+  </div>
+</Section>
+
+<style>
+  /* Thanks and 404 share the end-page layout in visual spec §2.7. */
+  :global(.section.end-page[data-tone]) {
+    padding-block-start: calc(2 * var(--section-pad));
+  }
+
+  :global(svg.path.end-mark[data-variant]) {
+    inline-size: min(100%, 10rem);
+    margin-inline-start: 0;
+  }
+</style>

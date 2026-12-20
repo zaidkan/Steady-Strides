@@ -38,19 +38,16 @@ const others = [forms.volunteer, forms.partner, forms.newsletter];
 </div>
 
 <script>
+  import type { FormConfig } from '../../scripts/form-enhance';
+
   // Fixture only: put each copy in its state the way form-enhance.ts does
   // (same attributes, same copy from the form's config). No network.
-  interface Config {
-    fields: { name: string; required?: boolean }[];
-    messages: { required: Record<string, string>; sending: string };
-  }
-
   for (const wrap of document.querySelectorAll<HTMLElement>(
     '[data-fixture-state]',
   )) {
     const form = wrap.querySelector<HTMLFormElement>('form[data-form-config]');
     if (!form) continue;
-    const config = JSON.parse(form.dataset.formConfig ?? '{}') as Config;
+    const config = JSON.parse(form.dataset.formConfig ?? '{}') as FormConfig;
     const submit = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
     const state = wrap.dataset.fixtureState;
 
@@ -60,7 +57,7 @@ const others = [forms.volunteer, forms.partner, forms.newsletter];
         .filter((field) => field.required)
         .map((field) => {
           const control = form.elements.namedItem(field.name) as HTMLElement;
-          const message = config.messages.required[field.name] ?? field.name;
+          const message = field.requiredMessage ?? field.name;
           const block = document.getElementById(`${control.id}-error`)!;
           control.setAttribute('aria-invalid', 'true');
           block.querySelector('[data-field-error]')!.textContent = message;

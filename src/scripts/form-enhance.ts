@@ -1,9 +1,8 @@
 import { validateForm, type ValidationField } from '../lib/validate';
 
-interface FormConfig {
-  fields: ValidationField[];
+export interface FormConfig {
+  fields: (ValidationField & { requiredMessage?: string })[];
   messages: {
-    required: Partial<Record<string, string>>;
     invalidEmail: string;
     tooLong: string;
     sending: string;
@@ -64,7 +63,7 @@ function enhance(form: HTMLFormElement, params: URLSearchParams): void {
       control.setAttribute('aria-invalid', 'true');
       const message =
         error === 'required'
-          ? (messages.required[field.name] ??
+          ? (field.requiredMessage ??
             control.labels?.[0]?.textContent?.trim() ??
             field.name)
           : messages[error].replace('{max}', String(field.maxLength));

@@ -3,6 +3,7 @@ import { integrations } from '../config/integrations';
 import { href } from '../config/routes';
 import { forms } from '../content/forms';
 import type { FormSchema } from '../content/types';
+import type { FormConfig } from '../scripts/form-enhance';
 import Button from './Button.astro';
 import FormField from './FormField.astro';
 import Icon from './Icon.astro';
@@ -16,20 +17,21 @@ export interface Props {
 const { schema, idPrefix, headingId } = Astro.props;
 const action = `${integrations.forms.successPath}?form=${schema.name}`;
 const validationCopy = forms.ui;
+const requiredCopy: Partial<Record<string, string>> = validationCopy.required;
 const config = {
   fields: schema.fields.map(({ name, type, required, maxLength }) => ({
     name,
     type,
     required,
     maxLength,
+    requiredMessage: required ? requiredCopy[name] : undefined,
   })),
   messages: {
-    required: validationCopy.required,
     invalidEmail: validationCopy.invalidEmail,
     tooLong: validationCopy.tooLong,
     sending: validationCopy.sending,
   },
-};
+} satisfies FormConfig;
 ---
 
 <div>
@@ -92,8 +94,9 @@ const config = {
 </div>
 
 <script>
-  // Keep the enhancement in external chunks for the site's script policy.
-  void import('../scripts/form-enhance').then(({ init }) => init());
+  import { init } from '../scripts/form-enhance';
+
+  init();
 </script>
 
 <style>

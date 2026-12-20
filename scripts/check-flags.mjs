@@ -7,8 +7,6 @@ import { features } from '../src/config/features.ts';
 
 export const pageFlags = ['resources', 'news', 'events', 'reports'];
 
-const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
 /**
  * @param {string} [directory]
  * @param {Record<string, boolean>} [state]
@@ -30,10 +28,11 @@ export function checkFlags(directory = 'dist', state = features) {
   for (const flag of pageFlags) {
     const path = `/${flag}/`;
     const page = join(directory, flag, 'index.html');
+    const escapedFlag = RegExp.escape(flag);
     const link = new RegExp(
-      `href=["'](?:https?://[^/"']+)?/${escape(flag)}(?:[/?#"'])`,
+      `href=["'](?:https?://[^/"']+)?/${escapedFlag}(?:[/?#"'])`,
     );
-    const loc = new RegExp(`<loc>[^<]*/${escape(flag)}/[^<]*</loc>`);
+    const loc = new RegExp(`<loc>[^<]*/${escapedFlag}/[^<]*</loc>`);
 
     if (state[flag]) {
       if (!existsSync(page)) problems.push(`${path}: enabled but not built`);

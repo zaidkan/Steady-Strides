@@ -1,28 +1,16 @@
 ---
-import Button from '../components/Button.astro';
-import PathSegment from '../components/PathSegment.astro';
-import Section from '../components/Section.astro';
+import EndPage from '../components/EndPage.astro';
 import { thanks, thanksMessages } from '../content/pages/thanks';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout routeId="thanks" seo={thanks.seo} noindex>
-  <Section width="prose" class="end-page">
-    <div class="stack">
-      <h1 id="thanks-heading">{thanks.h1}</h1>
-      <p id="thanks-body" data-messages={JSON.stringify(thanksMessages)}>
-        {thanks.body}
-      </p>
-      <div class="cluster">
-        {thanks.links.map(({ label, href }) => (
-          <Button variant="secondary" href={href}>
-            {label}
-          </Button>
-        ))}
-      </div>
-      <PathSegment variant="end" class="end-mark" />
-    </div>
-  </Section>
+  <EndPage links={thanks.links}>
+    <h1 id="thanks-heading">{thanks.h1}</h1>
+    <p id="thanks-body" data-messages={JSON.stringify(thanksMessages)}>
+      {thanks.body}
+    </p>
+  </EndPage>
 </BaseLayout>
 
 <script>
@@ -37,17 +25,3 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     }
   }
 </script>
-
-<style>
-  /* Visual spec §2.7 (Thanks = 404): paper prose, double section padding on
-     top, h1, body, links, then a static PathSegment `end` under the links,
-     left-aligned and at most 10rem wide. Layout only. */
-  :global(.section.end-page[data-tone]) {
-    padding-block-start: calc(2 * var(--section-pad));
-  }
-
-  :global(svg.path.end-mark[data-variant]) {
-    inline-size: min(100%, 10rem);
-    margin-inline-start: 0;
-  }
-</style>
