@@ -1,4 +1,4 @@
 export { default as logoFull } from './logo-full.png';
 export { default as logoMark } from './logo-mark.png';
 
-export const logoReversed = null;
+export { default as logoReversed } from './logo-reversed.png';

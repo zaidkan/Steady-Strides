@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import { logoReversed } from '../assets/brand';
 import { features } from '../config/features';
 import { footerRoutes, href } from '../config/routes';
 import { site } from '../content/site';
@@ -27,7 +29,16 @@ const socialIcons: Partial<Record<string, IconName>> = {
 <footer class="site-footer" data-tone="navy">
   <div class="container footer-inner">
     <div class="footer-brand">
-      <p class="wordmark">{site.name}</p>
+      <Image
+        class="logo"
+        src={logoReversed}
+        alt={site.name}
+        width={240}
+        widths={[240, 480, 720]}
+        sizes="15rem"
+        format="webp"
+        quality={95}
+      />
       <p class="mission">{site.footer.mission}</p>
     </div>
 
@@ -115,21 +126,11 @@ const socialIcons: Partial<Record<string, IconName>> = {
     margin-block-start: var(--space-s);
   }
 
-  .wordmark {
-    font-family: var(--font-display);
-    font-size: var(--step-2);
-    font-weight: var(--weight-bold);
-    line-height: var(--leading-heading);
-  }
-
-  /* The gold rule: decorative, and only ever on navy. */
-  .wordmark::after {
-    content: '';
+  .logo {
     display: block;
-    inline-size: var(--space-xl);
-    block-size: 3px;
-    margin-block-start: var(--space-s);
-    background: var(--accent);
+    inline-size: calc(2.5 * var(--space-3xl));
+    max-inline-size: 100%;
+    block-size: auto;
   }
 
   .mission {
