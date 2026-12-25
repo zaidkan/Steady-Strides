@@ -167,6 +167,12 @@ const joinSplit = Boolean(joinPhoto) || !IS_PRODUCTION;
     pointer-events: none;
   }
 
+  /* This one lands right above the heading. Two paper sections meet here, so
+     there is room to lift it clear of the text. */
+  :global(#who-we-are > .container > .path-in) {
+    inset-block-end: calc(100% + var(--space-s));
+  }
+
   /* end: right side, as tall as the padding, width from its 5/2 box. */
   :global(.section > .container > .path-end) {
     display: flex;

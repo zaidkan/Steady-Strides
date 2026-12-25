@@ -42,6 +42,7 @@ const geometry = {
     gold: 'M372 30C368 92 304 114 204 116C140 118 100 118 72 118',
   },
 }[variant];
+const length = variant === 'hero' ? 1 : undefined;
 ---
 
 <svg
@@ -53,15 +54,16 @@ const geometry = {
   aria-hidden="true"
   focusable="false"
 >
-  <path class="strand navy" d={geometry.navy} pathLength="1"></path>
-  <path class="strand gold" d={geometry.gold} pathLength="1"></path>
+  <path class="strand navy" d={geometry.navy} pathLength={length}></path>
+  <path class="strand gold" d={geometry.gold} pathLength={length}></path>
 </svg>
 
 <style>
   /* Base state is fully drawn and undashed: no-animation, reduced-motion,
      print, and screenshots all see the complete path. (Chrome measures the
      dashes of a non-scaling stroke in screen pixels, so a resting dash of
-     pathLength 1 cut the end off any path drawn larger than its viewBox.) */
+     pathLength 1 cut the end off any path drawn larger than its viewBox.
+     Only the hero has a pathLength; connectors are measured instead.) */
   .path {
     display: block;
     overflow: visible;
@@ -108,44 +110,76 @@ const geometry = {
     }
   }
 
-  /* 1.15 covers the hero at its largest, 28rem over a 400-unit viewBox. */
+  /* --dash is a little over the hero's largest scale: its width over the
+     400-unit viewBox, 12rem on phones and 28rem from 48em. --drift-max is
+     less than the space below it. */
+  .path[data-variant='hero'] {
+    --dash: 0.5;
+    --drift-max: 14px;
+  }
+
+  @media (min-width: 48em) {
+    .path[data-variant='hero'] {
+      --dash: 1.15;
+      --drift-max: 44px;
+    }
+  }
+
   @keyframes path-draw {
     from {
-      stroke-dasharray: 1.15 9;
-      stroke-dashoffset: 1.15;
+      stroke-dasharray: var(--dash) 9;
+      stroke-dashoffset: var(--dash);
     }
 
     to {
-      stroke-dasharray: 1.15 9;
+      stroke-dasharray: var(--dash) 9;
       stroke-dashoffset: 0;
     }
   }
 
-  /* §4.2 item 1: the hero draws once on load. */
-  @media (prefers-reduced-motion: no-preference) {
+  /* §4.2 item 1: the hero draws once on load, then drifts with scroll. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .path[data-motion][data-variant='hero'] {
+      transform: translateY(calc(var(--drift, 0) * var(--drift-max)));
+    }
+
     .path[data-motion][data-variant='hero'] .strand {
       animation: path-draw var(--dur-path) var(--ease-out) backwards;
     }
 
     .path[data-motion][data-variant='hero'] .gold {
-      animation-delay: 150ms;
+      animation-delay: 240ms;
     }
   }
 
-  /* §4.2 item 2: connectors draw with scroll, once. scripts/motion.ts lowers
-     --undrawn from 1 to 0 and never raises it, then drops data-drawing. They
-     run sideways, so a moving clip edge draws them. 75% spans the strands. */
+  /* §4.2 item 2: connectors draw along their curve with scroll, once.
+     scripts/motion.ts sets --length to each strand's length in screen pixels
+     (what a non-scaling stroke's dashes are measured in), raises --drawn from
+     0 to 1, then drops data-drawing. Gold joins just after navy. */
   @media screen and (prefers-reduced-motion: no-preference) {
-    .path[data-drawing] {
-      clip-path: inset(-4px -4px -4px calc(var(--undrawn) * 75%));
+    .path[data-drawing] .strand {
+      --share: var(--drawn, 0);
+
+      stroke-dasharray: var(--length) calc(2 * var(--length));
+      stroke-dashoffset: calc(var(--length) * (1 - var(--share)));
     }
 
-    .path[data-drawing][data-variant='to-right'] {
-      clip-path: inset(-4px calc(var(--undrawn) * 75%) -4px -4px);
+    .path[data-drawing] .gold {
+      --share: max(0, (var(--drawn, 0) - 0.12) / 0.88);
+    }
+  }
+
+  /* A connector on screen at load must not flash complete before the script
+     runs. If the script never arrives, it appears after two seconds. */
+  @media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .path[data-motion='on']:not([data-variant='hero']) {
+      animation: path-wait 2s step-end;
     }
 
-    .path[data-drawing][data-variant='end'] {
-      clip-path: inset(-4px -4px -4px calc(var(--undrawn) * 100%));
+    @keyframes path-wait {
+      from {
+        visibility: hidden;
+      }
     }
   }
 
