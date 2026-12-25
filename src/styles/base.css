@@ -167,13 +167,13 @@ address {
  */
 @media screen and (prefers-reduced-motion: no-preference) {
   [data-reveal='cards'] > [data-seen='yes'] {
-    animation: card-settle 600ms var(--ease-out) backwards;
-    animation-delay: calc(var(--reveal-order, 0) * 80ms);
+    animation: card-settle 800ms var(--ease-out) backwards;
+    animation-delay: calc(var(--reveal-order, 0) * 110ms);
   }
 
   @keyframes card-settle {
     from {
-      transform: translateY(1.25rem);
+      transform: translateY(2rem) scale(0.97);
     }
   }
 
@@ -187,8 +187,8 @@ address {
   }
 
   [data-reveal='cards'] > [data-seen='yes'] svg[data-icon] > * {
-    transition: stroke-dashoffset 900ms var(--ease-out);
-    transition-delay: calc(var(--reveal-order, 0) * 80ms + 250ms);
+    transition: stroke-dashoffset 1000ms var(--ease-out);
+    transition-delay: calc(var(--reveal-order, 0) * 110ms + 220ms);
   }
 }
 
