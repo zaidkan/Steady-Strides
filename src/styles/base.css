@@ -159,6 +159,36 @@ address {
   outline-color: var(--focus-dark);
 }
 
+/*
+ * MOT-01: cards settle into place once, and their line icons draw. Text is
+ * never faded or hidden, so it can always be read, found and audited.
+ * scripts/motion.ts sets data-seen on items that start below the fold.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal='cards'] > [data-seen='no'] {
+    transform: translateY(1.25rem);
+  }
+
+  [data-reveal='cards'] > [data-seen='yes'] {
+    transition: transform 500ms var(--ease-out);
+    transition-delay: calc(var(--reveal-order, 0) * 80ms);
+  }
+
+  /* 100 is longer than any single stroke in Icon.astro. */
+  [data-reveal='cards'] > [data-seen] svg[data-icon] > * {
+    stroke-dasharray: 100;
+  }
+
+  [data-reveal='cards'] > [data-seen='no'] svg[data-icon] > * {
+    stroke-dashoffset: 100;
+  }
+
+  [data-reveal='cards'] > [data-seen='yes'] svg[data-icon] > * {
+    transition: stroke-dashoffset 900ms var(--ease-out);
+    transition-delay: calc(var(--reveal-order, 0) * 80ms + 100ms);
+  }
+}
+
 .visually-hidden,
 .skip-link:not(:focus) {
   position: absolute;

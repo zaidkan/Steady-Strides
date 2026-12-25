@@ -58,8 +58,10 @@ const geometry = {
 </svg>
 
 <style>
-  /* Base state is fully drawn: no-animation, reduced-motion, print, and
-     screenshots all see the complete path. Undrawn exists only in keyframes. */
+  /* Base state is fully drawn and undashed: no-animation, reduced-motion,
+     print, and screenshots all see the complete path. (Chrome measures the
+     dashes of a non-scaling stroke in screen pixels, so a resting dash of
+     pathLength 1 cut the end off any path drawn larger than its viewBox.) */
   .path {
     display: block;
     overflow: visible;
@@ -68,8 +70,6 @@ const geometry = {
   .strand {
     fill: none;
     stroke-linecap: round;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
     vector-effect: non-scaling-stroke;
   }
 
@@ -108,12 +108,15 @@ const geometry = {
     }
   }
 
+  /* 1.15 covers the hero at its largest, 28rem over a 400-unit viewBox. */
   @keyframes path-draw {
     from {
-      stroke-dashoffset: 1;
+      stroke-dasharray: 1.15 9;
+      stroke-dashoffset: 1.15;
     }
 
     to {
+      stroke-dasharray: 1.15 9;
       stroke-dashoffset: 0;
     }
   }
@@ -121,7 +124,7 @@ const geometry = {
   /* §4.2 item 1: the hero draws once on load. */
   @media (prefers-reduced-motion: no-preference) {
     .path[data-motion][data-variant='hero'] .strand {
-      animation: path-draw var(--dur-path) var(--ease-out) both;
+      animation: path-draw var(--dur-path) var(--ease-out) backwards;
     }
 
     .path[data-motion][data-variant='hero'] .gold {
@@ -129,37 +132,26 @@ const geometry = {
     }
   }
 
-  /* §4.2 item 2: connectors draw with scroll. Unsupported browsers keep the
-     drawn base state. */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .path[data-motion]:not([data-variant='hero']) {
-        view-timeline: --path-segment block;
-      }
+  /* §4.2 item 2: connectors draw with scroll, once. scripts/motion.ts lowers
+     --undrawn from 1 to 0 and never raises it, then drops data-drawing. They
+     run sideways, so a moving clip edge draws them. 75% spans the strands. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .path[data-drawing] {
+      clip-path: inset(-4px -4px -4px calc(var(--undrawn) * 75%));
+    }
 
-      .path[data-motion]:not([data-variant='hero']) .strand {
-        /* Longhands only: a minifier folds animation + animation-timeline
-           into one shorthand, which Chrome rejects. */
-        animation-name: path-draw;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: --path-segment;
-        animation-range: entry 0% cover 65%;
-      }
+    .path[data-drawing][data-variant='to-right'] {
+      clip-path: inset(-4px calc(var(--undrawn) * 75%) -4px -4px);
+    }
+
+    .path[data-drawing][data-variant='end'] {
+      clip-path: inset(-4px -4px -4px calc(var(--undrawn) * 100%));
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .path * {
+  @media print, (prefers-reduced-motion: reduce) {
+    .path .strand {
       animation: none !important;
-      stroke-dashoffset: 0;
-    }
-  }
-
-  @media print {
-    .path * {
-      animation: none !important;
-      stroke-dashoffset: 0;
     }
   }
 </style>

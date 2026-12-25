@@ -83,5 +83,10 @@ const styles = [tokensCss, baseCss, layoutCss, fontsCss].join('\n');
     </main>
     <Footer />
     <MobileCTABar current={routeId} />
+    <script>
+      import { init } from '../scripts/motion';
+
+      init();
+    </script>
   </body>
 </html>

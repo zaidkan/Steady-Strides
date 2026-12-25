@@ -34,5 +34,10 @@ const fixtures = import.meta.glob<AstroComponentFactory>('./fixtures/*.astro', {
         );
       })}
     </main>
+    <script>
+      import { init } from '../scripts/motion';
+
+      init();
+    </script>
   </body>
 </html>

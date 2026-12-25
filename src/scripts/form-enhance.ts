@@ -113,6 +113,8 @@ function enhance(form: HTMLFormElement, params: URLSearchParams): void {
     }
 
     sending = true;
+    // The shorter "sending" label must not shrink the button.
+    submit.style.minInlineSize = `${submit.offsetWidth}px`;
     submit.disabled = true;
     submit.setAttribute('aria-busy', 'true');
     submit.textContent = messages.sending;
@@ -141,6 +143,7 @@ function enhance(form: HTMLFormElement, params: URLSearchParams): void {
       submit.disabled = false;
       submit.removeAttribute('aria-busy');
       submit.textContent = submitLabel;
+      submit.style.minInlineSize = '';
       status.textContent = '';
     }
   });

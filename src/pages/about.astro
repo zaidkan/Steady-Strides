@@ -129,7 +129,7 @@ const jsonLd = [
 
   {showTeam && (
     <Section id="our-team" heading={about.teamHeading}>
-      <ul class="grid-auto">
+      <ul class="grid-auto" data-reveal="cards">
         {team.length > 0
           ? team.map((member) => <TeamMember {...member} />)
           : [1, 2, 3].map(() => (
