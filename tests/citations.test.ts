@@ -1,3 +1,4 @@
+import { experimental_AstroContainer } from 'astro/container';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type {
   CitationIndex,
@@ -24,6 +25,8 @@ const noLink = 'ohio-alliance-vinton';
 const cdc = 'cdc-appalachia';
 const ohio = 'ohio-u-diabetes-belt';
 const kff = 'kff-diabetes-deaths';
+// Cold component transforms and private-document reads can exceed Vitest's default.
+const coldLoadTest = { timeout: 30_000 };
 
 beforeEach(() => {
   vi.resetModules();
@@ -32,11 +35,6 @@ beforeEach(() => {
 });
 
 afterEach(() => vi.unstubAllEnvs());
-
-async function renderer() {
-  const { experimental_AstroContainer } = await import('astro/container');
-  return experimental_AstroContainer.create();
-}
 
 describe('citation index', () => {
   it('numbers linked sources from verified claims in first-appearance order', async () => {
@@ -69,7 +67,7 @@ describe('citation index', () => {
     ).toThrow(`Unknown source ID unknown for claim ${first}`);
   });
 
-  it('validates any claims introduced by the Why page against the owner brief', async () => {
+  it('validates any claims introduced by the Why page against the owner brief', coldLoadTest, async () => {
     const { why }: { why: Partial<WhyContent> } =
       await import('../src/content/pages/why');
     const { registry } = await import('../src/content/helpers');
@@ -108,7 +106,7 @@ describe('strict citation guard', () => {
     );
   });
 
-  it('keeps a component-level backstop when no index was built for an unverified claim', async () => {
+  it('keeps a component-level backstop when no index was built for an unverified claim', coldLoadTest, async () => {
     vi.stubEnv('SS_STRICT', '1');
     const { requireCited } = await import('../src/lib/citations');
     const { default: Claim } = await import('../src/components/Claim.astro');
@@ -119,7 +117,7 @@ describe('strict citation guard', () => {
       claimIdsBySource: new Map(),
     };
     expect(() => requireCited(claim)).toThrow(`Unverified claim ${first}`);
-    const container = await renderer();
+    const container = await experimental_AstroContainer.create();
     await expect(
       container.renderToString(Claim, { props: { claim, index } }),
     ).rejects.toThrow(`Unverified claim ${first}`);
@@ -127,10 +125,10 @@ describe('strict citation guard', () => {
 });
 
 describe('citation rendering', () => {
-  it('marks unverified text and distinguishes broken source links in preview', async () => {
+  it('marks unverified text and distinguishes broken source links in preview', coldLoadTest, async () => {
     const { buildCitationIndex } = await import('../src/lib/citations');
     const { default: Claim } = await import('../src/components/Claim.astro');
-    const container = await renderer();
+    const container = await experimental_AstroContainer.create();
     const unverified = example(first, [cdc]);
     const missing = example(third, [noLink], 'verified');
     const index = buildCitationIndex([unverified, missing]);
@@ -147,13 +145,13 @@ describe('citation rendering', () => {
     expect(missingPreview).not.toContain('href=');
   });
 
-  it('hides unverified or unlinked claims in production and keeps valid footnotes', async () => {
+  it('hides unverified or unlinked claims in production and keeps valid footnotes', coldLoadTest, async () => {
     vi.stubEnv('CONTEXT', 'production');
     const { buildCitationIndex } = await import('../src/lib/citations');
     const { default: Claim } = await import('../src/components/Claim.astro');
     const { default: SourceList } =
       await import('../src/components/SourceList.astro');
-    const container = await renderer();
+    const container = await experimental_AstroContainer.create();
     const hidden = [
       example(first, [ohio]),
       example(second, [noLink], 'verified'),
