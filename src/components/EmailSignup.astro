@@ -96,7 +96,7 @@ const [emailField] = forms.newsletter.fields;
 
   @media (min-width: 48em) {
     .email-signup[data-layout='inline']
-      :global(:is(.netlify-form, .external-signup)) {
+      :global(:is(.netlify-form, .external-signup):not([hidden])) {
       display: grid;
       /* REV-01: the input gives way (min 10rem) so the button keeps its
          one-line label in the 48-64em split column (~330px at 768). */

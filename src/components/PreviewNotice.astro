@@ -2,7 +2,6 @@
 import { flags } from '../content/flags';
 import { previewNotice } from '../content/future/preview-notice';
 import { why } from '../content/pages/why';
-import type { ClaimEntry, FlagId, WhyContent } from '../content/types';
 import { IS_PRODUCTION } from '../lib/env';
 import { missingAtLaunch } from '../lib/launch';
 
@@ -10,9 +9,8 @@ export interface Props {}
 
 const missing = [...missingAtLaunch]
   .sort()
-  .map((id: FlagId) => `${id} ${flags[id]?.title ?? ''}`.trim());
-const claims: ClaimEntry[] = (why as Partial<WhyContent>).claims ?? [];
-const unsourced = claims
+  .map((id) => `${id} ${flags[id].title}`);
+const unsourced = why.claims
   .filter((claim) => claim.status !== 'verified')
   .map((claim) => claim.id);
 const show = !IS_PRODUCTION && (missing.length > 0 || unsourced.length > 0);
@@ -52,6 +50,15 @@ const show = !IS_PRODUCTION && (missing.length > 0 || unsourced.length > 0);
 )}
 
 <style>
+  @font-face {
+    font-family: 'Preview Notice Atkinson';
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: optional;
+    src: url('@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2')
+      format('woff2');
+  }
+
   .preview-notice {
     padding: 0 var(--container-pad);
     border-block-end: 2px dashed var(--border);
@@ -62,6 +69,9 @@ const show = !IS_PRODUCTION && (missing.length > 0 || unsourced.length > 0);
 
   /* Native marker kept (display stays list-item); 44px tap target. */
   summary {
+    /* Keep the first painted font when the web font arrives late. */
+    font-family: 'Preview Notice Atkinson', 'Atkinson Hyperlegible Next',
+      'Atkinson Fallback', system-ui, sans-serif;
     min-block-size: var(--tap-min);
     padding-block: calc((var(--tap-min) - 1lh) / 2);
     cursor: pointer;
