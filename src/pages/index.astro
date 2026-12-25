@@ -125,8 +125,8 @@ const joinSplit = Boolean(joinPhoto) || !IS_PRODUCTION;
       body={joinUs.signup.body}
       layout="inline"
     />
-    <div class="path-in path-end">
-      <PathSegment variant="end" />
+    <div class="path-in path-join">
+      <PathSegment variant="to-left" />
     </div>
   </Section>
 </BaseLayout>
@@ -173,15 +173,14 @@ const joinSplit = Boolean(joinPhoto) || !IS_PRODUCTION;
     inset-block-end: calc(100% + var(--space-s));
   }
 
-  /* end: right side, as tall as the padding, width from its 5/2 box. */
-  :global(.section > .container > .path-end) {
-    display: flex;
-    justify-content: flex-end;
+  /* Also lands above its heading, so it is lifted too. The section above is a
+     different color: shorter by the same amount, it starts at the boundary. */
+  :global(#join-us > .container > .path-join) {
+    inset-block-end: calc(100% + var(--space-s));
   }
 
-  :global(.section > .container > .path-end > svg.path) {
-    inline-size: auto;
-    block-size: var(--section-pad);
+  :global(#join-us > .container > .path-join > svg.path) {
+    block-size: calc(var(--section-pad) - var(--space-s));
   }
 
   .join-links a {
