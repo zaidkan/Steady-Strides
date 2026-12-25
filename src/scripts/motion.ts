@@ -56,19 +56,17 @@ function drawPaths(): void {
 
 /** Children of [data-reveal] settle once; those arriving together stagger. */
 function revealOnce(): void {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries
-        .filter((entry) => entry.isIntersecting)
-        .forEach(({ target }, index) => {
-          const item = target as HTMLElement;
-          item.style.setProperty('--reveal-order', String(index));
-          item.dataset.seen = 'yes';
-          observer.unobserve(item);
-        });
-    },
-    { threshold: 0.2 },
-  );
+  // Fires at the first visible pixel, so the starting offset is never seen.
+  const observer = new IntersectionObserver((entries) => {
+    entries
+      .filter((entry) => entry.isIntersecting)
+      .forEach(({ target }, index) => {
+        const item = target as HTMLElement;
+        item.style.setProperty('--reveal-order', String(index));
+        item.dataset.seen = 'yes';
+        observer.unobserve(item);
+      });
+  });
   for (const item of document.querySelectorAll<HTMLElement>(
     '[data-reveal] > *',
   )) {

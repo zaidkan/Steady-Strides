@@ -161,17 +161,20 @@ address {
 
 /*
  * MOT-01: cards settle into place once, and their line icons draw. Text is
- * never faded or hidden, so it can always be read, found and audited.
+ * never faded, and waiting cards sit at their real position (an offset card
+ * leaves its list, and axe then cannot tell what is behind its text).
  * scripts/motion.ts sets data-seen on items that start below the fold.
  */
 @media screen and (prefers-reduced-motion: no-preference) {
-  [data-reveal='cards'] > [data-seen='no'] {
-    transform: translateY(1.25rem);
+  [data-reveal='cards'] > [data-seen='yes'] {
+    animation: card-settle 600ms var(--ease-out) backwards;
+    animation-delay: calc(var(--reveal-order, 0) * 80ms);
   }
 
-  [data-reveal='cards'] > [data-seen='yes'] {
-    transition: transform 500ms var(--ease-out);
-    transition-delay: calc(var(--reveal-order, 0) * 80ms);
+  @keyframes card-settle {
+    from {
+      transform: translateY(1.25rem);
+    }
   }
 
   /* 100 is longer than any single stroke in Icon.astro. */
@@ -185,7 +188,7 @@ address {
 
   [data-reveal='cards'] > [data-seen='yes'] svg[data-icon] > * {
     transition: stroke-dashoffset 900ms var(--ease-out);
-    transition-delay: calc(var(--reveal-order, 0) * 80ms + 100ms);
+    transition-delay: calc(var(--reveal-order, 0) * 80ms + 250ms);
   }
 }
 
