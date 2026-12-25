@@ -55,6 +55,19 @@ const Wrapper = credit ? 'figure' : 'div';
     object-fit: cover;
   }
 
+  /* Set by scripts/motion.ts only while the file is really loading. The box
+     is already reserved, and the alt text stays readable on both colors. */
+  .responsive-image :global(img[data-loading]) {
+    background-color: var(--bg-alt);
+    animation: image-loading 1.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes image-loading {
+    to {
+      background-color: var(--color-paper);
+    }
+  }
+
   /* Only override the ratio when one is asked for. Without it the browser
      keeps the width/height attribute ratio, so the box is reserved before
      the file loads (no layout shift). */

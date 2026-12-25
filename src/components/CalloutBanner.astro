@@ -11,7 +11,7 @@ const { text, tone = 'navy', cta } = Astro.props;
 ---
 
 <div class="callout" data-tone={tone}>
-  <div class="container callout-inner">
+  <div class="container callout-inner" data-reveal="rule">
     <p>{text}</p>
     {cta && (
       <Button href={cta.href} variant="primary" tone="dark">
@@ -57,5 +57,17 @@ const { text, tone = 'navy', cta } = Astro.props;
     block-size: var(--rule-w);
     margin-block-end: var(--space-m);
     background: var(--accent);
+    transform-origin: left;
+  }
+
+  /* The gold rule draws once when the banner arrives (scripts/motion.ts). */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    p[data-seen='no']::before {
+      transform: scaleX(0);
+    }
+
+    p[data-seen='yes']::before {
+      transition: transform 700ms var(--ease-out) 300ms;
+    }
   }
 </style>

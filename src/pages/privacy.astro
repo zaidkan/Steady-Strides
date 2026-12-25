@@ -70,7 +70,7 @@ const pageLinks = [
         <h2 id="what-we-collect" tabindex="-1">{privacy.collection.heading}</h2>
         <p>{privacy.collection.body}</p>
       </div>
-      <div class="form-grid">
+      <div class="form-grid" data-reveal="cards">
         {privacyForms.map(({ label, fields }, index) => (
           <div class="form-details">
             <h3>
@@ -87,7 +87,7 @@ const pageLinks = [
       </div>
     </section>
 
-    <div class="policy-grid">
+    <div class="policy-grid" data-reveal="cards">
       {policySections.map(({ id, heading, body }) => (
         <section class="policy-section section-copy" aria-labelledby={id}>
           <h2 id={id} tabindex="-1">{heading}</h2>

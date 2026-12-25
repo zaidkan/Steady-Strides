@@ -72,8 +72,10 @@ const attributes = {
 )}
 
 <style>
-  /* Visual spec §3 Button. Hover changes color only (design §4.2 item 6):
-     token colors, no tints, no transform, no shadow. */
+  /* Visual spec §3 Button, plus MOT-01: a press dips the button, a click
+     sends out one ring (::after, played by scripts/motion.ts), and a mouse
+     hover draws a small smile under the label (::before). Pseudo-elements
+     only: form-enhance replaces the label with textContent. */
   .button {
     --button-bg: var(--color-navy);
     --button-ink: var(--color-paper);
@@ -81,7 +83,9 @@ const attributes = {
     --button-hover-bg: var(--color-ink-soft);
     --button-hover-ink: var(--button-ink);
     --button-hover-border: var(--button-hover-bg);
+    --button-mark: var(--accent);
 
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -102,7 +106,34 @@ const attributes = {
     transition:
       background-color var(--dur-fast) linear,
       border-color var(--dur-fast) linear,
-      color var(--dur-fast) linear;
+      color var(--dur-fast) linear,
+      transform var(--dur-fast) var(--ease-out);
+  }
+
+  .button::before,
+  .button::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+  }
+
+  /* An outline takes no layout and cannot cause sideways scroll. */
+  .button::after {
+    inset: -2px;
+    border-radius: inherit;
+    outline: 2px solid var(--button-mark);
+    opacity: 0;
+  }
+
+  .button::before {
+    inset-block-end: 3px;
+    inset-inline-start: calc(50% - 1.25rem);
+    inline-size: 2.5rem;
+    block-size: 0.4375rem;
+    background-color: var(--button-mark);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 7'%3E%3Cpath d='M2 1.5C11 6.5 29 6.5 38 1.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    clip-path: inset(0 100% 0 0);
   }
 
   /* On navy: primary is a white fill. */
@@ -140,6 +171,7 @@ const attributes = {
     --button-ink: var(--color-navy);
     --button-hover-bg: var(--accent);
     --button-hover-border: var(--accent-text);
+    --button-mark: var(--color-navy);
   }
 
   .button[data-size='l'] {
@@ -147,10 +179,32 @@ const attributes = {
     padding-inline: var(--space-l);
   }
 
-  .button:not([aria-disabled='true']):hover {
+  .button:not([aria-disabled='true']):active {
     background-color: var(--button-hover-bg);
     border-color: var(--button-hover-border);
     color: var(--button-hover-ink);
+  }
+
+  /* Mouse only, so the hover color cannot stick after a tap. */
+  @media (hover: hover) and (pointer: fine) {
+    .button:not([aria-disabled='true']):hover {
+      background-color: var(--button-hover-bg);
+      border-color: var(--button-hover-border);
+      color: var(--button-hover-ink);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .button:not([aria-disabled='true'], [aria-busy='true']):active {
+      transform: scale(0.97);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .button:not([aria-disabled='true'], [aria-busy='true']):hover::before {
+      clip-path: inset(0);
+      transition: clip-path 300ms var(--ease-out) 60ms;
+    }
   }
 
   /* Disabled: no hover change (also beats the global a:hover color). */
@@ -164,6 +218,28 @@ const attributes = {
 
   .button[aria-busy='true']:not([aria-disabled='true']) {
     cursor: progress;
+  }
+
+  /* Sending: the smile's spot holds a small turning arc. The label still
+     says so in words, so reduced motion just shows the arc at rest. */
+  .button[aria-busy='true']::before {
+    inset-block: calc(50% - 0.5rem) auto;
+    inset-inline-start: var(--space-2xs);
+    inline-size: 1rem;
+    block-size: 1rem;
+    border: 2px solid currentColor;
+    border-block-start-color: transparent;
+    border-radius: 50%;
+    background: none;
+    mask: none;
+    clip-path: none;
+    animation: button-busy 900ms linear infinite;
+  }
+
+  @keyframes button-busy {
+    to {
+      transform: rotate(1turn);
+    }
   }
 
   /* Two half-width buttons (MobileCTABar) still fit their labels at 320. */

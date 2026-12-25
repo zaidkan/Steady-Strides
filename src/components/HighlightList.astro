@@ -11,7 +11,7 @@ const { items, class: className } = Astro.props;
 ---
 
 <!-- [html-validate-disable-next no-redundant-role: Required by the accessible list contract.] -->
-<ul role="list" class:list={['highlight-list', className]}>
+<ul role="list" class:list={['highlight-list', className]} data-reveal="cards">
   {items.map((item) => (
     <HighlightTile {...item} />
   ))}
