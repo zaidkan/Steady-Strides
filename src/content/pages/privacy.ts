@@ -24,35 +24,35 @@ export const privacy = {
     ),
   },
   collection: {
-    heading: draft('What we collect'),
+    heading: draft('What We Collect'),
     body: draft('Our forms ask for these details.'),
   },
   serverLogs: {
-    heading: draft('Server logs'),
+    heading: draft('Server Logs'),
     body: draft(
       'Our web host may log your IP address and browser type. This helps keep the site running.',
     ),
   },
   age: {
-    heading: draft('Who can use our forms'),
+    heading: draft('Who Can Use Our Forms'),
     body: draft(
       'You must be 13 or older to use our forms. If you are 13 to 17, get a parent or guardian’s permission before you sign up to volunteer. If you are under 13, ask a parent or guardian to contact us for you.',
     ),
   },
   use: {
-    heading: draft('How we use it'),
+    heading: draft('How We Use It'),
     body: draft(
       'Our team uses these details to reply and to plan work with volunteers and partners. We send news if you sign up.',
     ),
   },
   storage: {
-    heading: draft('Where it goes'),
+    heading: draft('Where It Goes'),
     body: draft(
       `Your contact, volunteer, and partner forms go to ${formHost}. Your email sign-up goes to ${emailHost}.`,
     ),
   },
   sharing: {
-    heading: draft('How we share it'),
+    heading: draft('How We Share It'),
     body: draft(
       "We don't sell your data. We share it only with the services listed here. We don't use ad cookies.",
     ),
@@ -62,22 +62,22 @@ export const privacy = {
   ),
   analytics: draft('We count site visits and do this without cookies.'),
   choices: {
-    heading: draft('Your choices'),
+    heading: draft('Your Choices'),
     body: draft('You can ask us to delete your data.'),
   },
   updated: '2026-12-18',
 } satisfies PrivacyContent;
 
 export const privacyForms = [
-  { label: draft('Contact form'), fields: forms.contact.fields },
-  { label: draft('Form to volunteer'), fields: forms.volunteer.fields },
-  { label: draft('Partner form'), fields: forms.partner.fields },
-  { label: draft('Email sign-up'), fields: forms.newsletter.fields },
+  { label: draft('Contact Form'), fields: forms.contact.fields },
+  { label: draft('Form to Volunteer'), fields: forms.volunteer.fields },
+  { label: draft('Partner Form'), fields: forms.partner.fields },
+  { label: draft('Email Sign-Up'), fields: forms.newsletter.fields },
 ];
 
 export const privacyLabels = {
-  health: draft('Health details'),
-  analytics: draft('Site visits'),
+  health: draft('Health Details'),
+  analytics: draft('Site Visits'),
   updated: draft('Last updated on'),
 };
 

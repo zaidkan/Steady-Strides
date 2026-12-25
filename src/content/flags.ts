@@ -150,7 +150,7 @@ export const flags: Record<
   },
   'AGENT-08': {
     title: 'Opaque logo PNG with wide margins and a faint box',
-    status: 'open',
+    status: 'resolved',
     affects: [
       'src/assets/brand/',
       'src/components/Header.astro',

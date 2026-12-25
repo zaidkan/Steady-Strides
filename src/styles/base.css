@@ -160,6 +160,34 @@ address {
 }
 
 /*
+ * Page changes crossfade, and the first section settles as it appears. CSS
+ * only: browsers without support, and reduced motion, just show the page. The
+ * fade starts at 0.75 so every frame of text keeps AA contrast.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 200ms;
+  }
+
+  main > .section:first-child > .container {
+    animation: page-settle 350ms var(--ease-out) backwards;
+  }
+
+  @keyframes page-settle {
+    from {
+      opacity: 0.75;
+      transform: translateY(0.5rem);
+    }
+  }
+}
+
+/*
  * MOT-01: cards settle into place once, and their line icons draw. Text is
  * never faded, and waiting cards sit at their real position (an offset card
  * leaves its list, and axe then cannot tell what is behind its text).

@@ -147,7 +147,7 @@ export const routes: readonly RouteDef[] = [
   {
     id: 'reports',
     path: '/reports/',
-    navLabel: pending('Reports and financials'),
+    navLabel: pending('Reports and Financials'),
     inNav: false,
     inFooter: true,
     indexable: true,

@@ -12,47 +12,47 @@ export const approach = {
   h1,
   seo: { title: h1, description: intro },
   intro,
-  focusAreasHeading: ui('Focus areas'),
+  focusAreasHeading: ui('Focus Areas'),
   // Unnumbered (§5 AV-13). Order as in the brief.
   focusAreas: [
     {
       icon: 'prevention-first',
-      title: owner('Prevention-first education'),
+      title: pending('Prevention-First Education', 'DN-13'),
       body: owner(
         'We help residents understand their risk, recognize prediabetes, and take early, achievable steps to prevent or delay diabetes.',
       ),
     },
     {
       icon: 'literacy',
-      title: owner('Diabetes management literacy'),
+      title: pending('Diabetes Management Literacy', 'DN-13'),
       body: owner(
         'We teach blood sugar monitoring, medication adherence, and how blood sugar control connects to long-term health.',
       ),
     },
     {
       icon: 'nutrition',
-      title: owner('Nutrition and physical activity'),
+      title: pending('Nutrition and Physical Activity', 'DN-13'),
       body: owner(
         'We share practical, affordable ways to eat well and move more that fit the realities of each community.',
       ),
     },
     {
       icon: 'whole-health',
-      title: owner('Whole-health support'),
+      title: pending('Whole-Health Support', 'DN-13'),
       body: owner(
         'We address complications and related conditions, mental and emotional well-being, and connection to screening, primary care, and community resources.',
       ),
     },
     {
       icon: 'community',
-      title: owner('Community-based delivery'),
+      title: pending('Community-Based Delivery', 'DN-13'),
       body: owner(
         'We meet people where they are, so no one has to travel to an urban specialty center to get help.',
       ),
     },
     {
       icon: 'culture',
-      title: owner('Culturally responsive outreach'),
+      title: pending('Culturally Responsive Outreach', 'DN-13'),
       body: owner(
         'We build trust through local partnerships and respectful engagement with communities that have historically been underserved by the healthcare system.',
       ),
@@ -60,19 +60,19 @@ export const approach = {
   ],
   // signup: required by the type; the design omits its h3 on this page.
   upcoming: {
-    heading: owner('Upcoming programs and events'),
+    heading: pending('Upcoming Programs and Events', 'DN-13'),
     empty: owner(
       'Programs are coming soon. Sign up below to be the first to hear.',
     ),
     signup: {
-      heading: owner('Stay connected'),
+      heading: pending('Stay Connected', 'DN-13'),
       body: owner('Get updates on programs and events.'),
     },
   },
   // OWNER-12: the owner adds dates, places, and sign-up links here.
   events: [] as EventItem[],
   tools: {
-    heading: pending('Tools you can use today', 'DN-20'),
+    heading: pending('Tools You Can Use Today', 'DN-20'),
     riskTest: {
       label: ui('Take the 1-minute risk test'),
       href: integrations.riskTest.url,

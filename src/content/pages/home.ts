@@ -60,7 +60,7 @@ export const home = {
     'Diabetic complications can often be prevented or delayed. It starts with someone showing up in the community to teach, support, and encourage.',
   ),
   riskCheck: {
-    heading: pending('Check your risk', 'DN-20'),
+    heading: pending('Check Your Risk', 'DN-20'),
     body: pending(
       "Answer a few quick questions to learn your risk for prediabetes. It's free and takes about a minute.",
       'DN-20',
@@ -76,7 +76,7 @@ export const home = {
     },
   },
   joinUs: {
-    heading: owner('Join us.'),
+    heading: pending('Join Us.', 'DN-13'),
     body: owner(
       'Whether you want to volunteer, partner, or support our work, there is a place for you.',
     ),
@@ -86,7 +86,7 @@ export const home = {
       { label: owner('Partner with us'), href: href('involved', 'partner') },
     ],
     signup: {
-      heading: owner('Stay connected'),
+      heading: pending('Stay Connected', 'DN-13'),
       body: owner('Get updates on programs and events.'),
     },
   },
