@@ -11,8 +11,8 @@ export const contact = {
   h1,
   seo: { title: h1, description: intro },
   intro,
-  messageHeading: ui('Send us a message'),
-  detailsHeading: ui('Other ways to reach us'),
+  messageHeading: ui('Send Us a Message'),
+  detailsHeading: ui('Other Ways to Reach Us'),
   // Routes volunteers and partners to their own forms (Get Involved vs
   // Contact onboarding split); the select keeps every interest option.
   involvedHint: {

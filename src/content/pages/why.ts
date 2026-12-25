@@ -60,7 +60,7 @@ export const why = {
     'These gaps are not limited to Appalachia. Underserved communities around Columbus and in Franklin County face many of the same barriers.',
   ),
   everydayLife: {
-    heading: owner('Health is shaped by everyday life'),
+    heading: pending('Health Is Shaped by Everyday Life', 'DN-13'),
     body: owner(
       'For many Ohioans, the risk of developing diabetes, and the ability to manage it, depends on whether:',
     ),
@@ -76,7 +76,7 @@ export const why = {
     ],
   },
   hitHardest: {
-    heading: owner('Who is hit hardest'),
+    heading: pending('Who Is Hit Hardest', 'DN-13'),
     items: [
       owner(
         'Residents of Appalachian and other underserved areas face limited access to primary care, specialists, and education programs.',
@@ -90,7 +90,7 @@ export const why = {
     ],
   },
   goodNews: {
-    heading: owner('The good news'),
+    heading: pending('The Good News', 'DN-13'),
     body: owner(
       'Type 2 diabetes can often be prevented or delayed, and complications can be reduced, through healthy eating, physical activity, early screening, medication adherence, and ongoing support. These changes work best when someone in the community teaches, models, and reinforces them. That is where Steady Strides comes in.',
     ),

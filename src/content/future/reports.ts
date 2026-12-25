@@ -7,7 +7,7 @@ export interface ReportItem {
   pdfUrl: string;
 }
 
-const h1 = pending('Reports and financials');
+const h1 = pending('Reports and Financials');
 
 // Disabled page (features.reports). Empty state is the h1 only (§2.10).
 export const reports = {

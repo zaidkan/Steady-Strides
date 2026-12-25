@@ -18,10 +18,11 @@ export const involved = {
     ),
   },
   partner: {
-    heading: owner('Partner with us'),
-    // Verbatim, including the missing punctuation (DN-12).
-    body: owner(
-      "Churches, clinics, schools, food pantries, and community organizations let's bring programs to your neighbors.",
+    heading: pending('Partner with Us', 'DN-13'),
+    // Owner sentence plus a colon before "let's"; awaits owner OK (DN-12).
+    body: pending(
+      "Churches, clinics, schools, food pantries, and community organizations: let's bring programs to your neighbors.",
+      'DN-12',
     ),
   },
   donate: {
@@ -39,7 +40,7 @@ export const involved = {
     },
   },
   stayConnected: {
-    heading: owner('Stay connected'),
+    heading: pending('Stay Connected', 'DN-13'),
     body: owner('Get updates on programs and events.'),
   },
 } satisfies InvolvedContent;
