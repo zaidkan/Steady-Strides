@@ -1,3 +1,20 @@
+/* Short pages: the footer still reaches the bottom of the window. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* Pages that are one bare container (no Section) still need section padding. */
+main > .container.stack {
+  padding-block: var(--space-xl) var(--section-pad);
+}
+
 .container {
   inline-size: 100%;
   max-inline-size: var(--container-max);

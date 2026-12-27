@@ -12,6 +12,11 @@ export const site = {
     mission: owner('Empowering underserved Ohio communities to manage diabetes and prevent avoidable complications.'),
     legal: owner('All rights reserved. Steady Strides is a nonprofit organization based in Ohio.'),
     copyrightYear: new Date().getFullYear(),
+    groups: {
+      explore: ui('Explore'),
+      updates: ui('Updates'),
+      policies: ui('Policies'),
+    },
   },
   disclaimer: owner('The information on this website is for education only and is not a substitute for professional medical advice, diagnosis, or treatment. Always talk with your doctor or another qualified health provider about your health.'),
   contact: {

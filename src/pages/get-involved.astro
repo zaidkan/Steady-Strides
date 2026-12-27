@@ -163,10 +163,18 @@ const jsonLd = features.donations
 </BaseLayout>
 
 <style>
-  /* Four jump links wrap to two rows at 375: keep each 44px target but
-     close the extra row gap so they read as one group. */
+  /* Four jump links: two even rows on phones, one spaced row from md. Each
+     keeps its 44px target, with a small row gap so they read as one group. */
   .jump-nav {
-    row-gap: var(--space-2xs);
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: var(--space-2xs) var(--space-l);
+  }
+
+  @media (min-width: 48em) {
+    .jump-nav {
+      display: flex;
+    }
   }
 
   .jump-nav a,
