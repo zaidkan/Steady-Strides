@@ -18,6 +18,9 @@ const socials = requireAtLaunch(site.socials, 'OWNER-04');
 const phone = site.contact.phone?.trim() || null;
 const mailingAddress = site.contact.mailingAddress?.trim() || null;
 const preview = !IS_PRODUCTION;
+// Only the location to show: a smaller details panel.
+const locationOnly =
+  !preview && !email && !phone && !mailingAddress && socials.length === 0;
 
 const jsonLd = [
   pageSchema('ContactPage', {
@@ -35,7 +38,7 @@ const jsonLd = [
     </div>
   </Section>
 
-  <div class="contact-split">
+  <div class="container contact-split">
     <Section
       id="message"
       heading={contact.messageHeading}
@@ -60,7 +63,7 @@ const jsonLd = [
       tone="mist"
       heading={contact.detailsHeading}
       width="prose"
-      class="details-col"
+      class={locationOnly ? 'details-col details-compact' : 'details-col'}
     >
       <dl class="details">
         {(email || preview) && (
@@ -135,7 +138,7 @@ const jsonLd = [
   /* Visual spec §2.6 + design §2.6 P2. Layout only.
      Below lg: header, #message (paper), #details (mist band), stacked.
      At >= 64em: #message (3fr, wider) and #details (2fr) side by side in
-     one 72rem row; #details becomes a mist card. Ids and order kept. */
+     one container row; #details becomes a mist card. Ids and order kept. */
 
   /* Details: dt bold with dd below it; at md dt 10rem | dd 1fr. */
   .details {
@@ -163,16 +166,34 @@ const jsonLd = [
     }
   }
 
+  /* Stacked: each Section keeps its own gutters and full-width band, and the
+     form follows the intro closely (24 + 32px). */
+  @media (width < 64em) {
+    .contact-split {
+      max-inline-size: none;
+      padding-inline: 0;
+    }
+
+    :global(.section.contact-head[data-tone]) {
+      padding-block-end: var(--space-m);
+    }
+
+    :global(.section.message-col[data-tone]) {
+      padding-block-start: var(--space-l);
+    }
+
+    :global(.section.details-compact[data-tone]) {
+      padding-block: var(--space-l);
+    }
+  }
+
   @media (min-width: 64em) {
-    /* The header joins the row's left edge (h1 30ch, lead 60ch). */
+    /* .container puts the row on the header's left edge at every width. */
     .contact-split {
       display: grid;
       grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
       column-gap: var(--space-xl);
       align-items: start;
-      max-inline-size: var(--container-max);
-      margin-inline: auto;
-      padding-inline: var(--container-pad);
       padding-block-end: var(--section-pad);
     }
 
@@ -197,6 +218,10 @@ const jsonLd = [
     :global(.section.details-col[data-tone]) {
       padding: var(--space-l);
       border-radius: var(--radius-m);
+    }
+
+    :global(.section.details-col.details-compact[data-tone]) {
+      padding: var(--space-m);
     }
 
     /* At lg the card is ~26rem: stack dt over dd again. */

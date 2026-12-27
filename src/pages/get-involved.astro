@@ -11,7 +11,7 @@ import { forms } from '../content/forms';
 import { involved, involvedSlots } from '../content/pages/involved';
 import { site } from '../content/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE_URL } from '../lib/env';
+import { IS_PRODUCTION, SITE_URL } from '../lib/env';
 import { donateHref, donateIsExternal } from '../lib/links';
 
 const { volunteer, partner, donate, stayConnected } = involved;
@@ -21,7 +21,11 @@ const jump = [
   { id: 'donate', label: donate.heading },
   { id: 'stay-connected', label: stayConnected.heading },
 ];
-const photoSizes = '(min-width: 64em) 26rem, (min-width: 48em) 43rem, 100vw';
+const photoSizes =
+  '(min-width: 90em) 30rem, (min-width: 64em) 26rem, (min-width: 36em) 32rem, 100vw';
+// Two columns only when a photo (or its preview slot) fills the left one.
+const rowClass = (photo: unknown) =>
+  photo || !IS_PRODUCTION ? 'form-row has-media' : 'form-row';
 const jsonLd = features.donations
   ? [
       {
@@ -49,7 +53,11 @@ const jsonLd = features.donations
     </nav>
   </Section>
 
-  <Section id="volunteer" heading={volunteer.heading} class="form-row">
+  <Section
+    id="volunteer"
+    heading={volunteer.heading}
+    class={rowClass(photos.involvedVolunteer)}
+  >
     <p>{volunteer.body}</p>
     <ContentSlot
       flag="OWNER-15"
@@ -81,7 +89,12 @@ const jsonLd = features.donations
     )}
   </Section>
 
-  <Section id="partner" tone="mist" heading={partner.heading} class="form-row">
+  <Section
+    id="partner"
+    tone="mist"
+    heading={partner.heading}
+    class={rowClass(photos.involvedPartner)}
+  >
     <p>{partner.body}</p>
     <Form
       schema={forms.partner}
@@ -145,7 +158,7 @@ const jsonLd = features.donations
     width="prose"
   >
     <p>{stayConnected.body}</p>
-    <EmailSignup idPrefix="stay-connected-signup" />
+    <EmailSignup idPrefix="stay-connected-signup" layout="inline" />
   </Section>
 </BaseLayout>
 
@@ -175,27 +188,49 @@ const jsonLd = features.donations
     }
   }
 
+  /* The fallback line and its sign-up link are one thought. */
+  :global(#donate .donate-signup-link) {
+    margin-block-start: var(--space-s);
+  }
+
+  /* One email field does not need the full text column. */
+  :global(#stay-connected .email-signup) {
+    max-inline-size: 36rem;
+  }
+
   /* Visual spec §2.5 + design §2.5 P2. Layout only.
-     Volunteer and Partner: one column (text, form, photo last) below lg;
-     at >= 64em copy (h2, body, photo) on the left and the form on the
-     right, the same side in both sections so forms scan in one line. */
+     Volunteer and Partner: one column (text, form, photo last) below lg.
+     At >= 64em a row with a photo puts the copy and photo on the left and
+     the form on the right. With no photo it stays one column, so the form
+     sits right under the text that introduces it. */
   :global(.form-row > .container > *) {
     max-inline-size: var(--measure);
   }
 
+  /* Img resets its own margin, so the photo needs its gap set here. */
+  :global(.form-row > .container > .form-row-photo) {
+    margin-block-start: var(--space-m);
+  }
+
+  @media (width < 64em) {
+    :global(.form-row > .container > .form-row-photo) {
+      max-inline-size: 32rem;
+    }
+  }
+
   @media (min-width: 64em) {
-    :global(.form-row > .container) {
+    :global(.has-media > .container) {
       display: grid;
       grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
       column-gap: var(--space-xl);
       align-items: start;
     }
 
-    :global(.form-row > .container > *) {
+    :global(.has-media > .container > *) {
       grid-column: 1;
     }
 
-    :global(.form-row > .container > div:has(> .netlify-form)) {
+    :global(.has-media > .container > div:has(> .netlify-form)) {
       grid-column: 2;
       grid-row: 1 / span 6;
       margin-block-start: 0;

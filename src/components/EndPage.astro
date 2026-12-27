@@ -4,7 +4,7 @@ import PathSegment from './PathSegment.astro';
 import Section from './Section.astro';
 
 interface Props {
-  links: readonly { label: string; href: string }[];
+  links: readonly { label: string; href: string; primary?: boolean }[];
 }
 
 const { links } = Astro.props;
@@ -14,8 +14,10 @@ const { links } = Astro.props;
   <div class="stack">
     <slot />
     <div class="cluster">
-      {links.map(({ label, href }) => (
-        <Button variant="secondary" href={href}>{label}</Button>
+      {links.map(({ label, href, primary }) => (
+        <Button variant={primary ? 'primary' : 'secondary'} href={href}>
+          {label}
+        </Button>
       ))}
     </div>
     <PathSegment variant="end" class="end-mark" />
@@ -24,10 +26,6 @@ const { links } = Astro.props;
 
 <style>
   /* Thanks and 404 share the end-page layout in visual spec §2.7. */
-  :global(.section.end-page[data-tone]) {
-    padding-block-start: calc(2 * var(--section-pad));
-  }
-
   :global(svg.path.end-mark[data-variant]) {
     inline-size: min(100%, 10rem);
     margin-inline-start: 0;

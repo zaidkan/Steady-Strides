@@ -145,7 +145,7 @@ const jsonLd = [
     </Section>
   )}
 
-  <Section width="prose">
+  <Section width="prose" class="next-links">
     <div class="cluster">
       {about.nextSteps.map((step) => (
         <Button variant="secondary" href={step.href}>
@@ -158,11 +158,6 @@ const jsonLd = [
 
 <style>
   /* Visual spec §2.2 About. Layout only (plus the recipe's type cues). */
-
-  /* 68ch in Atkinson is about 44em. Keep the column stable through the font swap. */
-  :global(main:has(> .about-head)) {
-    --measure: 44em;
-  }
 
   @media (width < 48em) {
     /* Keep the summary on two lines through the font swap and reserve their space. */
@@ -178,6 +173,10 @@ const jsonLd = [
   /* The h1 needs no band of its own: one section-pad to the mission. */
   :global(.section.about-head[data-tone]) {
     padding-block-end: 0;
+  }
+
+  :global(.section.next-links[data-tone]) {
+    padding-block-start: var(--space-l);
   }
 
   :global(.mvp:has(+ .mvp)) {

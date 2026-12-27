@@ -35,7 +35,7 @@ const jsonLd = [
 ---
 
 <BaseLayout routeId="why" seo={why.seo} jsonLd={jsonLd}>
-  <Section width="prose">
+  <Section width="prose" class="why-head">
     <div class="stack">
       <h1>{why.h1}</h1>
       <p class="lead">{why.intro}</p>
@@ -130,9 +130,13 @@ const jsonLd = [
 
   /* REV-15: the page header and "everyday life" share one paper band and
      one topic, so the second section takes a shorter top pad instead of
-     a second full --section-pad. */
+     a second full --section-pad: 24 + 32px between them. */
+  :global(.section.why-head[data-tone]) {
+    padding-block-end: var(--space-m);
+  }
+
   :global(.section.everyday[data-tone]) {
-    padding-block-start: var(--space-xl);
+    padding-block-start: var(--space-l);
   }
 
   /* Sources: a quieter reference block. The 1px rule spans the text

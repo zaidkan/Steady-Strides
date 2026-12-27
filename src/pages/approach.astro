@@ -13,22 +13,27 @@ import { href, isEnabled } from '../config/routes';
 import { approach, approachLabels } from '../content/pages/approach';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { formatEventDate } from '../lib/dates';
+import { IS_PRODUCTION } from '../lib/env';
 
 const { upcoming, events, tools, nextStep } = approach;
 const heroPhoto = photos.approachHero;
+// Two columns only when something fills the photo column.
+const heroSplit = Boolean(heroPhoto) || !IS_PRODUCTION;
 ---
 
 <BaseLayout routeId="approach" seo={approach.seo}>
-  <Section width="prose">
-    <div class="stack">
-      <h1>{approach.h1}</h1>
-      <p class="lead">{approach.intro}</p>
+  <Section width={heroSplit ? 'wide' : 'prose'} class="approach-hero">
+    <div class:list={[{ split: heroSplit, 'split-wide-start': heroSplit }]}>
+      <div class="stack">
+        <h1>{approach.h1}</h1>
+        <p class="lead">{approach.intro}</p>
+      </div>
       {heroPhoto ? (
         <Img
           src={heroPhoto.src}
           alt={heroPhoto.alt}
           credit={heroPhoto.credit}
-          sizes="(min-width: 48em) 43rem, 100vw"
+          sizes="(min-width: 90em) 30rem, (min-width: 72em) 26rem, (min-width: 48em) 40vw, 100vw"
           aspect="3/2"
           loading="eager"
         />
@@ -55,7 +60,7 @@ const heroPhoto = photos.approachHero;
     {events.length === 0 ? (
       <>
         <p>{upcoming.empty}</p>
-        <EmailSignup idPrefix="upcoming-signup" />
+        <EmailSignup idPrefix="upcoming-signup" layout="inline" />
       </>
     ) : (
       <ul class="stack stack-l">
@@ -115,6 +120,24 @@ const heroPhoto = photos.approachHero;
 
 <style>
   /* Visual spec §2.3 Our Approach. Layout only. */
+
+  /* The intro leads straight into the focus areas: 24 + 32px between them. */
+  :global(.section.approach-hero[data-tone]) {
+    padding-block-end: var(--space-m);
+  }
+
+  :global(#focus-areas.section[data-tone]) {
+    padding-block-start: var(--space-l);
+  }
+
+  .split {
+    row-gap: var(--space-m);
+  }
+
+  /* One email field does not need the full text column. */
+  :global(#upcoming .email-signup) {
+    max-inline-size: 36rem;
+  }
 
   /* Event date line, quieter than the title (events list, when present). */
   .event-date {

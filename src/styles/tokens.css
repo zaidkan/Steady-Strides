@@ -30,7 +30,7 @@
   --step-2:  clamp(1.5rem, 1.25rem + 1vw, 2rem);         /* 24→32 h2 */
   --step-3:  clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);   /* 30→44 inner-page h1, callout */
   --step-4:  clamp(2.25rem, 1.6rem + 3vw, 4rem);         /* 36→64 Home h1 only */
-  --leading-body: 1.6;  --leading-heading: 1.1;   --measure: 68ch;
+  --leading-body: 1.6;  --leading-heading: 1.1;   --measure: 44em; /* 68ch in Atkinson; em, so the font swap does not rewrap text */
   --weight-regular: 400; --weight-bold: 700;
 
   /* Space (rem, so it scales with user font size) */

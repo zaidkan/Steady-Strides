@@ -47,7 +47,7 @@ const joinSplit = Boolean(joinPhoto) || !IS_PRODUCTION;
           fetchpriority="high"
         />
       ) : (
-        <div class="stack hero-visual">
+        <div class:list={['stack hero-visual', { 'has-slot': !IS_PRODUCTION }]}>
           <PathSegment variant="hero" />
           <ContentSlot
             flag="OWNER-08"
@@ -150,6 +150,28 @@ const joinSplit = Boolean(joinPhoto) || !IS_PRODUCTION;
 
   .hero-visual {
     align-items: stretch;
+  }
+
+  /* Preview only: the path shares the column with the photo slot, so it keeps
+     its phone size (and that size's motion values, see PathSegment). */
+  .hero-visual.has-slot {
+    gap: var(--space-s);
+  }
+
+  @media (min-width: 48em) {
+    :global(.has-slot > svg.path[data-variant='hero']) {
+      --dash: 0.5;
+      --drift-max: 14px;
+
+      max-inline-size: 12rem;
+    }
+  }
+
+  /* Tablet: the three highlights need the width more than the gap. */
+  @media (48em <= width < 64em) {
+    :global(#who-we-are .highlight-list) {
+      column-gap: var(--space-l);
+    }
   }
 
   /* Connectors and end sit in the top padding of the section they enter
