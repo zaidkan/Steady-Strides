@@ -264,13 +264,16 @@ const pageLinks = [
     color: var(--text-inverse);
   }
 
-  @media (min-width: 48em) {
+  /* The index sits beside the title only when its two columns have room. */
+  @media (min-width: 64em) {
     .intro-grid {
       grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
       align-items: center;
       gap: var(--space-xl);
     }
+  }
 
+  @media (min-width: 48em) {
     .privacy-intro {
       padding-block: var(--space-2xl) var(--space-xl);
     }
