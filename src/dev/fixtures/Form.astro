@@ -74,7 +74,6 @@ const others = [forms.volunteer, forms.partner, forms.newsletter];
     } else if (state === 'sending') {
       submit.disabled = true;
       submit.setAttribute('aria-busy', 'true');
-      submit.textContent = config.messages.sending;
     } else if (state === 'failure') {
       form.querySelector<HTMLElement>('[data-form-failure]')!.hidden = false;
     } else if (state === 'success') {

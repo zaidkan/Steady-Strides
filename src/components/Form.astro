@@ -29,7 +29,6 @@ const config = {
   messages: {
     invalidEmail: validationCopy.invalidEmail,
     tooLong: validationCopy.tooLong,
-    sending: validationCopy.sending,
   },
 } satisfies FormConfig;
 ---
@@ -70,7 +69,12 @@ const config = {
     </div>
     <div class="form-actions">
       <Button variant="primary" type="submit">
-        {schema.submit}
+        <span class="submit-label">
+          <span class="submit-idle">{schema.submit}</span>
+          <span class="submit-pending" data-form-pending
+            >{validationCopy.sending}</span
+          >
+        </span>
       </Button>
       <p class="privacy-note">
         {forms.ui.privacy.text}{' '}
@@ -142,6 +146,26 @@ const config = {
     display: grid;
     justify-items: start;
     gap: var(--space-xs);
+  }
+
+  /* Both labels size the same grid cell even while one is hidden. */
+  .submit-label {
+    display: grid;
+  }
+
+  .submit-label > span {
+    grid-area: 1 / 1;
+  }
+
+  .submit-pending,
+  :global(button[aria-busy='true']) .submit-idle {
+    visibility: hidden;
+  }
+
+  :global(button[aria-busy='true']) .submit-pending {
+    visibility: visible;
+    background-color: color-mix(in srgb, currentColor 12%, transparent);
+    border-radius: var(--radius-s);
   }
 
   .privacy-note {

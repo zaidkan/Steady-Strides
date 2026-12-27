@@ -5,7 +5,6 @@ export interface FormConfig {
   messages: {
     invalidEmail: string;
     tooLong: string;
-    sending: string;
   };
 }
 
@@ -27,7 +26,7 @@ function enhance(form: HTMLFormElement, params: URLSearchParams): void {
     '[data-form-success]',
   )!;
   const successHeading = success.querySelector('h3')!;
-  const submitLabel = submit.textContent;
+  const sendingLabel = submit.querySelector('[data-form-pending]')!.textContent;
   let attempted = false;
   let sending = false;
 
@@ -113,12 +112,9 @@ function enhance(form: HTMLFormElement, params: URLSearchParams): void {
     }
 
     sending = true;
-    // The shorter "sending" label must not shrink the button.
-    submit.style.minInlineSize = `${submit.offsetWidth}px`;
     submit.disabled = true;
     submit.setAttribute('aria-busy', 'true');
-    submit.textContent = messages.sending;
-    status.textContent = messages.sending;
+    status.textContent = sendingLabel;
 
     try {
       const body = new URLSearchParams();
@@ -142,8 +138,6 @@ function enhance(form: HTMLFormElement, params: URLSearchParams): void {
       sending = false;
       submit.disabled = false;
       submit.removeAttribute('aria-busy');
-      submit.textContent = submitLabel;
-      submit.style.minInlineSize = '';
       status.textContent = '';
     }
   });
