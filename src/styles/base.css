@@ -144,6 +144,10 @@ address {
   block-size: auto;
 }
 
+:where(img[data-loading]) {
+  background-color: color-mix(in srgb, currentColor 12%, transparent);
+}
+
 :where(button, input, select, textarea) {
   color: inherit;
   font: inherit;

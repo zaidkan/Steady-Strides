@@ -63,6 +63,7 @@ function drawPaths(): void {
     path.dataset.drawing = '';
     pending.set(path, 0);
   }
+  if (!pending.size) return;
 
   let frame = 0;
   let last = 0;
@@ -112,6 +113,11 @@ function drawPaths(): void {
 
 /** Children of [data-reveal] settle once; those arriving together stagger. */
 function revealOnce(): void {
+  const items = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-reveal] > *'),
+  ).filter((item) => item.getBoundingClientRect().top >= innerHeight);
+  if (!items.length) return;
+
   // Fires at the first visible pixel, so the starting offset is never seen.
   const observer = new IntersectionObserver((entries) => {
     entries
@@ -123,25 +129,24 @@ function revealOnce(): void {
         observer.unobserve(item);
       });
   });
-  for (const item of document.querySelectorAll<HTMLElement>(
-    '[data-reveal] > *',
-  )) {
-    if (item.getBoundingClientRect().top < innerHeight) continue;
+  for (const item of items) {
     item.dataset.seen = 'no';
     observer.observe(item);
   }
 }
 
-/** Placeholder only while a photo is really still loading. */
+/** Use the image's reserved box until the browser settles the request. */
 function markLoadingImages(): void {
-  for (const image of document.querySelectorAll<HTMLImageElement>(
-    '.responsive-image img',
-  )) {
+  for (const image of document.images) {
     if (image.complete) continue;
     image.dataset.loading = '';
-    const done = () => delete image.dataset.loading;
-    image.addEventListener('load', done, { once: true });
-    image.addEventListener('error', done, { once: true });
+    const done = () => {
+      delete image.dataset.loading;
+      image.removeEventListener('load', done);
+      image.removeEventListener('error', done);
+    };
+    image.addEventListener('load', done);
+    image.addEventListener('error', done);
   }
 }
 
