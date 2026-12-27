@@ -1,11 +1,17 @@
 ---
 import EndPage from '../components/EndPage.astro';
+import { href } from '../config/routes';
 import { notfound } from '../content/pages/notfound';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const links = notfound.links.map((link) => ({
+  ...link,
+  primary: link.href === href('home'),
+}));
 ---
 
 <BaseLayout routeId="notfound" seo={notfound.seo} noindex>
-  <EndPage links={notfound.links}>
+  <EndPage links={links}>
     <h1>{notfound.h1}</h1>
     <p>{notfound.body}</p>
   </EndPage>

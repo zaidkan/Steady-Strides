@@ -35,7 +35,7 @@ const socialIcons: Partial<Record<string, IconName>> = {
         alt={site.name}
         width={240}
         widths={[240, 480, 720]}
-        sizes="15rem"
+        sizes="(min-width: 48em) 15rem, 12rem"
         format="webp"
         quality={95}
       />
@@ -119,7 +119,7 @@ const socialIcons: Partial<Record<string, IconName>> = {
 
   .footer-inner {
     display: grid;
-    gap: var(--space-l);
+    gap: var(--space-m);
   }
 
   .footer-brand > * + * {
@@ -128,13 +128,14 @@ const socialIcons: Partial<Record<string, IconName>> = {
 
   .logo {
     display: block;
-    inline-size: calc(2.5 * var(--space-3xl));
+    inline-size: calc(2 * var(--space-3xl));
     max-inline-size: 100%;
     block-size: auto;
   }
 
   .mission {
-    max-inline-size: 40ch;
+    /* 40ch, in em so the font swap does not rewrap it. */
+    max-inline-size: 26em;
   }
 
   ul {
@@ -193,7 +194,12 @@ const socialIcons: Partial<Record<string, IconName>> = {
   }
 
   @media (min-width: 48em) {
+    .logo {
+      inline-size: calc(2.5 * var(--space-3xl));
+    }
+
     .footer-inner {
+      gap: var(--space-l);
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       grid-template-areas:
         'brand nav'

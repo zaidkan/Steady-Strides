@@ -82,8 +82,8 @@ const headingId = heading
     max-inline-size: var(--prose-max);
   }
 
-  /* Registered as a length so 68ch resolves once, in the section's body
-     font, and headings inherit that width instead of 68 of their own ch. */
+  /* Registered as a length so --measure resolves once, in the section's body
+     font, and headings inherit that width instead of 44 of their own em. */
   @property --prose-max {
     syntax: '<length>';
     inherits: true;

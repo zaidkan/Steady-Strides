@@ -24,3 +24,10 @@ const contactHref = email ? `mailto:${email}` : href('contact');
     <Button variant="primary" href={contactHref}>{accessibility.feedback.contact}</Button>
   </Section>
 </BaseLayout>
+
+<style>
+  /* The guidance and its action are one step. */
+  :global(#report-a-barrier .button) {
+    margin-block-start: var(--space-s);
+  }
+</style>
