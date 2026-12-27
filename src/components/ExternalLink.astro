@@ -68,5 +68,12 @@ const lastWord = tail ? tail[2] : '';
     block-size: 0.8em;
     margin-inline-start: 0.2em;
     vertical-align: -0.05em;
+    transition: translate var(--dur-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    a:is(:hover, :focus-visible) .external-tail :global(svg) {
+      translate: 2px -2px;
+    }
   }
 </style>

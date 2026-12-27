@@ -33,6 +33,12 @@ const { icon, title, body } = Astro.props;
     overflow-wrap: anywhere;
   }
 
+  /* The hover surface (base.css) carries the gold rule at its full height. */
+  .focus-area::before {
+    inset-inline-start: calc(-1 * var(--rule-w));
+    border-inline-start-width: var(--rule-w);
+  }
+
   .focus-head {
     display: flex;
     align-items: center;

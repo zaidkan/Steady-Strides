@@ -207,23 +207,42 @@ const menuId = `header-menu-${current}`;
     text-decoration: none;
   }
 
-  .primary-nav-link:not([aria-current='page']):hover {
-    text-decoration: underline solid var(--text) 2px;
-    text-underline-offset: 6px;
+  /* Only the current page is ever underlined. Hover lights the link up
+     instead: a second line would show beside the current one, and would stay
+     in the old page's picture while the current line slides. */
+  .primary-nav-link {
+    position: relative;
+    isolation: isolate;
+    transition: color var(--dur-fast) linear;
+  }
+
+  .primary-nav-link::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 4px calc(-1 * var(--space-2xs));
+    border-radius: var(--radius-s);
+    transition: background-color var(--dur-fast) linear;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    nav .primary-nav-link:is(:hover, :focus-visible) {
+      color: var(--accent-text);
+    }
+
+    .primary-nav-link:is(:hover, :focus-visible)::before {
+      background-color: var(--bg-alt);
+    }
   }
 
   /* The current page's line. Named, so it slides to the next link when the
      page changes (base.css turns those transitions on). */
-  .primary-nav-link[aria-current='page'] {
-    position: relative;
-  }
-
   .primary-nav-link[aria-current='page']::after {
     content: '';
     position: absolute;
     inset-inline: 0;
     inset-block-start: calc(50% + 0.75em);
-    border-block-start: 2px solid;
+    border-block-start: 2px solid var(--text);
     view-transition-name: current-page;
   }
 

@@ -107,7 +107,12 @@ const attributes = {
       background-color var(--dur-fast) linear,
       border-color var(--dur-fast) linear,
       color var(--dur-fast) linear,
-      transform var(--dur-fast) var(--ease-out);
+      transform var(--dur-fast) var(--ease-out),
+      translate var(--dur-fast) var(--ease-out);
+  }
+
+  .button :global(svg) {
+    transition: translate var(--dur-fast) var(--ease-out);
   }
 
   .button::before,
@@ -204,6 +209,32 @@ const attributes = {
     .button:not([aria-disabled='true'], [aria-busy='true']):hover::before {
       clip-path: inset(0);
       transition: clip-path 300ms var(--ease-out) 60ms;
+    }
+
+    .button:not([aria-disabled='true'], [aria-busy='true'], :active):is(
+        :hover,
+        :focus-visible
+      ) {
+      translate: 0 -2px;
+    }
+
+    /* Covers the strip the raised button leaves behind, so a pointer on the
+       bottom edge does not make it bounce. */
+    .button:not(
+        [aria-disabled='true'],
+        [aria-busy='true'],
+        :active
+      ):hover::after {
+      inset-block-end: -4px;
+      pointer-events: auto;
+    }
+
+    .button:not([aria-disabled='true'], [aria-busy='true']):is(
+        :hover,
+        :focus-visible
+      )
+      :global(svg) {
+      translate: 2px -2px;
     }
   }
 

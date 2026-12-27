@@ -220,6 +220,53 @@ address {
   }
 }
 
+/*
+ * Cards answer a mouse: a soft surface with a gold edge appears, the content
+ * rises 2px and the icon grows a little. The card's own box never moves, so
+ * the pointer cannot make it flicker. No pointer cursor: cards are not links.
+ */
+@media (hover: hover) and (pointer: fine) {
+  [data-reveal='cards'] > * {
+    position: relative;
+    isolation: isolate;
+  }
+
+  [data-reveal='cards'] > *::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: calc(-1 * var(--space-xs));
+    border: 0 solid transparent;
+    border-block-end-width: 2px;
+    border-radius: var(--radius-s);
+    transition:
+      background-color var(--dur-fast) linear,
+      border-color var(--dur-fast) linear;
+  }
+
+  [data-reveal='cards'] > :hover::before {
+    border-color: var(--accent);
+    background-color: var(--bg-alt);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-reveal='cards'] > * > *,
+  [data-reveal='cards'] svg[data-icon] {
+    transition:
+      translate var(--dur-fast) var(--ease-out),
+      scale var(--dur-fast) var(--ease-out);
+  }
+
+  [data-reveal='cards'] > :hover > * {
+    translate: 0 -2px;
+  }
+
+  [data-reveal='cards'] > :hover svg[data-icon] {
+    scale: 1.08;
+  }
+}
+
 .visually-hidden,
 .skip-link:not(:focus) {
   position: absolute;
