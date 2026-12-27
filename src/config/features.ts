@@ -1,8 +1,8 @@
 export const features = {
-  resources: false,
-  news: false,
-  events: false,
-  reports: false,
+  resources: true,
+  news: true,
+  events: true,
+  reports: true,
   donations: false,
   irsApproved: false,
 } as const satisfies Record<string, boolean>;
